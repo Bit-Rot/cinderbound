@@ -137,8 +137,15 @@ export function setActions(run: Run): boolean {
 export function act(run: Run, move: Move): boolean {
   return run.phase === 'fight' && !!run.fight && queueMove(run.fight,fightContext(run),move);
 }
+export function canUndo(fight: NonNullable<Run['fight']>): boolean {
+  return fight.stage === 'act' && (fight.queue.length > 0 || (fight.rerolls > 0 && fight.rolled.some(slot => slot >= 0)));
+}
 export function undo(run: Run): boolean {
-  return run.phase === 'fight' && !!run.fight?.queue.pop();
+  const fight = run.fight;
+  if (run.phase !== 'fight' || !fight || !canUndo(fight)) return false;
+  if (fight.queue.length) fight.queue.pop();
+  else fight.stage = 'roll';
+  return true;
 }
 export function commit(run: Run): boolean {
   if (run.phase !== 'fight' || !run.fight || run.fight.stage !== 'act') return false;

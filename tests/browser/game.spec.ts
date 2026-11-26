@@ -23,19 +23,30 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   const enemy=page.locator('.enemy').first();
   await enemy.click();
   await expect(enemy).toHaveClass(/selected/);
-  await page.getByRole('button',{name:'Roll dice'}).click();
-  const die=page.locator('.die').first();
+  const die=page.locator('[data-focus="die-0"]');
+  await expect(die).toHaveClass(/tray-die/);
   if(isMobile)await die.tap();else await die.click();
+  await expect(die).toHaveClass(/dock-die/);
   await expect(die).toHaveAttribute('aria-pressed','true');
+  const kept=await die.getAttribute('aria-label');
   await page.getByRole('button',{name:'Reroll · 2'}).click();
   await expect(die).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button',{name:'Use dice'}).click();
+  await expect(die).toHaveAttribute('aria-label',kept!);
+  await die.click();
+  await expect(die).toHaveClass(/tray-die/);
+  await expect(die).toHaveAttribute('aria-pressed','false');
+  await page.getByRole('button',{name:'Done rolling'}).click();
+  await expect(page.locator('.dock-die')).toHaveCount(5);
   if (await page.locator('.die:enabled').count()) {
     await page.locator('.die:enabled').first().click();
     if (await page.locator('.unit.legal').count()) await page.locator('.unit.legal').first().click();
     await expect(page.getByRole('button',{name:'Undo'})).toBeEnabled();
     await page.getByRole('button',{name:'Undo'}).click();
   }
+  await page.getByRole('button',{name:'Back to rolling'}).click();
+  await expect(die).toHaveClass(/tray-die/);
+  await expect(page.getByRole('button',{name:'Reroll · 1'})).toBeEnabled();
+  await page.getByRole('button',{name:'Done rolling'}).click();
   await page.reload();
   await page.getByRole('button',{name:'Continue'}).click();
   await expect(page.getByRole('button',{name:'End turn'})).toBeVisible();
@@ -43,6 +54,32 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   if (info.project.name==='desktop') await page.screenshot({path:'out/desktop-combat.png',fullPage:true});
   if (info.project.name==='mobile-chromium') await page.screenshot({path:'out/mobile-combat.png',fullPage:true});
   expect(failures).toEqual([]);
+});
+
+test('landscape combat keeps both sides and the turn controls in view', async ({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const {width,height}=page.viewportSize()!;
+  await page.setViewportSize({width:Math.max(width,height),height:Math.min(width,height)});
+  await page.goto(path);
+  await page.getByLabel('Run seed').fill('landscape-fixture');
+  await page.getByRole('button',{name:'New run'}).click();
+  await page.getByRole('button',{name:'Room 1 · Battle'}).first().click();
+  const frame=(await page.locator('.battle-frame').boundingBox())!;
+  const party=(await page.locator('.hero-list').boundingBox())!;
+  const enemies=(await page.locator('.enemy-list').boundingBox())!;
+  const dice=(await page.locator('.rack').boundingBox())!;
+  const actions=(await page.locator('.turnbar').boundingBox())!;
+  expect(frame.width/frame.height).toBeCloseTo(16/9,2);
+  expect(party.x+party.width).toBeLessThan(dice.x);
+  expect(dice.x+dice.width).toBeLessThan(enemies.x);
+  expect(Math.max(party.y+party.height,enemies.y+enemies.height,dice.y+dice.height)).toBeLessThan(actions.y);
+  expect(actions.y+actions.height).toBeLessThanOrEqual(Math.min(width,height)+1);
+  await expect(page.locator('.tray-die')).toHaveCount(5);
+  await page.screenshot({path:'out/'+info.project.name+'-landscape.png',animations:'disabled'});
+  await page.getByRole('button',{name:'Done rolling'}).click();
+  await page.getByRole('button',{name:'End turn'}).click();
+  await expect(page.getByText('Turn 2',{exact:true})).toBeVisible();
+  await expect(page.locator('.tray-die')).toHaveCount(5);
 });
 
 test('preview and confirm a multi-face imprint, then transfer gear',async({page,isMobile})=>{
@@ -108,9 +145,8 @@ test('reduced-motion fallback keeps the dice and turn controls playable',async({
   await expect(page.locator('.stage.fallback')).toHaveCount(1);
   await page.getByRole('button',{name:'New run'}).click();
   await page.getByRole('button',{name:'Room 1 · Battle'}).first().click();
-  await page.getByRole('button',{name:'Roll dice'}).click();
   await expect(page.locator('.die .face-face')).toHaveCount(5);
-  await expect(page.getByRole('button',{name:'Use dice'})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Done rolling'})).toBeEnabled();
 });
 
 test('camp upgrades remain usable at the narrow phone width',async({page,isMobile})=>{

@@ -1,10 +1,10 @@
 import './style.css';
 import { bossInfo, imprintById, itemById, startingParty } from './content.ts';
-import { diceFaces, health, maximum, spellsFor } from './equipment.ts';
+import { diceFaces, health, maximum } from './equipment.ts';
 import { availableFace, enemyPhase, isHostile, isSelf, legalTargets, planned } from './fight.ts';
-import { effectText, faceText, icon, intentName, slotNames, tagName } from './labels.ts';
+import { effectText, faceText, icon, intentName, slotNames } from './labels.ts';
 import {
-  act, applyImprint, buy, camp, canEquip, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
+  act, applyImprint, buy, camp, canEquip, canUndo, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
   holdDie, imprintPreview, loadRun, moveGear, newRun, prices, rollDice, saveKey, setActions, skip, travel, treat, undo,
 } from './run.ts';
 import type { GearSlot, GearSource } from './run.ts';
@@ -69,8 +69,10 @@ function save() {
   catch { status.textContent = 'Save unavailable'; }
 }
 function change(action:() => boolean, options: { roll?:boolean; message?:string; reset?:boolean } = {}) {
+  const previousTurn = run?.phase === 'fight' ? run.fight?.turn : undefined;
   if (!action()) return;
-  animated = !!options.roll;
+  const nextTurn = run?.phase === 'fight' ? run.fight?.turn : undefined;
+  animated = !!options.roll || (nextTurn !== undefined && nextTurn !== previousTurn && rollDice(run!));
   if (options.reset !== false) {
     selected = null;
     selectedIntent = -1;
@@ -235,12 +237,16 @@ function combatUI(fight: Fight) {
   const outcome=enemyPhase(fight,ctx);
   const targets=selected ? legalTargets(plan,selected.face,selected.source) : [];
   const targetingFoe=selected && isHostile(selected.face);
+  const rolling=fight.stage==='roll';
+  const hasRoll=fight.rolled.some(slot=>slot>=0);
+  const rerollable=fight.team.some((unit,i)=>unit.hp>0&&!unit.skipped&&!fight.locked[i]);
 
   const enemies=el('section','enemy-list');
   enemies.setAttribute('aria-label','Enemies');
   plan.foes.forEach((foe,i)=>{
     const intent=foe.intent;
     const active=!!targetingFoe && targets.includes(i);
+    const intentValue=Math.max(0,intent.value-(['hit','group'].includes(intent.action)?foe.weak:0));
     const node=button('',()=>{
       if (active && selected) perform(i);
       else {
@@ -250,13 +256,14 @@ function combatUI(fight: Fight) {
     },{
       cls:'unit enemy '+(active?'legal ':'')+(selectedIntent===i?'selected ':'')+(foe.hp<=0?'down':''),
       id:'enemy-'+i,
-      label:foe.name + ', '+intentName[intent.action]+' '+intent.value + (intent.targets.length ? ' on '+intent.targets.map(idx=>state.heroes[idx].name).join(', ') : ''),
+      pressed:selectedIntent===i,
+      label:foe.name + ', '+intentName[intent.action]+' '+intentValue + (intent.targets.length ? ' on '+intent.targets.map(idx=>state.heroes[idx].name).join(', ') : ''),
     });
     const intentIcon=intent.action==='poison'?'◆':intent.action==='guard'?'⬟':intent.action==='windup'?'✸':'⚔';
     node.append(symbol(foe.icon,'enemy-glyph'),el('span','unit-body',
       el('span','unit-top',el('strong','',foe.name),hpNumber(fight.foes[i],outcome.foes[i])),
       hpBar(fight.foes[i].hp,foe.max,outcome.foes[i].hp),
-      el('span','intent',symbol(intentIcon),intentName[intent.action]+' '+Math.max(0,intent.value-(['hit','group'].includes(intent.action)?foe.weak:0)),
+      el('span','intent',symbol(intentIcon),intentName[intent.action]+' '+intentValue,
         ...(intent.targets.length ? [el('span','target-name',intent.targets.length===1 ? state.heroes[intent.targets[0]].name : 'Party')] : [])),
       statusLine(foe),
     ));
@@ -265,18 +272,30 @@ function combatUI(fight: Fight) {
 
   const party=el('section','hero-list');
   party.setAttribute('aria-label','Party');
+  const rack=el('div','rack');
+  rack.setAttribute('aria-label','Dice tray');
   plan.team.forEach((hero,i)=>{
     const member=state.heroes[i];
+    const face=ctx.dice[i][fight.rolled[i] ?? -1];
+    const held=fight.locked[i];
+    const loose=rolling && !!face && !held && hero.hp>0;
+    const ready=!!availableFace(plan,ctx,i);
+    const aiming=selected?.source===i && !selected.spell;
     const incoming=plan.foes.filter(foe=>foe.hp>0 && !foe.skipped && foe.intent.targets.includes(i));
     const directed=incoming.some(foe=>foe===plan.foes[selectedIntent]);
     const active=!!selected && !targetingFoe && targets.includes(i);
+    const pickDie=()=> {
+      if (rolling) change(()=>holdDie(state,i));
+      else chooseFace(i,plan,ctx);
+    };
+    const frozen=face?.tags?.includes('lock');
+    const canPick=rolling ? !!face && hero.hp>0 && !frozen : ready;
     const node=button('',()=>{
-      if (active && selected) perform(i);
-      else if (fight.stage==='act') chooseFace(i,plan,ctx);
-      else if (fight.rolled[i]>=0) change(()=>holdDie(state,i));
+      if (active) perform(i);
+      else if (canPick) pickDie();
     },{
-      cls:'unit hero '+(directed?'threatened ':'')+(active?'legal ':'')+(hero.hp<=0?'down':''),
-      disabled:hero.hp<=0 && !active, label:member.name + ' · ' + member.role + ' · '+hero.hp+' HP', id:'hero-'+i,
+      cls:'unit hero '+(directed?'threatened ':'')+(active?'legal ':'')+(aiming?'source ':'')+(hero.hp<=0?'down':''),
+      disabled:!active&&!canPick, label:member.name + ' · ' + member.role + ' · '+hero.hp+' HP', id:'hero-'+i,
     });
     skin(node,member.color);
     const amount=incoming.reduce((total,foe)=>total+(['hit','group'].includes(foe.intent.action)?Math.max(0,foe.intent.value-foe.weak):0),0);
@@ -286,75 +305,73 @@ function combatUI(fight: Fight) {
       el('span','unit-bottom',el('span','role',member.role),
         ...(amount ? [el('span','incoming',symbol('⚔'),String(amount))] : []),statusLine(hero)),
     ));
-    party.append(node);
-  });
-
-  const rack=el('div','rack');
-  rack.setAttribute('aria-label','Dice tray');
-  state.heroes.forEach((hero,i)=>{
-    const rolled=fight.rolled[i] ?? -1;
-    const face=ctx.dice[i][rolled];
-    const ready=fight.stage==='act' && !!availableFace(plan,ctx,i);
-    const node=button('',()=>{
-      if (fight.stage==='roll') change(()=>holdDie(state,i));
-      else chooseFace(i,plan,ctx);
-    },{
-      cls:'die '+(fight.locked[i]?'held ':'')+(selected?.source===i&&!selected.spell?'selected ':'')+(plan.used[i]?'used ':''),
-      disabled:fight.stage==='roll' ? rolled<0||fight.team[i].hp<=0 : !ready,
-      label:hero.name+' · '+(face?faceText(face):'Unrolled')+(fight.locked[i]?' · Locked':'')+(plan.used[i]?' · Used':''),
-      id:'die-'+i, pressed:fight.stage==='roll'?fight.locked[i]:selected?.source===i && !selected.spell,
+    const die=button('',pickDie,{
+      cls:'die '+(loose?'tray-die ':'dock-die ')+(rolling&&held?'held ':'')+(aiming?'selected ':'')+(!rolling&&face&&!ready?'used':''),
+      disabled:!canPick,
+      label:member.name+' · '+(face?faceText(face):'Unrolled')+(rolling&&held?' · Locked':'')+(!rolling&&face&&!ready?' · Spent':''),
+      id:'die-'+i, pressed:rolling?held:aiming,
     });
-    skin(node,hero.color);
-    node.append(face?faceBadge(face):symbol(hero.icon,'unrolled'),
-      el('span','die-name',hero.name),
-      ...(face?.tags?.length?[el('span','die-tags',face.tags.map(tag=>tagName[tag]).join(' · '))]:[]),
-      ...(fight.locked[i]&&fight.stage==='roll'?[symbol('◇','lock-mark')]:[]));
-    rack.append(node);
+    skin(die,member.color);
+    die.title=member.name+' · '+(face?faceText(face):'Unrolled');
+    if (face) die.append(faceBadge(face));
+    if (loose) {
+      die.style.gridArea='die-'+i;
+      die.append(el('span','die-name',member.name));
+      rack.append(die);
+    }
+    if (held&&rolling) die.append(symbol('◇','lock-mark'));
+    party.append(skin(el('div','hero-row',node,loose?el('span','empty-dock'):die),member.color));
   });
 
-  const actionbar=el('div','turnbar');
-  const hasRoll=fight.rolled.some(slot=>slot>=0);
-  const rerollable=fight.team.some((unit,i)=>unit.hp>0&&!unit.skipped&&!fight.locked[i]);
-  if (fight.stage==='roll') actionbar.append(
-    button(hasRoll?'Reroll · '+fight.rerolls:'Roll dice',()=>change(()=>rollDice(state),{roll:true}),{
-      cls:'button primary',disabled:hasRoll && (fight.rerolls===0 || !rerollable),id:'roll',
-    }),
-    button('Use dice',()=>change(()=>setActions(state)),{disabled:!hasRoll&&rerollable,id:'use-dice'}),
-  );
-  else actionbar.append(
-    button('Undo',()=>change(()=>undo(state)),{disabled:fight.queue.length===0,id:'undo'}),
-    button('End turn',()=>change(()=>commit(state)),{cls:'button primary',id:'end-turn'}),
-  );
+  const primary=rolling
+    ? button(hasRoll?'Reroll · '+fight.rerolls:'Roll dice',()=>change(()=>rollDice(state),{roll:true}),{
+      cls:'button primary',disabled:!rerollable || (hasRoll && fight.rerolls===0),id:'roll',
+    })
+    : button(fight.queue.length?'Undo':'Back to rolling',()=>change(()=>undo(state)),{disabled:!canUndo(fight),id:'undo'});
+  const advance=rolling
+    ? button('Done rolling',()=>change(()=>setActions(state)),{disabled:!hasRoll&&rerollable,id:'use-dice'})
+    : button('End turn',()=>change(()=>commit(state)),{cls:'button primary',id:'end-turn'});
   const spells=el('div','spells',el('strong','charge',symbol('✦'),String(plan.charge)+'/3'));
-  if (fight.stage==='act') for (const spell of spellsFor(state.heroes)) {
+  spells.setAttribute('aria-label','Spells and charge');
+  for (const spell of ctx.spells) {
     for (const [alt,face] of [[false,spell.face],[true,spell.alt]] as const) {
       if (!face) continue;
-      const unavailable=spell.cost>plan.charge || plan.team[spell.hero].hp<=0 || plan.spells.includes(spell.id) || plan.spent.includes('spell/'+spell.id);
-      spells.append(button('',()=>{
-        selected={source:spell.hero,face,spell:spell.id,alt};
-        if (isSelf(face)) perform(spell.hero);
-        else render();
+      const chosen=selected?.spell===spell.id && !!selected.alt===alt;
+      const unavailable=rolling || spell.cost>plan.charge || plan.team[spell.hero].hp<=0 || plan.spells.includes(spell.id) || plan.spent.includes('spell/'+spell.id);
+      const spellButton=button('',()=>{
+        aim(chosen ? null : {source:spell.hero,face,spell:spell.id,alt},plan);
       },{
-        cls:'spell '+(selected?.spell===spell.id&&!!selected.alt===alt?'selected':''),
+        cls:'spell',pressed:chosen,
         label:spell.name+' · '+faceText(face)+' · '+spell.cost+' Charge',id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
-      }));
-      spells.lastElementChild!.append(faceBadge(face,true),el('span','spell-cost',String(spell.cost)));
+      });
+      spellButton.title=spell.name+' · '+faceText(face);
+      spellButton.append(faceBadge(face,true),el('span','spell-name',spell.name),el('span','spell-cost',String(spell.cost)));
+      spells.append(spellButton);
     }
   }
-  const detail=selected?faceText(selected.face):(selectedIntent>=0?plan.foes[selectedIntent]?.name+' · '+intentName[plan.foes[selectedIntent].intent.action]:'');
+  const inspected=plan.foes[selectedIntent];
+  const detail=selected
+    ? faceText(selected.face)+' · '+(targets.length ? (targetingFoe?'Choose an enemy':'Choose an ally') : 'No available target')
+    : inspected ? inspected.name+' · '+intentName[inspected.intent.action]
+    : rolling ? (hasRoll?'Tap a die to keep it':'Roll to start')
+    : 'Choose a die or spell';
   const tray=el('section','combat-center',
     el('div','round',el('span','',fight.rank==='boss'?'Boss':fight.rank==='elite'?'Elite':'Battle'),el('strong','','Turn '+fight.turn)),
-    el('div','tray-spacer'),rack,
-    el('div','detail',detail),spells);
-  return el('section','combat-board',party,tray,enemies,actionbar);
+    rack,el('div','detail',detail));
+  return el('section','combat-board '+(rolling?'rolling':'assigning'),party,tray,enemies,el('div','turnbar',primary,spells,advance));
 }
 
 function chooseFace(source:number, plan:Fight, ctx:ReturnType<typeof fightContext>) {
   const face=availableFace(plan,ctx,source);
   if (!face) return;
-  selected={source,face};
+  aim(selected?.source===source&&!selected.spell ? null : {source,face},plan);
+}
+function aim(choice:typeof selected, plan:Fight) {
+  selected=choice;
   selectedIntent=-1;
-  if (isSelf(face)) perform(source);
+  const automatic=choice && (isSelf(choice.face) || choice.face.tags?.includes('group'));
+  const target=automatic ? legalTargets(plan,choice.face,choice.source)[0] : undefined;
+  if (target!==undefined) perform(target);
   else render();
 }
 function perform(target:number) {
@@ -573,6 +590,7 @@ function render() {
   document.body.dataset.screen=menu?'title':run?.phase??'title';
   const state=run;
   if(menu||!state) {
+    app.prepend(stage);
     ui.replaceChildren(home());
     const heroes=startingParty();
     scene.update({act:0,heroes,foes:[],dice:titleDice(heroes),rolled:false,selected:-1,target:-1,dead:[]});
@@ -587,17 +605,35 @@ function render() {
       case 'event':main=eventUI();break;
       default:main=outcomeUI();break;
     }
-    ui.replaceChildren(top(),main,...(panel?[modal()]:[]));
     const battle=state.phase==='fight'?state.fight:null;
+    if (battle) {
+      const frame=el('div','battle-frame',stage,top(),main);
+      ui.replaceChildren(frame,...(panel?[modal()]:[]));
+    } else {
+      app.prepend(stage);
+      ui.replaceChildren(top(),main,...(panel?[modal()]:[]));
+    }
     const dice=diceFaces(state.heroes);
+    const anchors=new Map(Array.from(main.querySelectorAll<HTMLElement>('.tray-die'),node=>[
+      node.dataset.focus, node.querySelector<HTMLElement>('.face-face')!,
+    ]));
     scene.update({
       act:state.act,heroes:state.heroes,foes:battle?.foes??[],rolled:animated,selected:selected?.source??-1,
       target:selectedIntent,dead:battle?.team.map(hero=>hero.hp<=0)??[],
-      dice:battle?state.heroes.map((hero,i)=>({faces:dice[i],color:hero.color,rolled:battle.rolled[i]??-1,locked:battle.locked[i]??false,active:battle.team[i].hp>0})):[],
+      dice:battle?state.heroes.flatMap((hero,i)=>{
+        const anchor=anchors.get('die-'+i);
+        return anchor ? [{faces:dice[i],color:hero.color,rolled:battle.rolled[i],anchor}] : [];
+      }):[],
     });
   }
   animated=false;
-  if(focus) Array.from(ui.querySelectorAll<HTMLButtonElement>('[data-focus]')).find(node=>node.dataset.focus===focus)?.focus({preventScroll:true});
+  if (focus) {
+    const replacement=Array.from(ui.querySelectorAll<HTMLButtonElement>('[data-focus]')).find(node=>node.dataset.focus===focus);
+    const fallback=focus==='use-dice' ? 'end-turn' : ['end-turn','undo'].includes(focus) ? 'roll' : 'use-dice';
+    const canAdvance=focus.startsWith('die-')||['roll','use-dice','end-turn','undo'].includes(focus);
+    const next=canAdvance ? ui.querySelector<HTMLButtonElement>('[data-focus="'+fallback+'"]:enabled') : null;
+    (replacement && !replacement.disabled ? replacement : next)?.focus({preventScroll:true});
+  }
 }
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){

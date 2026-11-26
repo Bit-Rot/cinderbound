@@ -141,8 +141,17 @@ function dieMaterial(face: Face, color: string) {
 }
 
 const normals = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(values => new THREE.Vector3(...values));
-type DiceInput = { faces: Face[]; color: string; rolled: number; locked: boolean; active: boolean };
+const up = new THREE.Vector3(0,1,0);
+const faceRotations = normals.map(normal => {
+  // BoxGeometry uses opposite texture-up directions on its two horizontal faces.
+  const faceUp = normal.y ? new THREE.Vector3(0,0,-normal.y) : up;
+  const basis = new THREE.Matrix4().makeBasis(faceUp.clone().cross(normal),faceUp,normal);
+  return new THREE.Quaternion().setFromRotationMatrix(basis).invert();
+});
+const diePlane = new THREE.Plane(up,-.37);
+type DiceInput = { faces: Face[]; color: string; rolled: number; anchor?: HTMLElement };
 type Board = { act: number; heroes: Hero[]; foes: Enemy[]; dice: DiceInput[]; rolled: boolean; selected: number; target: number; dead: boolean[] };
+type Cube = { mesh: THREE.Mesh; anchor?: HTMLElement; rest: THREE.Vector3; pose: THREE.Quaternion };
 
 export class Battlefield {
   private renderer: THREE.WebGLRenderer | null = null;
@@ -152,11 +161,13 @@ export class Battlefield {
   private party = new THREE.Group();
   private monsters = new THREE.Group();
   private dice = new THREE.Group();
+  private cubes: Cube[] = [];
   private key = '';
   private sparks = new THREE.Group();
   private sparkRaf = 0;
   private view: Board | null = null;
   private raf = 0;
+  private viewport = {width:0,height:0};
   private size: ResizeObserver | null = null;
   private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -181,7 +192,11 @@ export class Battlefield {
       const rim = new THREE.DirectionalLight(0x96a7e8,0.7);
       rim.position.set(5,1,-5);
       this.scene.add(new THREE.HemisphereLight(0xffe9da,0x44404e,1.6),light,rim,this.floor,this.party,this.monsters,this.dice,this.sparks);
-      this.size = new ResizeObserver(() => this.resize());
+      this.size = new ResizeObserver(() => {
+        this.resize();
+        this.layoutDice();
+        this.paint();
+      });
       this.size.observe(node);
       this.resize();
     } catch {
@@ -192,7 +207,8 @@ export class Battlefield {
   private resize() {
     if (!this.renderer) return;
     const { clientWidth:w,clientHeight:h } = this.node;
-    if (!w || !h) return;
+    if (!w || !h || (w===this.viewport.width && h===this.viewport.height)) return;
+    this.viewport = {width:w,height:h};
     const ratio = w/h;
     const space = ratio < 1.08 ? 5.9 : 6.7;
     const vertical = Math.max(space,8.4/ratio);
@@ -203,8 +219,29 @@ export class Battlefield {
     this.camera.near = 0.01;
     this.camera.far = 80;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w,h);
-    this.paint();
+    this.camera.updateMatrixWorld();
+    this.renderer.setSize(w,h,false);
+  }
+
+  private layoutDice() {
+    if (!this.cubes.some(cube => cube.anchor)) return;
+    const bounds = this.node.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const direction = this.camera.getWorldDirection(new THREE.Vector3());
+    const ray = new THREE.Ray();
+    const unitsPerPixel = (this.camera.top-this.camera.bottom)/bounds.height;
+    for (const {mesh,anchor,rest} of this.cubes) {
+      if (!anchor) continue;
+      const rect = anchor.getBoundingClientRect();
+      const x = (rect.left + rect.width/2 - bounds.left)/bounds.width;
+      const y = (rect.top + rect.height/2 - bounds.top)/bounds.height;
+      const origin = new THREE.Vector3(2*x-1,1-2*y,-1).unproject(this.camera);
+      ray.set(origin,direction).intersectPlane(diePlane,rest);
+      // In an orthographic view, moving along the ray keeps dice aligned and in front of the figures.
+      rest.addScaledVector(direction,-4);
+      mesh.position.copy(rest);
+      mesh.scale.setScalar(rect.width*unitsPerPixel*.77);
+    }
   }
 
   private fillFloor(act: number) {
@@ -239,7 +276,9 @@ export class Battlefield {
       this.monsters.clear();
       view.heroes.forEach((hero,i) => {
         const figure = person(hero,i);
-        figure.position.set(-2.2-i%2*0.86,0,(i-2)*0.94);
+        const side = view.foes.length ? -3.55 : -2.2;
+        figure.position.set(side-i%2*0.86,0,(i-2)*0.94);
+        if (view.foes.length) figure.scale.setScalar(.86);
         this.party.add(figure);
       });
       view.foes.forEach((foe,i) => {
@@ -257,31 +296,37 @@ export class Battlefield {
       figure.position.y = view.target === i ? .12 : 0;
     });
     this.dice.clear();
-    const orientation: THREE.Quaternion[] = [];
-    view.dice.forEach((die,i) => {
-      if (!die.active || die.rolled < 0) return;
-      const cube = new THREE.Mesh(box,die.faces.map(face => dieMaterial(face,die.color)));
-      cube.position.set((i-2)*0.9,0.37,0.72);
-      cube.scale.setScalar(die.locked ? 0.62 : 0.70);
-      this.dice.add(cube);
-      const pose = new THREE.Quaternion().setFromUnitVectors(normals[die.rolled],new THREE.Vector3(0,1,0));
-      orientation.push(pose);
-      cube.quaternion.copy(pose);
+    this.cubes = view.dice.map((die,i) => {
+      const mesh = new THREE.Mesh(box,die.faces.map(face => dieMaterial(face,die.color)));
+      const rest = new THREE.Vector3((i-2)*.9,.37,.72);
+      const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(-.46,(i%2 ? 1 : -1)*.32,(i-2)*.12,'YXZ'));
+      const pose = die.anchor
+        ? this.camera.quaternion.clone().multiply(tilt).multiply(faceRotations[die.rolled])
+        : new THREE.Quaternion().setFromUnitVectors(normals[die.rolled],up);
+      mesh.position.copy(rest);
+      mesh.scale.setScalar(.70);
+      mesh.quaternion.copy(pose);
+      this.dice.add(mesh);
+      return {mesh,anchor:die.anchor,rest,pose};
     });
+    this.resize();
+    this.layoutDice();
     cancelAnimationFrame(this.raf);
-    if (view.rolled && !this.motion.matches && this.dice.children.length) this.spin(orientation);
+    if (view.rolled && !this.motion.matches && this.cubes.length) this.spin();
     else this.paint();
   }
 
-  private spin(end: THREE.Quaternion[]) {
+  private spin() {
     const start = performance.now();
     const temp = new THREE.Quaternion();
+    const rotation = new THREE.Euler();
     const frame = (now: number) => {
       const p = Math.min(1,(now-start)/360);
-      this.dice.children.forEach((cube,i) => {
-        temp.setFromEuler(new THREE.Euler((1-p)*(i+1)*2.4,(1-p)*5.8,(1-p)*3.5));
-        cube.quaternion.copy(end[i]).multiply(temp);
-        cube.position.y = 0.37 + 0.65*Math.sin(p*Math.PI);
+      this.cubes.forEach(({mesh,rest,pose},i) => {
+        temp.setFromEuler(rotation.set((1-p)*(i+1)*2.4,(1-p)*5.8,(1-p)*3.5));
+        mesh.quaternion.copy(pose).multiply(temp);
+        mesh.position.copy(rest);
+        mesh.position.y += mesh.scale.x*.6*Math.sin(p*Math.PI);
       });
       this.paint();
       if (p < 1) this.raf = requestAnimationFrame(frame);
@@ -322,4 +367,4 @@ export class Battlefield {
   }
 }
 
-export const titleDice = (heroes: Hero[]) => heroes.map((hero,i) => ({ faces:[...hero.faces.slice(0,5),f('blank')],color:hero.color,rolled:i%5,locked:false,active:true }));
+export const titleDice = (heroes: Hero[]) => heroes.map((hero,i) => ({ faces:[...hero.faces.slice(0,5),f('blank')],color:hero.color,rolled:i%5 }));
