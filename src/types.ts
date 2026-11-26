@@ -1,0 +1,43 @@
+export const kinds = ['hit', 'block', 'heal', 'charge', 'mark', 'poison', 'weak', 'boost', 'refresh', 'cleanse', 'redirect', 'dodge', 'reroll', 'revive', 'blank'] as const;
+export type Kind = typeof kinds[number];
+
+export const tags = ['cantrip', 'selfBlock', 'selfHeal', 'cleave', 'group', 'growth', 'decay', 'opening', 'finish', 'full', 'wounded', 'follow', 'pair', 'charged', 'armored', 'reckless', 'exert', 'once', 'echo', 'execute', 'poison', 'weak', 'mark', 'charge', 'cleanse', 'pierce', 'leech', 'retaliate', 'channel', 'guardHeal', 'heavy', 'light', 'stagger', 'fresh', 'lock', 'guardHigh', 'spite', 'onRescue', 'dual'] as const;
+export type Tag = typeof tags[number];
+export type Face = { kind: Kind; pips: number; tags?: Tag[] };
+export type Rarity = 'common' | 'uncommon' | 'rare';
+export type Rank = 'normal' | 'elite' | 'boss';
+
+export type Imprint = { id: string; name: string; rarity: Rarity; edits: { slot: number; face: Face }[] };
+export type Spell = { face: Face; cost: number; once?: boolean; alt?: Face };
+export type Moment = 'start' | 'turn' | 'roll' | 'damage' | 'block' | 'kill' | 'down' | 'cast' | 'blank' | 'end' | 'heal';
+export type GearEffect =
+  | { op: 'face'; slots?: number[]; kind?: Kind; pip?: number; tag?: Tag; remove?: Tag | 'all'; filled?: boolean; minPips?: number }
+  | { op: 'copy'; from: number; to: number; neighbor?: -1 | 1; typesOnly?: boolean }
+  | { op: 'swap'; slots: number[] }
+  | { op: 'pipShift'; from: number; to: number }
+  | { op: 'hp'; value: number }
+  | { op: 'trigger'; when: Moment; face: Face; limit: 'turn' | 'fight' }
+  | { op: 'borrow'; neighbor?: -1 | 1 }
+  | { op: 'spell'; spell: Spell };
+export type Item = { id: string; name: string; effects: GearEffect[] };
+export type Hero = { id: string; name: string; role: string; icon: string; color: string; max: number; wounds: number; faces: Face[]; equipment: (string | null)[]; upgrades: number[] };
+export type Unit = { hp: number; max: number; guard: number; mark: number; poison: number; weak: number; boost: number; dodge: boolean; redirect: boolean; skipped: boolean };
+export type Intent = { action: 'hit' | 'group' | 'guard' | 'poison' | 'windup' | 'summon'; value: number; targets: number[] };
+export type Enemy = Unit & { key: string; name: string; icon: string; dice: [Intent['action'], number][]; intent: Intent };
+export type RoomType = Rank | 'camp' | 'event' | 'shop';
+export type Room = { id: string; floor: number; lane: number; type: RoomType; next: string[]; content: number };
+export type Map = { rooms: Room[]; starts: string[] };
+export type Fight = {
+  turn: number; rank: Rank; team: Unit[]; entry: number[]; foes: Enemy[];
+  rolled: number[]; locked: boolean[]; rerolls: number; stage: 'roll' | 'act';
+  charge: number; reserved: number; used: number[]; exert: boolean[]; spells: string[];
+  spent: string[]; triggers: string[]; queue: Move[]; last: Face | null; log: string[];
+};
+export type Move = { source: number; target: number; spell?: string; alt?: boolean };
+export type Reward = { imprints: string[]; item: string | null };
+export type Shop = { imprints: string[]; items: string[]; treated: boolean };
+export type Run = {
+  version: 1; seed: string; rng: number; act: number; room: string | null; map: Map; visited: string[];
+  phase: 'map' | 'fight' | 'reward' | 'camp' | 'shop' | 'event' | 'victory' | 'defeat';
+  heroes: Hero[]; gold: number; inventory: string[]; fight: Fight | null; reward: Reward | null; shop: Shop | null; journal: string[];
+};
