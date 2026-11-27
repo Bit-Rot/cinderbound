@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { IMPRINTS, ITEMS } from '../../src/content.ts';
-import { newRun, saveKey } from '../../src/run.ts';
+import { f, IMPRINTS, ITEMS } from '../../src/content.ts';
+import { choices, newRun, rollDice, saveKey, travel } from '../../src/run.ts';
 import type { Run } from '../../src/types.ts';
 
 const path = process.env.CINDERBOUND_URL ? './' : '/';
@@ -37,8 +37,9 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   await expect(die).toHaveAttribute('aria-pressed','false');
   await page.getByRole('button',{name:'Done rolling'}).click();
   await expect(page.locator('.dock-die')).toHaveCount(5);
-  if (await page.locator('.die:enabled').count()) {
-    await page.locator('.die:enabled').first().click();
+  const available=page.locator('.die:not([aria-disabled="true"])');
+  if (await available.count()) {
+    await available.first().click();
     if (await page.locator('.unit.legal').count()) await page.locator('.unit.legal').first().click();
     await expect(page.getByRole('button',{name:'Undo'})).toBeEnabled();
     await page.getByRole('button',{name:'Undo'}).click();
@@ -54,6 +55,63 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   if (info.project.name==='desktop') await page.screenshot({path:'out/desktop-combat.png',fullPage:true});
   if (info.project.name==='mobile-chromium') await page.screenshot({path:'out/mobile-combat.png',fullPage:true});
   expect(failures).toEqual([]);
+});
+
+test('die inspection shows upgraded faces and explains each keyword without keeping the die',async({page,isMobile,browserName},info)=>{
+  const fixture=newRun('inspect-fixture');
+  fixture.heroes[0].faces[0]=f('hit',3,'selfBlock');
+  fixture.heroes[0].faces[1]=f('hit',4,'charge');
+  fixture.heroes[0].upgrades[0]=1;
+  travel(fixture,choices(fixture)[0]);
+  rollDice(fixture);
+  fixture.fight!.rolled[0]=0;
+  fixture.fight!.locked[0]=false;
+  await saved(page,fixture);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  const die=page.locator('[data-focus="die-0"]');
+  const chart=page.getByRole('dialog',{name:'Iona die faces'});
+  if (!isMobile) {
+    await die.hover();
+  } else if (browserName==='chromium') {
+    const session=await page.context().newCDPSession(page);
+    const bounds=(await die.boundingBox())!;
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2}]});
+    await expect(chart).toBeVisible();
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await session.detach();
+  } else {
+    const pointer={pointerId:1,pointerType:'touch',isPrimary:true,button:0,bubbles:true};
+    await die.dispatchEvent('pointerdown',pointer);
+    await expect(chart).toBeVisible();
+    await die.dispatchEvent('pointerup',pointer);
+    await die.dispatchEvent('click',{bubbles:true});
+  }
+  await expect(chart).toBeVisible();
+  await expect(chart.locator('.inspect-face')).toHaveCount(6);
+  await expect(die).toHaveClass(/tray-die/);
+  const rolled=chart.getByRole('button',{name:'Left · Damage 4 · Self block · Rolled face'});
+  const alternate=chart.getByRole('button',{name:'Middle · Damage 4 · Charge'});
+  await expect(rolled).toHaveAttribute('aria-pressed','true');
+  await expect(rolled.locator('.face-image')).toHaveAttribute('src',/sword_shield\.webp$/);
+  await expect(alternate.locator('.face-image')).toHaveAttribute('src',/sword_flame\.webp$/);
+  await expect(chart.getByText('The user also gains Block', {exact:false})).toBeVisible();
+  if (isMobile) await alternate.tap(); else await alternate.hover();
+  await expect(chart.getByText('Also gain 1 Charge', {exact:false})).toBeVisible();
+  await expect.poll(()=>alternate.locator('.face-image').evaluate((node: HTMLImageElement)=>node.complete&&node.naturalWidth>0)).toBeTruthy();
+  if (browserName==='chromium') await page.screenshot({path:'out/'+info.project.name+'-die-inspection.png'});
+  await chart.getByRole('button',{name:'Close die faces'}).click();
+  await expect(chart).toBeHidden();
+  await die.click();
+  await expect(die).toHaveClass(/dock-die/);
+  if (!isMobile) {
+    await die.focus();
+    await die.press('i');
+    await expect(chart).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(die).toBeFocused();
+  }
 });
 
 test('landscape combat keeps both sides and the turn controls in view', async ({page},info)=>{
@@ -96,6 +154,8 @@ test('preview and confirm a multi-face imprint, then transfer gear',async({page,
     await page.locator('.offer').first().tap();
     await page.locator('.target-card').first().tap();
   } else {
+    await page.locator('.offer [data-face-help]').first().hover();
+    await expect(page.getByRole('tooltip')).toBeVisible();
     await page.locator('.offer').first().dragTo(page.locator('.target-card').first());
   }
   await expect(page.locator('.change-row')).toHaveCount(3);

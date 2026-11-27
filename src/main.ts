@@ -1,8 +1,10 @@
 import './style.css';
 import { bossInfo, imprintById, itemById, startingParty } from './content.ts';
+import { el } from './dom.ts';
 import { diceFaces, health, maximum } from './equipment.ts';
+import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
 import { availableFace, enemyPhase, isHostile, isSelf, legalTargets, planned } from './fight.ts';
-import { effectText, faceText, icon, intentName, slotNames } from './labels.ts';
+import { effectText, faceText, intentName, slotNames } from './labels.ts';
 import {
   act, applyImprint, buy, camp, canEquip, canUndo, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
   holdDie, imprintPreview, loadRun, moveGear, newRun, prices, rollDice, saveKey, setActions, skip, travel, treat, undo,
@@ -38,13 +40,7 @@ let gearTo: GearSlot | null | undefined;
 let dragImprint: string | null = null;
 
 const scene = new Battlefield(stage);
-
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, className = '', ...children: (Node|string)[]): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.append(...children);
-  return node;
-}
+const faceInspector = new FaceInspector(app);
 
 function button(label: string, action: () => void, opts: { cls?:string; disabled?:boolean; label?:string; id?:string; pressed?:boolean } = {}) {
   const node = el('button',opts.cls ?? 'button',label);
@@ -193,13 +189,6 @@ function mapUI() {
   return wrap;
 }
 
-function faceBadge(face: Face, compact = false) {
-  const node=el('span','face-face kind-'+face.kind+(compact?' compact':''),
-    symbol(icon[face.kind]),el('b','',face.kind === 'blank' ? '–' : String(face.pips)));
-  node.setAttribute('aria-label',faceText(face));
-  return node;
-}
-
 function statusLine(unit: Unit) {
   const entries: [string,number,string][] = [
     ['⬟',unit.guard,'Block'],['◆',unit.poison,'Poison'],['◎',unit.mark,'Mark'],['▽',unit.weak,'Weak'],
@@ -305,14 +294,14 @@ function combatUI(fight: Fight) {
       el('span','unit-bottom',el('span','role',member.role),
         ...(amount ? [el('span','incoming',symbol('⚔'),String(amount))] : []),statusLine(hero)),
     ));
-    const die=button('',pickDie,{
+    const die=button('',()=>{ if (canPick) pickDie(); },{
       cls:'die '+(loose?'tray-die ':'dock-die ')+(rolling&&held?'held ':'')+(aiming?'selected ':'')+(!rolling&&face&&!ready?'used':''),
-      disabled:!canPick,
-      label:member.name+' · '+(face?faceText(face):'Unrolled')+(rolling&&held?' · Locked':'')+(!rolling&&face&&!ready?' · Spent':''),
+      label:member.name+' · '+(face?faceText(face):'Unrolled')+(rolling&&held?' · Locked':'')+(!rolling&&plan.used[i]?' · Spent':''),
       id:'die-'+i, pressed:rolling?held:aiming,
     });
+    if (!canPick) die.setAttribute('aria-disabled','true');
     skin(die,member.color);
-    die.title=member.name+' · '+(face?faceText(face):'Unrolled');
+    inspectDie(die,member.name,ctx.dice[i],fight.rolled[i] ?? -1);
     if (face) die.append(faceBadge(face));
     if (loose) {
       die.style.gridArea='die-'+i;
@@ -344,7 +333,7 @@ function combatUI(fight: Fight) {
         cls:'spell',pressed:chosen,
         label:spell.name+' · '+faceText(face)+' · '+spell.cost+' Charge',id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
       });
-      spellButton.title=spell.name+' · '+faceText(face);
+      describeFace(spellButton,face);
       spellButton.append(faceBadge(face,true),el('span','spell-name',spell.name),el('span','spell-cost',String(spell.cost)));
       spells.append(spellButton);
     }
@@ -353,7 +342,9 @@ function combatUI(fight: Fight) {
   const detail=selected
     ? faceText(selected.face)+' · '+(targets.length ? (targetingFoe?'Choose an enemy':'Choose an ally') : 'No available target')
     : inspected ? inspected.name+' · '+intentName[inspected.intent.action]
-    : rolling ? (hasRoll?'Tap a die to keep it':'Roll to start')
+    : rolling ? (hasRoll
+      ? (matchMedia('(pointer:coarse)').matches?'Tap to keep · Hold to inspect':'Click to keep · Hover to inspect')
+      : 'Roll to start')
     : 'Choose a die or spell';
   const tray=el('section','combat-center',
     el('div','round',el('span','',fight.rank==='boss'?'Boss':fight.rank==='elite'?'Elite':'Battle'),el('strong','','Turn '+fight.turn)),
@@ -384,13 +375,16 @@ function perform(target:number) {
 
 function net(hero?:Hero, offer?:Imprint, preview?:Hero) {
   const set=el('span','face-net');
-  for (const slot of [2,0,1,4,5,3]) {
+  for (const slot of netOrder) {
     const changed=offer?.edits.find(edit=>edit.slot===slot);
     const base=hero?.faces[slot];
     const cell=el('span','net-slot slot-'+slot+(changed?' etched':''));
     cell.setAttribute('aria-label',slotNames[slot]);
     const resolved=preview?.faces[slot]??base??changed?.face;
-    if (resolved) cell.append(faceBadge(resolved,true));
+    if (resolved) {
+      cell.append(faceBadge(resolved,true));
+      describeFace(cell,resolved);
+    }
     else cell.append(symbol('·'));
     if (hero && hero.upgrades[slot] && (!changed || !preview)) cell.append(el('small','upgrade-mark','+'+hero.upgrades[slot]));
     set.append(cell);
@@ -494,10 +488,12 @@ function campUI() {
       button(campMode?'Back':'Upgrade · +1 pip',()=>{campMode=!campMode;render();},{id:'camp-upgrade'})),
     ...(campMode?[el('div','camp-dice',...state.heroes.map((hero,i)=>skin(el('div','camp-die',el('strong','',hero.name),
       el('div','camp-faces',...hero.faces.map((face,slot)=>{
+        const improved={...face,pips:face.pips+hero.upgrades[slot]};
         const node=button('',()=>change(()=>camp(state,i,slot)),{cls:'small-face',id:'upgrade-'+i+'-'+slot,
           disabled:face.kind==='blank'||face.pips+hero.upgrades[slot]>=9,
-          label:hero.name+' · '+slotNames[slot]+' · '+faceText(face)});
-        node.append(faceBadge({...face,pips:face.pips+hero.upgrades[slot]},true));
+          label:hero.name+' · '+slotNames[slot]+' · '+faceText(improved)});
+        node.append(faceBadge(improved,true));
+        describeFace(node,improved);
         return node;
       }))),hero.color)))]:[]));
 }
@@ -533,6 +529,8 @@ function gearUI() {
     const netRow=el('div','gear-faces');
     dice[idx].forEach((face,i)=>{
       const badge=faceBadge(face,true);
+      badge.tabIndex=0;
+      describeFace(badge,face);
       if (faceText(face)!==faceText(original[idx][i])) badge.classList.add('selected');
       netRow.append(badge);
     });
@@ -586,6 +584,7 @@ function modal() {
 }
 function render() {
   const focus=(document.activeElement as HTMLElement|null)?.dataset.focus;
+  faceInspector.close();
   document.body.dataset.act=String(run?.act??0);
   document.body.dataset.screen=menu?'title':run?.phase??'title';
   const state=run;

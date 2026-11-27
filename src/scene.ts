@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { f } from './content.ts';
-import { icon } from './labels.ts';
+import { artworkUrl, faceArtwork } from './face-art.ts';
+import { facePips, icon } from './labels.ts';
 import type { Enemy, Face, Hero } from './types.ts';
 
 const themes = [
@@ -112,8 +113,22 @@ function creature(enemy: Enemy,act: number): THREE.Group {
 }
 
 const textureCache = new Map<string,THREE.MeshStandardMaterial>();
-function dieMaterial(face: Face, color: string) {
-  const key = face.kind + '/' + face.pips + '/' + color;
+const artCache = new Map<string,Promise<HTMLImageElement | null>>();
+function loadArt(id: string) {
+  let loaded = artCache.get(id);
+  if (!loaded) {
+    const art = new Image();
+    art.src = artworkUrl(id);
+    loaded = art.decode().then(() => art,() => null);
+    artCache.set(id,loaded);
+  }
+  return loaded;
+}
+
+function dieMaterial(face: Face, color: string, repaint: () => void) {
+  const {image,badges} = faceArtwork(face);
+  const value = facePips(face);
+  const key = [image,...badges,value,color].join('/');
   let mat = textureCache.get(key);
   if (!mat) {
     const surface = document.createElement('canvas');
@@ -124,18 +139,37 @@ function dieMaterial(face: Face, color: string) {
     ctx.fillStyle = '#201a22';
     ctx.fillRect(5,5,118,118);
     ctx.fillStyle = '#f5e6ca';
-    ctx.font = 'bold 51px system-ui';
+    ctx.font = 'bold 66px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(icon[face.kind],64,face.kind === 'blank' ? 64 : 51);
-    if (face.kind !== 'blank') {
-      ctx.font = 'bold 33px system-ui';
-      ctx.fillText(String(face.pips),64,94);
-    }
+    ctx.fillText(icon[face.kind],64,64);
+    const drawPips = () => {
+      if (!value) return;
+      ctx.fillStyle = '#141118';
+      ctx.fillRect(9,91,31,28);
+      ctx.fillStyle = '#fff8e9';
+      ctx.font = 'bold 23px system-ui';
+      ctx.fillText(value,24,105);
+    };
+    drawPips();
     const texture = new THREE.CanvasTexture(surface);
     texture.colorSpace = THREE.SRGBColorSpace;
     mat = new THREE.MeshStandardMaterial({ map:texture,roughness:0.83 });
     textureCache.set(key,mat);
+    Promise.all([image,...badges].map(loadArt)).then(([base,...accents]) => {
+      if (base) ctx.drawImage(base,5,5,118,118);
+      for (const [index,accent] of accents.entries()) {
+        if (!accent) continue;
+        const x = 94 - Math.floor(index/3)*26;
+        const y = 9 + index%3*26;
+        ctx.fillStyle = '#141118';
+        ctx.fillRect(x,y,25,25);
+        ctx.drawImage(accent,x+1,y+1,23,23);
+      }
+      drawPips();
+      texture.needsUpdate = true;
+      repaint();
+    });
   }
   return mat;
 }
@@ -167,6 +201,7 @@ export class Battlefield {
   private sparkRaf = 0;
   private view: Board | null = null;
   private raf = 0;
+  private artRaf = 0;
   private viewport = {width:0,height:0};
   private size: ResizeObserver | null = null;
   private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -297,7 +332,7 @@ export class Battlefield {
     });
     this.dice.clear();
     this.cubes = view.dice.map((die,i) => {
-      const mesh = new THREE.Mesh(box,die.faces.map(face => dieMaterial(face,die.color)));
+      const mesh = new THREE.Mesh(box,die.faces.map(face => dieMaterial(face,die.color,this.repaintArt)));
       const rest = new THREE.Vector3((i-2)*.9,.37,.72);
       const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(-.46,(i%2 ? 1 : -1)*.32,(i-2)*.12,'YXZ'));
       const pose = die.anchor
@@ -365,6 +400,13 @@ export class Battlefield {
   private paint() {
     if (this.view) this.renderer?.render(this.scene,this.camera);
   }
+  private repaintArt = () => {
+    if (this.artRaf) return;
+    this.artRaf = requestAnimationFrame(() => {
+      this.artRaf = 0;
+      this.paint();
+    });
+  };
 }
 
 export const titleDice = (heroes: Hero[]) => heroes.map((hero,i) => ({ faces:[...hero.faces.slice(0,5),f('blank')],color:hero.color,rolled:i%5 }));

@@ -16,10 +16,13 @@ const tagLabels = [
 ];
 export const tagName = Object.fromEntries(tags.map((tag, i) => [tag, tagLabels[i]])) as Record<Tag,string>;
 
+export function facePips(face: Face): string {
+  return ['blank','refresh','redirect','dodge','reroll'].includes(face.kind) ? '' : String(face.pips);
+}
+
 export function faceText(face: Face): string {
-  if (face.kind === 'blank') return 'Blank';
-  const value = ['refresh','redirect','dodge','reroll'].includes(face.kind) ? '' : ' ' + face.pips;
-  return kindName[face.kind] + value + (face.tags?.length ? ' · ' + face.tags.map(tag => tagName[tag]).join(' · ') : '');
+  const value = facePips(face);
+  return kindName[face.kind] + (value ? ' ' + value : '') + (face.tags?.length ? ' · ' + face.tags.map(tag => tagName[tag]).join(' · ') : '');
 }
 
 export const slotNames = ['Left','Middle','Top','Bottom','Right','Far right'];
