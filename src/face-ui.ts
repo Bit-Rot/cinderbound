@@ -4,7 +4,11 @@ import { facePips, faceText, kindName, slotNames, tagName } from './labels.ts';
 import type { Face } from './types.ts';
 
 export const netOrder = [2, 0, 1, 4, 5, 3];
-const dice = new WeakMap<HTMLElement, { name: string; faces: Face[]; rolled: number }>();
+type DieInspection = {
+  name: string; faces: readonly (Face | undefined)[]; rolled?: number;
+  title?: string; edits?: readonly number[]; hover?: boolean;
+};
+const dice = new WeakMap<HTMLElement, DieInspection>();
 const faces = new WeakMap<HTMLElement, Face>();
 
 function image(id: string, className: string) {
@@ -32,12 +36,12 @@ export function faceBadge(face: Face, compact = false) {
   return node;
 }
 
-export function inspectDie(node: HTMLElement, name: string, faces: Face[], rolled: number) {
+export function inspectDie(node: HTMLElement, die: DieInspection) {
   node.dataset.inspectDie = '';
   node.setAttribute('aria-haspopup','dialog');
   node.setAttribute('aria-expanded','false');
   node.setAttribute('aria-keyshortcuts','I');
-  dice.set(node,{name,faces,rolled});
+  dice.set(node,die);
 }
 
 export function describeFace(node: HTMLElement, face: Face) {
@@ -64,7 +68,8 @@ const findFace = (target: EventTarget | null) => closest(target,'[data-face-help
 function position(panel: HTMLElement, anchor: HTMLElement, beside: boolean) {
   const rect = anchor.getBoundingClientRect();
   const width = document.documentElement.clientWidth;
-  const height = window.innerHeight;
+  const controls = beside ? anchor.closest('.combat-board')?.querySelector('.turnbar') : null;
+  const height = Math.min(window.innerHeight,controls?.getBoundingClientRect().top ?? Infinity);
   const gap = 9;
   const w = panel.offsetWidth;
   const h = panel.offsetHeight;
@@ -86,6 +91,7 @@ export class FaceInspector {
   private hoverTimer = 0;
   private press: Press | null = null;
   private suppressClick: HTMLElement | null = null;
+  private hoverable = matchMedia('(any-hover: hover)');
 
   constructor(private root: HTMLElement) {
     this.panel.id = 'face-inspector';
@@ -101,6 +107,7 @@ export class FaceInspector {
       const node = findDie(event.target);
       if (!node) return;
       event.preventDefault();
+      if (this.root.hasAttribute('data-imprint-dragging')) return;
       if (this.press) this.suppressClick = node;
       this.cancelPress();
       this.showDie(node,true);
@@ -129,10 +136,14 @@ export class FaceInspector {
         this.showDie(die,true,true);
       }
     },true);
+    const updatePosition = () => {
+      if (this.pinned && this.anchor) position(this.panel,this.anchor,true);
+      else if (!this.press) this.close();
+    };
     document.addEventListener('scroll',event => {
-      if (!this.panel.contains(event.target as Node)) this.close();
+      if (!this.panel.contains(event.target as Node)) updatePosition();
     },{capture:true,passive:true});
-    window.addEventListener('resize',() => this.close());
+    window.addEventListener('resize',updatePosition);
     window.addEventListener('blur',() => this.close());
   }
 
@@ -149,6 +160,10 @@ export class FaceInspector {
     }
     this.panel.remove();
     if (returnFocus) anchor?.focus({preventScroll:true});
+  }
+
+  isPinnedTo(anchor: HTMLElement) {
+    return this.pinned && this.anchor===anchor;
   }
 
   private cancelPress() {
@@ -171,13 +186,13 @@ export class FaceInspector {
   }
 
   private pointerOver(event: PointerEvent) {
-    if (event.pointerType==='touch') return;
+    if (!this.hoverable.matches || event.pointerType==='touch' || this.root.hasAttribute('data-imprint-dragging')) return;
     if (this.panel.contains(event.target as Node)) {
       clearTimeout(this.hoverTimer);
       return;
     }
     const die = findDie(event.target);
-    if (die) {
+    if (die && dice.get(die)?.hover!==false) {
       if (this.pinned && this.anchor!==die) return;
       clearTimeout(this.hoverTimer);
       if (this.anchor!==die) this.hoverTimer = window.setTimeout(() => this.showDie(die),200);
@@ -190,7 +205,8 @@ export class FaceInspector {
   private pointerOut(event: PointerEvent) {
     if (event.pointerType==='touch' || this.pinned) return;
     const leavingPanel = this.panel.contains(event.target as Node);
-    const source = findDie(event.target) ?? findFace(event.target);
+    const die = findDie(event.target);
+    const source = die && dice.get(die)?.hover!==false ? die : findFace(event.target);
     const next = event.relatedTarget;
     if (next instanceof Node && (this.panel.contains(next) || source?.contains(next) || this.anchor?.contains(next))) return;
     if (!source && !leavingPanel) return;
@@ -217,7 +233,7 @@ export class FaceInspector {
     this.pinned = pinned;
     this.panel.className = 'face-popover die-inspection';
     this.panel.setAttribute('role','dialog');
-    this.panel.setAttribute('aria-label',die.name + ' die faces');
+    this.panel.setAttribute('aria-label',die.title ? die.title + ' faces' : die.name + ' die faces');
     const close = el('button','inspect-close','×');
     close.type = 'button';
     close.setAttribute('aria-label','Close die faces');
@@ -225,25 +241,32 @@ export class FaceInspector {
     const chart = el('div','face-net inspect-chart');
     const detail = el('div','inspect-detail');
     detail.setAttribute('aria-live','polite');
-    let active = die.rolled >= 0 ? die.rolled : 0;
+    let active = die.rolled ?? die.faces.findIndex(Boolean);
+    if (active<0) active=Math.max(0,die.faces.findIndex(Boolean));
     const select = (slot: number) => {
       active = slot;
       for (const entry of chart.querySelectorAll('button')) entry.setAttribute('aria-pressed',String(Number(entry.dataset.slot)===slot));
-      detail.replaceChildren(...description(die.faces[slot]));
+      const face = die.faces[slot];
+      detail.replaceChildren(...(face ? description(face) : [
+        el('strong','face-description-title','Unchanged face'),
+        el('p','face-description-base','This imprint leaves the die’s existing face in this slot.'),
+      ]));
     };
     for (const slot of netOrder) {
       const face = die.faces[slot];
-      const tile = el('button','net-slot inspect-face slot-'+slot+(slot===die.rolled?' rolled-face':''),faceBadge(face));
+      const tile = el('button','net-slot inspect-face slot-'+slot+
+        (slot===die.rolled?' rolled-face':'')+(die.edits?.includes(slot)?' etched':''),
+        face ? faceBadge(face) : '—');
       tile.type = 'button';
       tile.dataset.slot = String(slot);
-      tile.setAttribute('aria-label',slotNames[slot]+' · '+faceText(face)+(slot===die.rolled?' · Rolled face':''));
-      tile.onpointerover = event => { if (event.pointerType!=='touch' && slot!==active) select(slot); };
+      tile.setAttribute('aria-label',slotNames[slot]+' · '+(face ? faceText(face) : 'Unchanged face')+(slot===die.rolled?' · Rolled face':''));
+      tile.onpointerover = event => { if (this.hoverable.matches && event.pointerType!=='touch' && slot!==active) select(slot); };
       tile.onfocus = () => { if (slot!==active) select(slot); };
       tile.onclick = () => select(slot);
       chart.append(tile);
     }
     select(active);
-    this.panel.replaceChildren(el('div','inspect-header',el('h2','',die.name+'’s die'),close),chart,detail);
+    this.panel.replaceChildren(el('div','inspect-header',el('h2','',die.title ?? die.name+'’s die'),close),chart,detail);
     anchor.setAttribute('aria-expanded','true');
     anchor.setAttribute('aria-controls',this.panel.id);
     this.present(anchor,true);

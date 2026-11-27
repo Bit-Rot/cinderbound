@@ -11,7 +11,7 @@ import {
 } from './run.ts';
 import type { GearSlot, GearSource } from './run.ts';
 import { Battlefield, titleDice } from './scene.ts';
-import type { Face, Fight, Hero, Imprint, RoomType, Run, Unit } from './types.ts';
+import type { Face, Fight, Imprint, RoomType, Run, Unit } from './types.ts';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const stage = el('div','stage');
@@ -37,7 +37,6 @@ let treatMode = false;
 let panel: 'gear' | 'menu' | null = null;
 let gearFrom: GearSource | null = null;
 let gearTo: GearSlot | null | undefined;
-let dragImprint: string | null = null;
 
 const scene = new Battlefield(stage);
 const faceInspector = new FaceInspector(app);
@@ -301,7 +300,7 @@ function combatUI(fight: Fight) {
     });
     if (!canPick) die.setAttribute('aria-disabled','true');
     skin(die,member.color);
-    inspectDie(die,member.name,ctx.dice[i],fight.rolled[i] ?? -1);
+    inspectDie(die,{name:member.name,faces:ctx.dice[i],rolled:fight.rolled[i]});
     if (face) die.append(faceBadge(face));
     if (loose) {
       die.style.gridArea='die-'+i;
@@ -373,20 +372,18 @@ function perform(target:number) {
   if (run?.fight?.queue.length!==count) scene.impact(isHostile(face)?'enemy':'party',target);
 }
 
-function net(hero?:Hero, offer?:Imprint, preview?:Hero) {
+function net(faces: readonly (Face|undefined)[], edits: readonly number[] = [], upgrades: readonly number[] = []) {
   const set=el('span','face-net');
   for (const slot of netOrder) {
-    const changed=offer?.edits.find(edit=>edit.slot===slot);
-    const base=hero?.faces[slot];
-    const cell=el('span','net-slot slot-'+slot+(changed?' etched':''));
+    const cell=el('span','net-slot slot-'+slot+(edits.includes(slot)?' etched':''));
     cell.setAttribute('aria-label',slotNames[slot]);
-    const resolved=preview?.faces[slot]??base??changed?.face;
-    if (resolved) {
-      cell.append(faceBadge(resolved,true));
-      describeFace(cell,resolved);
+    const face=faces[slot];
+    if (face) {
+      cell.append(faceBadge(face,true));
+      describeFace(cell,face);
     }
     else cell.append(symbol('·'));
-    if (hero && hero.upgrades[slot] && (!changed || !preview)) cell.append(el('small','upgrade-mark','+'+hero.upgrades[slot]));
+    if (upgrades[slot]) cell.append(el('small','upgrade-mark','+'+upgrades[slot]));
     set.append(cell);
   }
   return set;
@@ -396,56 +393,173 @@ function imprintOffers(ids:string[], priced:boolean) {
   const row=el('div','offers');
   for (const id of ids) {
     const item=imprintById[id];
-    const node=button('',()=>{imprintId=imprintId===id?null:id;imprintHero=-1;render();},{
-      cls:'offer rarity-'+item.rarity,disabled:priced&&run!.gold<prices.imprint,id:id,pressed:imprintId===id,label:item.name+' · '+item.rarity,
+    const affordable=!priced||run!.gold>=prices.imprint;
+    const node=button('',()=>{
+      if (!affordable) return;
+      imprintId=imprintId===id?null:id;
+      imprintHero=-1;
+      render();
+    },{
+      cls:'offer rarity-'+item.rarity,id:id,pressed:imprintId===id,label:item.name+' · '+item.rarity,
     });
-    node.append(el('span','rarity',item.rarity),el('strong','',item.name),net(undefined,item),
+    const faces=Array.from({length:6},(_,slot)=>item.edits.find(edit=>edit.slot===slot)?.face);
+    const edits=item.edits.map(edit=>edit.slot);
+    node.append(el('span','rarity',item.rarity),el('strong','',item.name),net(faces,edits),
       ...(priced?[money(prices.imprint)]:[]));
-    if (matchMedia('(pointer:fine)').matches) {
-      node.draggable=true;
-      node.ondragstart=e=>{dragImprint=id;e.dataTransfer?.setData('text/plain',id);};
-      node.ondragend=()=>{dragImprint=null;};
-    }
+    inspectDie(node,{name:item.name,title:item.name+' imprint',faces,edits,hover:false});
+    if (affordable) node.dataset.dragImprint=id;
+    else node.setAttribute('aria-disabled','true');
     row.append(node);
   }
   return row;
 }
+
+function imprintResult(state:Run,offer:Imprint,index:number) {
+  const hero=imprintPreview(state.heroes[index],offer.id)!;
+  const heroes=state.heroes.map((member,i)=>i===index?hero:member);
+  return {faces:diceFaces(heroes)[index],edits:offer.edits.map(edit=>edit.slot),upgrades:hero.upgrades};
+}
+
+function imprintOn(state:Run,id:string,index:number) {
+  change(()=>applyImprint(state,id,index),{message:imprintById[id].name+' imprinted on '+state.heroes[index].name});
+}
+
 function imprintTargets() {
   const state=run!;
+  const dice=diceFaces(state.heroes);
   const offer=imprintId ? imprintById[imprintId] : undefined;
   const root=el('div','imprint-targets');
   for (let i=0;i<state.heroes.length;i++) {
     const hero=state.heroes[i];
-    const node=button('',()=>{if(offer){imprintHero=i;render();}},{
-      cls:'target-card '+(imprintHero===i?'selected':''), id:'imprint-target-'+i,
-    });
-    skin(node,hero.color);
-    node.append(el('strong','',symbol(hero.icon),hero.name),net(hero));
-    node.ondragover=e=>{if(dragImprint)e.preventDefault();};
-    node.ondrop=e=>{
-      if(!dragImprint)return;
-      e.preventDefault();
-      imprintId=dragImprint;
-      dragImprint=null;
+    const node=button('',()=>{
+      if (!offer) return;
       imprintHero=i;
       render();
-    };
+      if (matchMedia('(pointer:coarse)').matches) ui.querySelector('.review')?.scrollIntoView({block:'nearest'});
+    },{
+      cls:'target-card', id:'imprint-target-'+i,pressed:offer?imprintHero===i:undefined,
+    });
+    skin(node,hero.color);
+    node.dataset.imprintTarget=String(i);
+    node.append(el('strong','',symbol(hero.icon),hero.name),net(dice[i],[],hero.upgrades));
+    inspectDie(node,{name:hero.name,faces:dice[i],hover:false});
     root.append(node);
   }
   if (!offer || imprintHero<0) return root;
-  const hero=state.heroes[imprintHero], preview=imprintPreview(hero,offer.id)!;
+  const hero=state.heroes[imprintHero];
+  const preview=imprintResult(state,offer,imprintHero);
+  const previewNet=el('div','review-net',net(preview.faces,preview.edits,preview.upgrades));
+  previewNet.tabIndex=0;
+  previewNet.setAttribute('role','group');
+  previewNet.setAttribute('aria-label',hero.name+' after imprint');
+  inspectDie(previewNet,{name:hero.name,title:hero.name+' after imprint',faces:preview.faces,edits:preview.edits,hover:false});
   const review=el('div','review',heading(hero.name+' · '+offer.name),
-    el('div','changes',...offer.edits.map(({slot,face})=>el('div','change-row',
+    el('div','changes',...offer.edits.map(({slot})=>el('div','change-row',
       el('strong','',slotNames[slot]),
-      el('span','before',faceText(hero.faces[slot])+(hero.upgrades[slot]?' +'+hero.upgrades[slot]:'')),
-      el('span','after',faceText(face)),
+      el('span','before',faceText(dice[imprintHero][slot])+(hero.upgrades[slot]?' · +'+hero.upgrades[slot]+' camp':'')),
+      el('span','after',faceText(preview.faces[slot])),
     ))),
-    el('div','review-net',net(hero,offer,preview)),
+    previewNet,
     el('div','modal-actions',button('Back',()=>{imprintHero=-1;render();}),
-      button('Imprint',()=>change(()=>applyImprint(state,offer.id,imprintHero)),{cls:'button primary',id:'apply-imprint'})));
-  if (matchMedia('(pointer:coarse)').matches) requestAnimationFrame(()=>review.scrollIntoView({block:'nearest'}));
+      button('Imprint',()=>imprintOn(state,offer.id,imprintHero),{cls:'button primary',id:'apply-imprint'})));
   return el('div','targets-and-preview',root,review);
 }
+
+function imprintPicker(ids:string[],priced:boolean) {
+  const touch=matchMedia('(pointer:coarse)').matches;
+  return el('section','imprint-picker',imprintOffers(ids,priced),
+    el('p','imprint-hint',touch?'Drag onto a die · Hold a chart to inspect':'Drag an imprint onto a die'),
+    imprintTargets());
+}
+
+type ImprintDrag = {
+  id: string; source: HTMLElement; pointer: number; x: number; y: number;
+  ghost?: HTMLElement; preview?: { card: HTMLElement; original: HTMLElement };
+};
+let dragImprint: ImprintDrag | null = null;
+let suppressImprintClick = false;
+
+function imprintTargetAt(event:PointerEvent) {
+  return document.elementFromPoint(event.clientX,event.clientY)?.closest<HTMLElement>('[data-imprint-target]');
+}
+
+function restoreImprintTarget(drag:ImprintDrag) {
+  if (!drag.preview) return;
+  const {card,original}=drag.preview;
+  card.querySelector('.face-net')?.replaceWith(original);
+  card.classList.remove('imprint-previewing');
+  drag.preview=undefined;
+}
+
+function clearImprintDrag() {
+  const drag=dragImprint;
+  dragImprint=null;
+  if (drag) {
+    restoreImprintTarget(drag);
+    drag.ghost?.remove();
+    app.removeAttribute('data-imprint-dragging');
+  }
+  return drag;
+}
+
+app.addEventListener('pointerdown',event=>{
+  suppressImprintClick=false;
+  const source=event.target instanceof Element ? event.target.closest<HTMLElement>('[data-drag-imprint]') : null;
+  if (!source || dragImprint || !event.isPrimary || event.button!==0) return;
+  dragImprint={id:source.dataset.dragImprint!,source,pointer:event.pointerId,x:event.clientX,y:event.clientY};
+});
+
+document.addEventListener('pointermove',event=>{
+  const drag=dragImprint;
+  if (!drag || !run || event.pointerId!==drag.pointer) return;
+  if (event.pointerType==='mouse' && !(event.buttons&1)) {
+    clearImprintDrag();
+    return;
+  }
+  if (!drag.ghost) {
+    if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8) return;
+    if (faceInspector.isPinnedTo(drag.source)) {
+      clearImprintDrag();
+      return;
+    }
+    faceInspector.close();
+    const chart=drag.source.querySelector('.face-net')!;
+    drag.ghost=el('div','imprint-ghost',el('strong','',imprintById[drag.id].name),chart.cloneNode(true));
+    drag.ghost.setAttribute('aria-hidden','true');
+    app.setAttribute('data-imprint-dragging','');
+    app.append(drag.ghost);
+  }
+  drag.ghost.style.transform=`translate(${event.clientX}px,${event.clientY}px) translate(-50%,-112%)`;
+  const target=imprintTargetAt(event);
+  if (target===drag.preview?.card) return;
+  restoreImprintTarget(drag);
+  const original=target?.querySelector<HTMLElement>('.face-net');
+  if (target && original) {
+    const preview=imprintResult(run,imprintById[drag.id],Number(target.dataset.imprintTarget));
+    original.replaceWith(net(preview.faces,preview.edits,preview.upgrades));
+    target.classList.add('imprint-previewing');
+    drag.preview={card:target,original};
+  }
+});
+
+document.addEventListener('pointerup',event=>{
+  if (dragImprint?.pointer!==event.pointerId) return;
+  const target=imprintTargetAt(event);
+  const drag=clearImprintDrag();
+  if (!drag?.ghost) return;
+  suppressImprintClick=true;
+  if (target && run) imprintOn(run,drag.id,Number(target.dataset.imprintTarget));
+});
+document.addEventListener('pointercancel',event=>{
+  if (dragImprint?.pointer===event.pointerId) clearImprintDrag();
+});
+window.addEventListener('blur',clearImprintDrag);
+app.addEventListener('click',event=>{
+  if (!suppressImprintClick || event.detail===0) return;
+  suppressImprintClick=false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+},true);
 
 function itemCard(id:string, action?:()=>void, label?:string, disabled=false) {
   const gear=itemById[id];
@@ -460,7 +574,7 @@ function rewardUI() {
   const reward=state.reward!;
   return el('section','room-panel reward',heading(reward.item?'Elite spoils':'Spoils'),
     ...(reward.item?[el('div','elite-loot',itemCard(reward.item))]:[]),
-    imprintOffers(reward.imprints,false),imprintTargets(),
+    imprintPicker(reward.imprints,false),
     el('div','modal-actions',button('Skip',()=>change(()=>skip(state)),{id:'skip-reward'})));
 }
 
@@ -468,8 +582,7 @@ function shopUI() {
   const state=run!;
   const shop=state.shop!;
   return el('section','room-panel shop',heading('Shop'),
-    imprintOffers(shop.imprints,true),
-    ...(imprintId?[imprintTargets()]:[]),
+    ...(shop.imprints.length?[imprintPicker(shop.imprints,true)]:[]),
     el('div','shop-gear',...shop.items.map(id=>itemCard(id,()=>change(()=>buy(state,id)),'Buy · '+prices.item,state.gold<prices.item))),
     el('div','modal-actions',
       button('Treat · '+prices.treatment,()=>{treatMode=!treatMode;render();},{
@@ -584,6 +697,7 @@ function modal() {
 }
 function render() {
   const focus=(document.activeElement as HTMLElement|null)?.dataset.focus;
+  clearImprintDrag();
   faceInspector.close();
   document.body.dataset.act=String(run?.act??0);
   document.body.dataset.screen=menu?'title':run?.phase??'title';
@@ -636,7 +750,8 @@ function render() {
 }
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
-    if(panel) {panel=null;render();}
+    if (dragImprint) suppressImprintClick=!!clearImprintDrag()?.ghost;
+    else if(panel) {panel=null;render();}
     else if(selected||selectedIntent>=0||imprintHero>=0){selected=null;selectedIntent=-1;imprintHero=-1;render();}
   }
 });

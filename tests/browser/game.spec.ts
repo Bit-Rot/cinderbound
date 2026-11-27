@@ -1,14 +1,34 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { f, IMPRINTS, ITEMS } from '../../src/content.ts';
-import { choices, newRun, rollDice, saveKey, travel } from '../../src/run.ts';
+import { startFight } from '../../src/fight.ts';
+import { choices, fightContext, newRun, prices, rollDice, saveKey, travel } from '../../src/run.ts';
 import type { Run } from '../../src/types.ts';
 
 const path = process.env.CINDERBOUND_URL ? './' : '/';
 
-async function saved(page: import('@playwright/test').Page, run: Run) {
+async function saved(page: Page, run: Run) {
   await page.addInitScript(({key,value})=>{
     if (!localStorage.getItem(key)) localStorage.setItem(key,value);
   },{key:saveKey,value:JSON.stringify(run)});
+}
+
+async function longPress(page: Page, browserName: string, control: Locator, chart: Locator) {
+  await control.scrollIntoViewIfNeeded();
+  if (browserName==='chromium') {
+    const session=await page.context().newCDPSession(page);
+    const bounds=(await control.boundingBox())!;
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2}]});
+    await expect(chart).toBeVisible();
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await session.detach();
+  } else {
+    const pointer={pointerId:1,pointerType:'touch',isPrimary:true,button:0,bubbles:true};
+    await control.dispatchEvent('pointerdown',pointer);
+    await expect(chart).toBeVisible();
+    await control.dispatchEvent('pointerup',pointer);
+    await control.dispatchEvent('click',{bubbles:true});
+  }
+  await expect(chart).toBeVisible();
 }
 
 test('enter combat, inspect intent, roll, assign and reload', async ({page,isMobile}, info) => {
@@ -72,22 +92,8 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   await page.getByRole('button',{name:'Continue'}).click();
   const die=page.locator('[data-focus="die-0"]');
   const chart=page.getByRole('dialog',{name:'Iona die faces'});
-  if (!isMobile) {
-    await die.hover();
-  } else if (browserName==='chromium') {
-    const session=await page.context().newCDPSession(page);
-    const bounds=(await die.boundingBox())!;
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2}]});
-    await expect(chart).toBeVisible();
-    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-    await session.detach();
-  } else {
-    const pointer={pointerId:1,pointerType:'touch',isPrimary:true,button:0,bubbles:true};
-    await die.dispatchEvent('pointerdown',pointer);
-    await expect(chart).toBeVisible();
-    await die.dispatchEvent('pointerup',pointer);
-    await die.dispatchEvent('click',{bubbles:true});
-  }
+  if (isMobile) await longPress(page,browserName,die,chart);
+  else await die.hover();
   await expect(chart).toBeVisible();
   await expect(chart.locator('.inspect-face')).toHaveCount(6);
   await expect(die).toHaveClass(/tray-die/);
@@ -140,26 +146,76 @@ test('landscape combat keeps both sides and the turn controls in view', async ({
   await expect(page.locator('.tray-die')).toHaveCount(5);
 });
 
-test('preview and confirm a multi-face imprint, then transfer gear',async({page,isMobile})=>{
+test('portrait combat shows the party, dice and all enemies together',async({page},info)=>{
+  await page.setViewportSize({width:320,height:568});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const fixture=newRun('portrait-fixture');
+  travel(fixture,choices(fixture)[0]);
+  fixture.fight=startFight(fightContext(fixture),'normal',3,3);
+  rollDice(fixture);
+  fixture.fight.rolled[0]=0;
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  const party=(await page.locator('.hero-list').boundingBox())!;
+  const enemies=(await page.locator('.enemy-list').boundingBox())!;
+  const rack=(await page.locator('.rack').boundingBox())!;
+  const actions=(await page.locator('.turnbar').boundingBox())!;
+  expect(party.x+party.width).toBeLessThan(rack.x);
+  expect(rack.x+rack.width).toBeLessThan(enemies.x);
+  expect(Math.max(party.y+party.height,enemies.y+enemies.height,rack.y+rack.height)).toBeLessThan(actions.y);
+  expect(actions.y+actions.height).toBeLessThanOrEqual(569);
+  await expect(page.locator('.enemy')).toHaveCount(3);
+  await expect(page.locator('.hero-row .empty-dock')).toHaveCount(5);
+  await page.screenshot({path:'out/'+info.project.name+'-portrait-battle.png'});
+  await page.getByRole('button',{name:'Done rolling'}).click();
+  await expect(page.locator('.hero-row .dock-die')).toHaveCount(5);
+  await page.locator('[data-focus="die-0"]').click();
+  await expect(page.locator('.enemy.legal')).toHaveCount(3);
+  await page.locator('.enemy.legal').last().click();
+  await expect(page.getByRole('button',{name:'Undo'})).toBeEnabled();
+});
+
+test('inspect and confirm a multi-face imprint, then transfer gear',async({page,isMobile,browserName})=>{
   const fixture=newRun('imprint-ui');
   fixture.phase='reward';
   fixture.heroes[0].upgrades.fill(1);
   fixture.inventory=[ITEMS[0].id];
-  fixture.reward={imprints:[IMPRINTS.find(entry=>entry.edits.length===3)!.id,...IMPRINTS.slice(8,10).map(entry=>entry.id)],item:ITEMS[0].id};
+  const imprint=IMPRINTS.find(entry=>entry.edits.length===3)!;
+  fixture.reward={imprints:[imprint.id,...IMPRINTS.slice(8,10).map(entry=>entry.id)],item:ITEMS[0].id};
   await saved(page,fixture);
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await expect(page.getByRole('heading',{name:'Elite spoils'})).toBeVisible();
-  if(isMobile){
-    await page.locator('.offer').first().tap();
-    await page.locator('.target-card').first().tap();
-  } else {
+  const offer=page.locator('.offer').first();
+  const target=page.locator('.target-card').first();
+  const offerChart=page.getByRole('dialog',{name:imprint.name+' imprint faces'});
+  if (isMobile) await longPress(page,browserName,offer.locator('.face-net'),offerChart);
+  else {
     await page.locator('.offer [data-face-help]').first().hover();
     await expect(page.getByRole('tooltip')).toBeVisible();
-    await page.locator('.offer').first().dragTo(page.locator('.target-card').first());
+    await offer.press('i');
   }
+  await expect(offerChart.locator('.inspect-face')).toHaveCount(6);
+  await expect(offerChart.getByRole('button',{name:/Unchanged face/})).toHaveCount(3);
+  await expect(offer).toHaveAttribute('aria-pressed','false');
+  await offerChart.getByRole('button',{name:'Close die faces'}).click();
+  await offer.click();
+  const dieChart=page.getByRole('dialog',{name:'Iona die faces'});
+  if (isMobile) await longPress(page,browserName,target.locator('.face-net'),dieChart);
+  else await target.press('i');
+  await expect(dieChart.getByRole('button',{name:'Left · Damage 5'})).toBeVisible();
+  await expect(page.locator('.change-row')).toHaveCount(0);
+  await dieChart.getByRole('button',{name:'Close die faces'}).click();
+  await target.click();
   await expect(page.locator('.change-row')).toHaveCount(3);
   await expect(page.locator('.before').first()).toContainText('+1');
+  const resultingChart=page.getByRole('dialog',{name:'Iona after imprint faces'});
+  const result=page.locator('.review-net');
+  if (isMobile) await longPress(page,browserName,result,resultingChart);
+  else await result.press('i');
+  await expect(resultingChart.locator('.etched')).toHaveCount(3);
+  await resultingChart.getByRole('button',{name:'Close die faces'}).click();
   await page.getByRole('button',{name:'Imprint',exact:true}).click();
   await expect(page.locator('.map-graph')).toBeVisible();
   await page.getByRole('button',{name:'Equipment',exact:true}).click();
@@ -172,6 +228,54 @@ test('preview and confirm a multi-face imprint, then transfer gear',async({page,
   await page.getByRole('button',{name:'Confirm gear'}).click();
   await expect(page.locator('[data-focus="gear-slot-1-1"]')).toContainText(ITEMS[0].name);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
+
+test('dragging a shop imprint previews the changes and applies it on drop',async({page,isMobile,browserName})=>{
+  const fixture=newRun('imprint-drag');
+  const imprint=IMPRINTS.find(entry=>entry.edits.length===3)!;
+  fixture.phase='shop';
+  fixture.gold=prices.imprint+10;
+  fixture.shop={items:[],imprints:[imprint.id],treated:false};
+  fixture.heroes[0].upgrades.fill(1);
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  const source=page.locator('.offer');
+  const target=page.locator('.target-card').first();
+  const start=(await source.boundingBox())!;
+  const end=(await target.boundingBox())!;
+  const x=start.x+start.width/2;
+  const y=start.y+start.height/2;
+  const dx=end.x+end.width/2;
+  const dy=end.y+end.height/2;
+  if (!isMobile) {
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(dx,dy,{steps:5});
+    await expect(target.locator('.etched')).toHaveCount(3);
+    await page.mouse.up();
+  } else if (browserName==='chromium') {
+    const session=await page.context().newCDPSession(page);
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:dx,y:dy}]});
+    await expect(target.locator('.etched')).toHaveCount(3);
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await session.detach();
+  } else {
+    const pointer={pointerId:1,pointerType:'touch',isPrimary:true,button:0,bubbles:true};
+    await source.dispatchEvent('pointerdown',{...pointer,clientX:x,clientY:y});
+    await source.dispatchEvent('pointermove',{...pointer,clientX:dx,clientY:dy});
+    await expect(target.locator('.etched')).toHaveCount(3);
+    await source.dispatchEvent('pointerup',{...pointer,clientX:dx,clientY:dy});
+  }
+  await expect(page.locator('.offer')).toHaveCount(0);
+  await expect(page.locator('.topbar .coin')).toHaveText('◈10');
+  await expect(page.locator('.imprint-ghost')).toHaveCount(0);
+  const state=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)!) as Run,saveKey);
+  for (const {slot,face} of imprint.edits) {
+    expect(state.heroes[0].faces[slot]).toEqual(face);
+    expect(state.heroes[0].upgrades[slot]).toBe(0);
+  }
 });
 
 test('shop treatment and equipment can be purchased',async({page})=>{

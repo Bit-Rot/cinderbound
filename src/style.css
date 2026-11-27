@@ -298,6 +298,26 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
 }
 .offer:hover:not(:disabled),.target-card:hover { border-color:var(--accent); }
 .offer strong,.target-card strong { font-size:.95rem; overflow-wrap:anywhere; }
+.imprint-picker { display:grid; gap:8px; }
+.imprint-hint { text-align:center; color:var(--muted); font-size:.9rem; }
+.imprint-picker [data-inspect-die] { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.offer[aria-disabled="true"] { opacity:.58; cursor:help; }
+.offer[data-drag-imprint] { cursor:grab; touch-action:none; }
+[data-imprint-dragging] .target-card { border-style:dashed; border-color:var(--accent); }
+[data-imprint-dragging] .target-card.imprint-previewing {
+  border-style:solid; border-color:var(--accent-light);
+  background:color-mix(in srgb,var(--role) 22%,var(--night));
+  box-shadow:0 0 0 1px var(--accent);
+}
+.imprint-ghost {
+  position:fixed; z-index:11; top:0; left:0; width:130px; padding:6px; pointer-events:none;
+  display:grid; gap:4px; justify-items:center; text-align:center;
+  border:1px solid var(--accent); border-radius:7px; background:var(--panel); box-shadow:0 6px 20px #0b080de0;
+  font-size:.85rem;
+}
+.imprint-ghost .face-net { width:93px; }
+.imprint-ghost .net-slot { min-height:19px; }
+.imprint-ghost .face-face { width:19px; }
 .rarity { font-size:.77rem; color:var(--muted); text-transform:capitalize; }
 .rarity-uncommon .rarity { color:#9de0c7; }.rarity-rare .rarity { color:#edb1eb; }
 .face-net {
@@ -320,7 +340,7 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
 .changes { width:min(100%,545px); display:grid; gap:4px; font-size:.93rem; }
 .change-row { display:grid; grid-template-columns:.7fr 1.5fr 1.5fr; gap:5px; align-items:center; border-bottom:1px solid var(--line); padding:4px; }
 .before { color:var(--muted); }.after { color:#c4e9d6; }
-.review-net { width:160px; }
+.review-net { width:160px; cursor:help; }
 .shop-gear { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
 .gear-card { border:1px solid var(--line); border-radius:6px; background:var(--night); padding:8px; min-width:0; display:grid; gap:3px; }
 .gear-head { display:flex; gap:6px; align-items:center; }
@@ -351,36 +371,49 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
 }
 @media(orientation:portrait) {
   .battle-frame { width:100%; min-height:100svh; aspect-ratio:auto; }
-  .battle-frame .stage { inset:50px 0 auto; height:440px; }
-  .combat-board{
-    grid-template-columns:minmax(0,1fr); grid-template-areas:"enemies" "tray" "party" "turn";
-    grid-template-rows:auto minmax(206px,1fr) auto auto;
-    gap:7px; padding:8px 8px 0;
+  .battle-frame .stage { inset:50px 0 0; height:auto; }
+  .combat-board {
+    grid-template-columns:minmax(0,1.25fr) minmax(48px,.7fr) minmax(0,1.15fr);
+    grid-template-areas:"round round round" "party rack enemies" "detail detail detail" "turn turn turn";
+    grid-template-rows:auto minmax(min-content,1fr) auto auto;
+    gap:6px; padding:8px 7px 0;
   }
-  .combat-board.assigning { grid-template-rows:auto minmax(80px,1fr) auto auto; }
+  .combat-center { display:contents; }
+  .combat-center .round { grid-area:round; }
+  .combat-center .detail { grid-area:detail; font-size:.86rem; }
+  .hero-list,.enemy-list { grid-template-columns:minmax(0,1fr); gap:5px; }
+  .hero-row { grid-template-columns:minmax(0,1fr) clamp(36px,10cqw,54px); gap:3px; }
+  .combat-board .unit { min-height:50px; padding:4px 5px; gap:3px; }
+  .hero-glyph,.combat-board .enemy-glyph { width:18px; height:21px; font-size:.79rem; }
+  .combat-board .enemy { grid-template-columns:auto minmax(0,1fr); }
+  .combat-board .enemy-glyph { display:grid; }
+  .unit-body { gap:3px; }
+  .unit-top { gap:2px 5px; flex-wrap:wrap; justify-content:flex-start; }
+  .unit-top strong { font-size:clamp(.83rem,2.7cqw,1.12rem); }
+  .unit-bottom { flex-wrap:wrap; justify-content:flex-start; }
+  .hero .role { display:none; }
+  .hero .unit-bottom:empty { display:none; }
+  .hp-number,.enemy .intent,.enemy .target-name { font-size:.78rem; line-height:1.1; }
+  .enemy .intent { gap:3px; }
+  .enemy .target-name { padding:1px 3px; }
+  .rack {
+    grid-area:rack; align-self:center; grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"die-0" "die-1" "die-2" "die-3" "die-4";
+    grid-template-rows:repeat(5,clamp(54px,14cqw,80px)); gap:3px;
+  }
   .assigning .rack { display:none; }
-  .enemy-list{grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:4px;}
-  .hero-list{gap:3px;}
-  .hero-row{grid-template-columns:minmax(0,1fr) 52px;}
-  .unit{padding:4px 5px; gap:4px;}
-  .hero-glyph,.enemy-glyph{width:24px;height:29px;font-size:1rem;}
-  .unit-body{gap:2px;}
-  .unit-top strong{font-size:.92rem;}
-  .enemy .unit-top{flex-wrap:wrap;}
-  .enemy .intent{font-size:.82rem;}
-  .enemy .target-name{font-size:.81rem;}
-  .hero .unit-body{grid-template-columns:minmax(108px,1.4fr) minmax(12px,.55fr) minmax(29px,.4fr); align-items:center;}
-  .hero .unit-bottom{justify-content:flex-end;}
-  .hero .unit-bottom .role{display:none;}
-  .hero .unit-top{justify-content:flex-start;}
-  .hp-number{font-size:.84rem;}
-  .rack { max-width:370px; justify-self:center; }
-  .detail { font-size:.86rem; }
-  .turnbar{
+  .tray-die { width:min(100%,clamp(46px,13cqw,65px)); gap:1px; }
+  .tray-die .face-face { width:clamp(39px,11cqw,58px); height:clamp(39px,11cqw,58px); }
+  .die-name { padding-inline:4px; font-size:.72rem; }
+  .turnbar {
     grid-template-columns:1fr 1fr; position:sticky; bottom:0; z-index:3; background:#141119f7;
-    padding:6px 5px max(7px,env(safe-area-inset-bottom)); margin-inline:-8px;
+    padding:6px 5px max(7px,env(safe-area-inset-bottom)); margin-inline:-7px;
   }
-  .turnbar .spells{grid-area:1 / 1 / 2 / -1;}
+  .turnbar .spells { grid-area:1 / 1 / 2 / -1; }
+}
+@media(orientation:portrait) and (max-width:455px) {
+  .hero-glyph { display:none; }
+  .combat-board .unit.hero { grid-template-columns:minmax(0,1fr); }
 }
 @media(orientation:landscape) and (max-height:500px) {
   .battle-frame .topbar { min-height:35px; padding-block:2px; }
