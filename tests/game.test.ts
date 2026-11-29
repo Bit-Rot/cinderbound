@@ -210,15 +210,19 @@ test('elite gear is awarded once and shop purchases or treatment are limited',()
   assert.equal(run.heroes[0].wounds,0);
 });
 
-test('all six source slots are accounted for, including retired pain recipes',()=>{
+test('all six source slots are accounted for, including retired Pain and Death recipes',()=>{
   const cover=JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as {
-    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;face?:Face}[];
+    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;sourceKeywords:string[];face?:Face}[];
   }[];
   const retired=JSON.parse(readFileSync(new URL('../catalogue/source-healing.json',import.meta.url),'utf8'));
   const pain=JSON.parse(readFileSync(new URL('../catalogue/retired-pain-imprints.json',import.meta.url),'utf8')) as {
     imprint:{id:string;name:string;edits:{face:Face}[]}; sourceFaces:{hero:string;pips:number;keywords:string[]}[];
   }[];
+  const selfKill=JSON.parse(readFileSync(new URL('../catalogue/retired-self-kill-imprints.json',import.meta.url),'utf8')) as typeof pain;
   assert.equal(pain.length,21);
+  assert.equal(selfKill.length,5);
+  assert.equal(selfKill.flatMap(item=>item.sourceFaces).filter(face=>face.keywords.includes('death')).length,6);
+  for (const {imprint} of selfKill) assert.ok(!imprintById[imprint.id]);
   assert.ok(pain.some(item=>item.imprint.name==='Ember Engraving' && item.sourceFaces.some(face=>face.hero==='Coffin' && face.keywords.includes('pain'))));
   for (const {imprint} of pain) {
     assert.ok(imprint.edits.some(edit=>edit.face.tags?.includes('reckless')));
@@ -236,11 +240,13 @@ test('all six source slots are accounted for, including retired pain recipes',()
         continue;
       }
       if(slot.decision==='blank') { assert.equal(slot.imprint,undefined); continue; }
-      if(slot.decision==='pain') {
+      if(slot.decision==='pain'||slot.decision==='self-kill') {
         assert.equal(slot.imprint,undefined);
-        assert.ok(pain.some(row=>row.imprint.id===slot.retiredImprint && row.sourceFaces.some(face=>face.hero===hero)));
+        const archive=slot.decision==='self-kill'?selfKill:pain;
+        assert.ok(archive.some(row=>row.imprint.id===slot.retiredImprint && row.sourceFaces.some(face=>face.hero===hero)));
         continue;
       }
+      assert.ok(!slot.sourceKeywords.includes('death'));
       const imprinted=imprintById[slot.imprint!].edits.find(edit=>edit.slot===slot.slot);
       assert.deepEqual(imprinted?.face,slot.face);
     }

@@ -101,7 +101,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Self-kill (source Death)",
     "sourceFaces": [
       {
         "hero": "Hoarder",
@@ -270,7 +270,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Self-kill (source Death)",
     "sourceFaces": [
       {
         "hero": "Barbarian",
@@ -478,7 +478,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Self-kill (source Death)",
     "sourceFaces": [
       {
         "hero": "Roulette",
@@ -949,7 +949,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Self-kill (source Death)",
     "sourceFaces": [
       {
         "hero": "Ghast",
@@ -1152,7 +1152,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Self-kill (source Death)",
     "sourceFaces": [
       {
         "hero": "Vessel",

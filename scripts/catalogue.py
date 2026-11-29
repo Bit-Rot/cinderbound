@@ -353,12 +353,23 @@ def build(reference):
     return imprints,equipment,audit,coverage,retired
 
 def tune_imprints(imprints,audit,coverage):
-    balanced, archived, seen, resolved, balance_by_id = [], [], {}, {}, {}
+    balanced, archived, seen, resolved, balance_by_id = [], {}, {}, {}, {}
+    # Death kills its user in the source game. Check provenance independently of its
+    # current adaptation to Recoil, so a remap cannot bring it back into the draft.
+    self_kill_ids = {
+        record['imprint'] for hero in coverage for record in hero['slots']
+        if 'imprint' in record and 'death' in record['sourceKeywords']
+    }
+    recoil_ids = {
+        entry['id'] for entry in imprints
+        if any('reckless' in edit['face'].get('tags',[]) for edit in entry['edits'])
+    }
     # Filter and tune after identifying source recipes so their existing IDs and names stay stable.
     for entry in imprints:
         item_id=entry['id']
-        if any('reckless' in edit['face'].get('tags',[]) for edit in entry['edits']):
-            archived.append(dict(imprint=entry, reason='Pain or Recoil'))
+        if item_id in self_kill_ids or item_id in recoil_ids:
+            reason = 'Self-kill (source Death)' if item_id in self_kill_ids else 'Pain or Recoil'
+            archived[item_id]=dict(imprint=entry,reason=reason,sourceFaces=[])
             resolved[item_id]=None
             continue
         edits, balance=tune(entry['edits'])
@@ -370,7 +381,6 @@ def tune_imprints(imprints,audit,coverage):
             balance_by_id[item_id]=balance
         resolved[item_id]=seen[key]
 
-    retired_by_id={entry['imprint']['id']:entry for entry in archived}
     for hero in coverage:
         for record in hero['slots']:
             item_id=record.get('imprint')
@@ -379,8 +389,8 @@ def tune_imprints(imprints,audit,coverage):
             recipe=resolved[item_id]
             if recipe is None:
                 record['retiredImprint']=record.pop('imprint')
-                record['decision']='pain'
-                retired_by_id[item_id].setdefault('sourceFaces',[]).append(dict(
+                record['decision']='self-kill' if item_id in self_kill_ids else 'pain'
+                archived[item_id]['sourceFaces'].append(dict(
                     hero=hero['hero'],line=hero['line'],slot=record['position'],pips=record['sourcePips'],
                     keywords=record['sourceKeywords']))
                 continue
@@ -396,10 +406,12 @@ def tune_imprints(imprints,audit,coverage):
             continue
         recipe=resolved[item_id]
         if recipe is None:
-            row[2:]=['','excluded','retired for Pain or Recoil: '+item_id]
+            row[2:]=['','excluded','retired: '+archived[item_id]['reason']+' ('+item_id+')']
         elif recipe['id']!=item_id:
             row[2:4]=[recipe['id'],'shared']
-    return balanced, archived, balance_by_id
+    removed_recoil=[entry for item_id,entry in archived.items() if item_id in recoil_ids]
+    removed_self_kill=[entry for item_id,entry in archived.items() if item_id in self_kill_ids]
+    return balanced, removed_recoil, removed_self_kill, balance_by_id
 
 
 if __name__ == '__main__':
@@ -407,7 +419,7 @@ if __name__ == '__main__':
     parser.add_argument('reference', type=Path, help='Local directory containing Items.md and Characters.md')
     args = parser.parse_args()
     imprints,equipment,audit,coverage,retired = build(args.reference)
-    imprints, removed_pain, budget_audit = tune_imprints(imprints,audit,coverage)
+    imprints, removed_pain, removed_self_kill, budget_audit = tune_imprints(imprints,audit,coverage)
     for name,records in [('imprints',imprints),('equipment',equipment)]:
         data = '\n'.join('  '+json.dumps(record, ensure_ascii=True) for record in records)
         (ROOT/'src'/f'{name}.json').write_text('[\n'+',\n'.join(data.splitlines())+'\n]\n',encoding='utf-8')
@@ -415,9 +427,10 @@ if __name__ == '__main__':
         writer = csv.writer(output)
         writer.writerow(['reference','line','prototype_id','decision','adaptation'])
         writer.writerows(audit)
-    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired),('retired-pain-imprints.json',removed_pain),('imprint-budgets.json',budget_audit)]:
+    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired),('retired-pain-imprints.json',removed_pain),('retired-self-kill-imprints.json',removed_self_kill),('imprint-budgets.json',budget_audit)]:
         (ROOT/'catalogue'/filename).write_text(json.dumps(records,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
     outside=[item_id for item_id,score in budget_audit.items()
         if abs(score['value']-score['target']) > MODEL['maximumBudgetDeviation']]
-    print(f'{len(removed_pain)} Pain recipes archived; {len(outside)} recipes outside the slot budget tolerance')
+    print(f'{len(removed_pain)} Recoil recipes archived; {len(removed_self_kill)} source Death recipes archived')
+    print(f'{len(outside)} recipes outside the slot budget tolerance')
     print(f'{len(imprints)} imprints, {len(equipment)} equipment definitions, {sum(r[3]=="excluded" for r in audit)} exclusions')

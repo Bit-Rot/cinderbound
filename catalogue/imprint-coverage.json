@@ -400,7 +400,7 @@
         "sourceKeywords": [
           "singleuse"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -418,7 +418,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -436,7 +436,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -1229,7 +1229,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -1247,7 +1247,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -1265,7 +1265,7 @@
         "sourceKeywords": [
           "bloodlust"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -3892,7 +3892,7 @@
           "mandatory",
           "sticky"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -3909,7 +3909,7 @@
         "position": "middle",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 4
@@ -3924,7 +3924,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -9388,7 +9388,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -9404,7 +9404,7 @@
         "position": "middle",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "charge",
           "pips": 2
@@ -9420,7 +9420,7 @@
           "singleuse",
           "weaken"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -10953,7 +10953,7 @@
         "position": "middle",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "block",
           "pips": 4
@@ -10968,7 +10968,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -10986,7 +10986,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "pain",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
           "pips": 4,

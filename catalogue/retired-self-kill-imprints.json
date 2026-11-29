@@ -1,0 +1,337 @@
+[
+  {
+    "imprint": {
+      "id": "imprint-009",
+      "name": "Ember Stamp",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "reckless"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death)",
+    "sourceFaces": [
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "bottom",
+        "pips": 2,
+        "keywords": [
+          "singleuse"
+        ]
+      },
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "right",
+        "pips": 2,
+        "keywords": [
+          "pain"
+        ]
+      },
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "rightmost",
+        "pips": 2,
+        "keywords": [
+          "death"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-026",
+      "name": "Sable Stamp",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 4,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "spite"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death)",
+    "sourceFaces": [
+      {
+        "hero": "Barbarian",
+        "line": 95,
+        "slot": "left",
+        "pips": 10,
+        "keywords": [
+          "death"
+        ]
+      },
+      {
+        "hero": "Barbarian",
+        "line": 95,
+        "slot": "middle",
+        "pips": 8,
+        "keywords": [
+          "pain"
+        ]
+      },
+      {
+        "hero": "Barbarian",
+        "line": 95,
+        "slot": "top",
+        "pips": 2,
+        "keywords": [
+          "bloodlust"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-077",
+      "name": "Silver Etching",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 4,
+            "tags": [
+              "lock",
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 4
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death)",
+    "sourceFaces": [
+      {
+        "hero": "Roulette",
+        "line": 142,
+        "slot": "left",
+        "pips": 7,
+        "keywords": [
+          "death",
+          "mandatory",
+          "sticky"
+        ]
+      },
+      {
+        "hero": "Roulette",
+        "line": 142,
+        "slot": "middle",
+        "pips": 5,
+        "keywords": []
+      },
+      {
+        "hero": "Roulette",
+        "line": 142,
+        "slot": "top",
+        "pips": 2,
+        "keywords": [
+          "cantrip"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-175",
+      "name": "Stillstone Sigil",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "charge",
+            "pips": 2,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "charge",
+            "pips": 2
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once",
+              "weak"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death)",
+    "sourceFaces": [
+      {
+        "hero": "Ghast",
+        "line": 263,
+        "slot": "left",
+        "pips": 5,
+        "keywords": [
+          "death"
+        ]
+      },
+      {
+        "hero": "Ghast",
+        "line": 263,
+        "slot": "middle",
+        "pips": 2,
+        "keywords": []
+      },
+      {
+        "hero": "Ghast",
+        "line": 263,
+        "slot": "top",
+        "pips": 2,
+        "keywords": [
+          "singleuse",
+          "weaken"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-199",
+      "name": "Lantern Engraving",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "block",
+            "pips": 4
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 4,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 4,
+            "tags": [
+              "reckless"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death)",
+    "sourceFaces": [
+      {
+        "hero": "Vessel",
+        "line": 300,
+        "slot": "middle",
+        "pips": 5,
+        "keywords": []
+      },
+      {
+        "hero": "Vessel",
+        "line": 300,
+        "slot": "top",
+        "pips": 5,
+        "keywords": [
+          "death"
+        ]
+      },
+      {
+        "hero": "Vessel",
+        "line": 300,
+        "slot": "bottom",
+        "pips": 5,
+        "keywords": [
+          "death"
+        ]
+      }
+    ]
+  }
+]
