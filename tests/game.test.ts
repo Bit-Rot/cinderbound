@@ -406,3 +406,19 @@ test('unspent charge carries over and delayed charge respects the shared cap',()
   assert.ok(commit(run));
   assert.equal(run.fight?.charge,3);
 });
+
+test('existing saves resume after a final reroll or a queued finisher',()=>{
+  const run=newRun('legacy-turn');
+  travel(run,run.map.starts[0]);
+  rollDice(run);
+  const fight=run.fight!;
+  fight.rerolls=0;
+  assert.equal(loadRun(JSON.stringify(run))?.fight?.stage,'act');
+  fight.stage='act';
+  fight.rolled[0]=0;
+  fight.foes[0].hp=4;
+  fight.queue=[{source:0,target:0}];
+  const loaded=loadRun(JSON.stringify(run));
+  assert.equal(loaded?.phase,'reward');
+  assert.equal(loaded?.gold,15);
+});

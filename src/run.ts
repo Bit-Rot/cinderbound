@@ -1,6 +1,6 @@
 import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
 import { health, maximum } from './equipment.ts';
-import { battleEnded, combatDie, context, enemyPhase, nextTurn, prepare, queueMove, roll, startFight } from './fight.ts';
+import { battleEnded, combatDie, context, enemyPhase, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
 import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
@@ -21,6 +21,14 @@ export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
     if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
+    const fight=value.phase==='fight' ? value.fight : null;
+    if (fight) {
+      const draft=planned(fight,fightContext(value));
+      if (battleEnded(draft)) {
+        value.fight=draft;
+        assess(value,draft);
+      } else if (fight.rerolls===0) prepare(fight);
+    }
     return value;
   } catch { return null; }
 }
