@@ -17,6 +17,19 @@ export function newRun(seed: string): Run {
     phase: 'map', heroes: startingParty(), gold: 0, inventory: [], fight: null, reward: null, shop: null, journal: [],
   };
 }
+function refreshDraft(run: Run): void {
+  if (run.reward) {
+    const prior=run.reward.imprints;
+    const kept=prior.filter(id=>Object.hasOwn(imprintById,id));
+    if (kept.length!==prior.length) {
+      const available=IMPRINTS.map(imprint=>imprint.id).filter(id=>!kept.includes(id));
+      const draw=rng(run.seed+'/rebalanced-draft/'+run.act+'/'+run.room+'/'+run.rng);
+      run.reward.imprints=[...kept,...sample(available,prior.length-kept.length,draw)];
+    }
+  }
+  if (run.shop) run.shop.imprints=run.shop.imprints.filter(id=>Object.hasOwn(imprintById,id));
+}
+
 export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
@@ -29,6 +42,7 @@ export function loadRun(raw: string | null): Run | null {
         assess(value,draft);
       } else if (fight.rerolls===0) prepare(fight);
     }
+    refreshDraft(value);
     return value;
   } catch { return null; }
 }

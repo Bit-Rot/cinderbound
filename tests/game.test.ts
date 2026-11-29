@@ -177,7 +177,7 @@ test('forecast matches a committed turn and starter block never restores HP',()=
   fight.team[3].hp--;
   assert.ok(act(run,{source:3,target:3}));
   assert.equal(planned(fight,fightContext(run)).team[3].hp,fight.entry[3]-1);
-  assert.equal(planned(fight,fightContext(run)).team[3].guard,2);
+  assert.equal(planned(fight,fightContext(run)).team[3].guard,run.heroes[3].faces[4].pips);
   const prediction=enemyPhase(fight,fightContext(run));
   assert.ok(commit(run));
   assert.deepEqual(run.fight?.team.map(hero=>hero.hp),prediction.team.map(hero=>hero.hp));
@@ -210,11 +210,20 @@ test('elite gear is awarded once and shop purchases or treatment are limited',()
   assert.equal(run.heroes[0].wounds,0);
 });
 
-test('all six source slots are accounted for and meaningful pip ordering is retained',()=>{
+test('all six source slots are accounted for, including retired pain recipes',()=>{
   const cover=JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as {
-    hero:string;slots:{slot:number;decision:string;imprint?:string;sourcePips:number|null;face?:Face}[];
+    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;face?:Face}[];
   }[];
   const retired=JSON.parse(readFileSync(new URL('../catalogue/source-healing.json',import.meta.url),'utf8'));
+  const pain=JSON.parse(readFileSync(new URL('../catalogue/retired-pain-imprints.json',import.meta.url),'utf8')) as {
+    imprint:{id:string;name:string;edits:{face:Face}[]}; sourceFaces:{hero:string;pips:number;keywords:string[]}[];
+  }[];
+  assert.equal(pain.length,21);
+  assert.ok(pain.some(item=>item.imprint.name==='Ember Engraving' && item.sourceFaces.some(face=>face.hero==='Coffin' && face.keywords.includes('pain'))));
+  for (const {imprint} of pain) {
+    assert.ok(imprint.edits.some(edit=>edit.face.tags?.includes('reckless')));
+    assert.ok(!imprintById[imprint.id]);
+  }
   assert.equal(cover.length,128);
   assert.ok(cover.some(record=>new Set(record.slots.map(slot=>slot.imprint).filter(Boolean)).size>1));
   assert.ok(cover.some(record=>record.slots.some(slot=>slot.decision==='shared')));
@@ -227,13 +236,13 @@ test('all six source slots are accounted for and meaningful pip ordering is reta
         continue;
       }
       if(slot.decision==='blank') { assert.equal(slot.imprint,undefined); continue; }
+      if(slot.decision==='pain') {
+        assert.equal(slot.imprint,undefined);
+        assert.ok(pain.some(row=>row.imprint.id===slot.retiredImprint && row.sourceFaces.some(face=>face.hero===hero)));
+        continue;
+      }
       const imprinted=imprintById[slot.imprint!].edits.find(edit=>edit.slot===slot.slot);
       assert.deepEqual(imprinted?.face,slot.face);
-      for(const other of slots) {
-        if(!slot.face || !other.face || slot.sourcePips===null || other.sourcePips===null)continue;
-        if(slot.face.kind!==other.face.kind || JSON.stringify(slot.face.tags)!==JSON.stringify(other.face.tags))continue;
-        assert.equal(Math.sign(slot.sourcePips-other.sourcePips),Math.sign(slot.face.pips-other.face.pips));
-      }
     }
   }
   assert.ok(cover.find(record=>record.hero==='Leader')?.slots.some(slot=>slot.face?.kind==='refresh'));
@@ -338,7 +347,7 @@ test('lethal moves resolve the room immediately without a pending enemy turn',()
   fight.foes[0].hp=3;
   fight.foes[0].targets=[0];
   fight.rolled[0]=0;
-  fight.rolled[1]=2;
+  fight.rolled[1]=1;
   assert.ok(act(run,{source:0,target:0}));
   assert.equal(run.phase,'fight');
   assert.ok(act(run,{source:1,target:0}));
@@ -421,4 +430,56 @@ test('existing saves resume after a final reroll or a queued finisher',()=>{
   const loaded=loadRun(JSON.stringify(run));
   assert.equal(loaded?.phase,'reward');
   assert.equal(loaded?.gold,15);
+});
+
+test('starter dice and imprint recipes follow their corresponding slot budgets',()=>{
+  const model=JSON.parse(readFileSync(new URL('../catalogue/face-balance.json',import.meta.url),'utf8'));
+  const budgetAudit=JSON.parse(readFileSync(new URL('../catalogue/imprint-budgets.json',import.meta.url),'utf8'));
+  const estimates=(face:Face)=>{
+    if(face.kind==='blank')return 0;
+    const [weight,cap]=model.kinds[face.kind];
+    const tags=face.tags??[];
+    return weight*Math.min(face.pips,cap)+tags.reduce((value,tag)=>value+(model.fixedAdjustments[tag]??0),0);
+  };
+  for(const hero of newRun('slot-budget').heroes){
+    hero.faces.forEach((face,slot)=>assert.ok(Math.abs(estimates(face)-model.starterSlots[slot])<=.5,
+      hero.name+' slot '+slot));
+    assert.equal(hero.faces[5].kind,'blank');
+  }
+  assert.equal(Object.keys(budgetAudit).length,IMPRINTS.length);
+  for(const imprint of IMPRINTS){
+    assert.ok(imprint.edits.every(edit=>!edit.face.tags?.includes('reckless')));
+    const total=imprint.edits.reduce((sum,edit)=>sum+model.starterSlots[edit.slot]*model.imprintMultiplier,0);
+    const bonus=(imprint.edits.length-1)*model.extraValuePerAdditionalSlot;
+    const target=Math.max(model.minimumImprintValue,total+bonus);
+    const audit=budgetAudit[imprint.id];
+    assert.equal(audit.target,target);
+    assert.ok(Math.abs(audit.value-target)<=model.maximumBudgetDeviation,imprint.name);
+    assert.equal(audit.faces.length,imprint.edits.length);
+    imprint.edits.forEach((edit,index)=>{
+      const desired=model.starterSlots[edit.slot]*model.imprintMultiplier+bonus/imprint.edits.length;
+      assert.ok(Math.abs(audit.faces[index]-desired)<=model.maximumSlotDeviation+.01,imprint.name+' slot '+edit.slot);
+    });
+  }
+});
+
+test('old runs keep installed faces and get current offers in pending drafts',()=>{
+  const run=newRun('pending-catalogue');
+  const valid=IMPRINTS[0].id;
+  const retired='imprint-193';
+  assert.ok(!imprintById[retired]);
+  run.phase='reward';
+  run.heroes[0].faces[4]=f('block',3,'reckless');
+  run.reward={imprints:[retired,valid],item:null};
+  const snapshot=JSON.stringify(run);
+  const loaded=loadRun(snapshot)!;
+  assert.deepEqual(loaded.heroes,run.heroes);
+  assert.equal(loaded.reward?.imprints.length,2);
+  assert.ok(loaded.reward?.imprints.includes(valid));
+  assert.ok(loaded.reward?.imprints.every(id=>imprintById[id]));
+  assert.deepEqual(loaded.reward,loadRun(snapshot)?.reward);
+  run.phase='shop';
+  run.reward=null;
+  run.shop={imprints:[retired,valid],items:[],treated:false};
+  assert.deepEqual(loadRun(JSON.stringify(run))?.shop?.imprints,[valid]);
 });

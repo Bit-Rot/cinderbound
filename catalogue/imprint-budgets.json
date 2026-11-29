@@ -1,0 +1,1464 @@
+{
+  "imprint-001": {
+    "target": 20.0,
+    "value": 20,
+    "faces": [
+      8,
+      7,
+      5
+    ]
+  },
+  "imprint-002": {
+    "target": 8.0,
+    "value": 8,
+    "faces": [
+      4,
+      3,
+      1
+    ]
+  },
+  "imprint-003": {
+    "target": 20.0,
+    "value": 19.36,
+    "faces": [
+      7.38,
+      7.38,
+      4.6
+    ]
+  },
+  "imprint-004": {
+    "target": 8.0,
+    "value": 8.6,
+    "faces": [
+      4.6,
+      3,
+      1
+    ]
+  },
+  "imprint-005": {
+    "target": 15.0,
+    "value": 15,
+    "faces": [
+      8,
+      7
+    ]
+  },
+  "imprint-007": {
+    "target": 7.0,
+    "value": 7,
+    "faces": [
+      4,
+      3
+    ]
+  },
+  "imprint-008": {
+    "target": 20.0,
+    "value": 20.17,
+    "faces": [
+      8.6,
+      6.65,
+      4.92
+    ]
+  },
+  "imprint-012": {
+    "target": 20.0,
+    "value": 19.95,
+    "faces": [
+      8.6,
+      6.6,
+      4.75
+    ]
+  },
+  "imprint-013": {
+    "target": 7.0,
+    "value": 6.8,
+    "faces": [
+      3.8,
+      3.0
+    ]
+  },
+  "imprint-014": {
+    "target": 20.0,
+    "value": 20.4,
+    "faces": [
+      8.6,
+      7,
+      4.8
+    ]
+  },
+  "imprint-015": {
+    "target": 8.0,
+    "value": 7.95,
+    "faces": [
+      4.6,
+      1.65,
+      1.7
+    ]
+  },
+  "imprint-016": {
+    "target": 20.0,
+    "value": 19.4,
+    "faces": [
+      8.4,
+      6.4,
+      4.6
+    ]
+  },
+  "imprint-017": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4.6,
+      2
+    ]
+  },
+  "imprint-020": {
+    "target": 20.0,
+    "value": 20.35,
+    "faces": [
+      8.4,
+      7,
+      4.95
+    ]
+  },
+  "imprint-021": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4.95,
+      1.65
+    ]
+  },
+  "imprint-022": {
+    "target": 20.0,
+    "value": 20.2,
+    "faces": [
+      8.8,
+      6.8,
+      4.6
+    ]
+  },
+  "imprint-023": {
+    "target": 4.0,
+    "value": 3.6,
+    "faces": [
+      3.6
+    ]
+  },
+  "imprint-024": {
+    "target": 20.0,
+    "value": 19.68,
+    "faces": [
+      7.75,
+      7,
+      4.92
+    ]
+  },
+  "imprint-025": {
+    "target": 7.0,
+    "value": 7.1,
+    "faces": [
+      4.1,
+      3
+    ]
+  },
+  "imprint-028": {
+    "target": 20.0,
+    "value": 20.0,
+    "faces": [
+      8.6,
+      6.6,
+      4.8
+    ]
+  },
+  "imprint-029": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4.8,
+      1.8
+    ]
+  },
+  "imprint-030": {
+    "target": 20.0,
+    "value": 20.3,
+    "faces": [
+      8.4,
+      6.8,
+      5.1
+    ]
+  },
+  "imprint-031": {
+    "target": 8.0,
+    "value": 8.8,
+    "faces": [
+      4.6,
+      2.6,
+      1.6
+    ]
+  },
+  "imprint-032": {
+    "target": 20.0,
+    "value": 18.6,
+    "faces": [
+      5.6,
+      7,
+      6
+    ]
+  },
+  "imprint-033": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4,
+      2.6
+    ]
+  },
+  "imprint-036": {
+    "target": 20.0,
+    "value": 19.73,
+    "faces": [
+      7.38,
+      7.6,
+      4.75
+    ]
+  },
+  "imprint-038": {
+    "target": 8.0,
+    "value": 8.6,
+    "faces": [
+      4,
+      3,
+      1.6
+    ]
+  },
+  "imprint-039": {
+    "target": 20.0,
+    "value": 19.8,
+    "faces": [
+      8.7,
+      6.1,
+      5
+    ]
+  },
+  "imprint-040": {
+    "target": 7.0,
+    "value": 6.8,
+    "faces": [
+      4,
+      2.8
+    ]
+  },
+  "imprint-041": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      8.6,
+      6.7,
+      4.6
+    ]
+  },
+  "imprint-042": {
+    "target": 7.0,
+    "value": 7.3,
+    "faces": [
+      4.6,
+      2.7
+    ]
+  },
+  "imprint-043": {
+    "target": 18.0,
+    "value": 18.6,
+    "faces": [
+      8.6,
+      7,
+      3
+    ]
+  },
+  "imprint-044": {
+    "target": 15.0,
+    "value": 14.9,
+    "faces": [
+      8.4,
+      6.5
+    ]
+  },
+  "imprint-045": {
+    "target": 20.0,
+    "value": 19.8,
+    "faces": [
+      8.2,
+      6.8,
+      4.8
+    ]
+  },
+  "imprint-046": {
+    "target": 7.0,
+    "value": 7.8,
+    "faces": [
+      3.8,
+      4
+    ]
+  },
+  "imprint-047": {
+    "target": 16.0,
+    "value": 15,
+    "faces": [
+      7,
+      4,
+      4
+    ]
+  },
+  "imprint-048": {
+    "target": 3.0,
+    "value": 3,
+    "faces": [
+      2,
+      1
+    ]
+  },
+  "imprint-049": {
+    "target": 20.0,
+    "value": 20.55,
+    "faces": [
+      9.1,
+      6.5,
+      4.95
+    ]
+  },
+  "imprint-050": {
+    "target": 8.0,
+    "value": 8.85,
+    "faces": [
+      4.95,
+      2.6,
+      1.3
+    ]
+  },
+  "imprint-051": {
+    "target": 20.0,
+    "value": 20,
+    "faces": [
+      9,
+      7,
+      4
+    ]
+  },
+  "imprint-052": {
+    "target": 3.0,
+    "value": 3,
+    "faces": [
+      2,
+      1
+    ]
+  },
+  "imprint-053": {
+    "target": 18.0,
+    "value": 18,
+    "faces": [
+      8,
+      7,
+      3
+    ]
+  },
+  "imprint-054": {
+    "target": 20.0,
+    "value": 19.23,
+    "faces": [
+      9.0,
+      5.94,
+      4.29
+    ]
+  },
+  "imprint-055": {
+    "target": 7.0,
+    "value": 6.89,
+    "faces": [
+      4.29,
+      2.6
+    ]
+  },
+  "imprint-056": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      8.8,
+      6.5,
+      4.6
+    ]
+  },
+  "imprint-057": {
+    "target": 8.0,
+    "value": 9.18,
+    "faces": [
+      4.6,
+      1.3,
+      3.28
+    ]
+  },
+  "imprint-058": {
+    "target": 20.0,
+    "value": 18.8,
+    "faces": [
+      6.7,
+      5.6,
+      6.5
+    ]
+  },
+  "imprint-059": {
+    "target": 7.0,
+    "value": 7.5,
+    "faces": [
+      3.5,
+      4
+    ]
+  },
+  "imprint-060": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      8.7,
+      6.6,
+      4.6
+    ]
+  },
+  "imprint-061": {
+    "target": 8.0,
+    "value": 8.6,
+    "faces": [
+      4.6,
+      2,
+      2
+    ]
+  },
+  "imprint-062": {
+    "target": 20.0,
+    "value": 20.4,
+    "faces": [
+      9,
+      6.7,
+      4.7
+    ]
+  },
+  "imprint-063": {
+    "target": 7.0,
+    "value": 7.7,
+    "faces": [
+      3.7,
+      4
+    ]
+  },
+  "imprint-064": {
+    "target": 20.0,
+    "value": 19.5,
+    "faces": [
+      9.1,
+      6.5,
+      3.9
+    ]
+  },
+  "imprint-065": {
+    "target": 7.0,
+    "value": 6.5,
+    "faces": [
+      3.9,
+      2.6
+    ]
+  },
+  "imprint-067": {
+    "target": 8.0,
+    "value": 8,
+    "faces": [
+      4,
+      3,
+      1
+    ]
+  },
+  "imprint-068": {
+    "target": 20.0,
+    "value": 20.4,
+    "faces": [
+      8.8,
+      6.6,
+      5.0
+    ]
+  },
+  "imprint-069": {
+    "target": 7.0,
+    "value": 8.0,
+    "faces": [
+      4.0,
+      4
+    ]
+  },
+  "imprint-071": {
+    "target": 8.0,
+    "value": 9.18,
+    "faces": [
+      3.9,
+      2,
+      3.28
+    ]
+  },
+  "imprint-072": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      9.6,
+      6.3,
+      4
+    ]
+  },
+  "imprint-073": {
+    "target": 7.0,
+    "value": 8,
+    "faces": [
+      4,
+      4
+    ]
+  },
+  "imprint-074": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      6.7,
+      7.6,
+      5.6
+    ]
+  },
+  "imprint-075": {
+    "target": 7.0,
+    "value": 6.9,
+    "faces": [
+      4.6,
+      2.3
+    ]
+  },
+  "imprint-076": {
+    "target": 18.0,
+    "value": 19.0,
+    "faces": [
+      8.6,
+      5.2,
+      5.2
+    ]
+  },
+  "imprint-078": {
+    "target": 8.0,
+    "value": 8.5,
+    "faces": [
+      5.2,
+      1.65,
+      1.65
+    ]
+  },
+  "imprint-079": {
+    "target": 20.0,
+    "value": 19,
+    "faces": [
+      6,
+      7,
+      6
+    ]
+  },
+  "imprint-081": {
+    "target": 20.0,
+    "value": 19.98,
+    "faces": [
+      7.38,
+      7,
+      5.6
+    ]
+  },
+  "imprint-082": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4.6,
+      2
+    ]
+  },
+  "imprint-083": {
+    "target": 20.0,
+    "value": 20,
+    "faces": [
+      8,
+      7,
+      5
+    ]
+  },
+  "imprint-085": {
+    "target": 20.0,
+    "value": 20.25,
+    "faces": [
+      8.6,
+      6.65,
+      5
+    ]
+  },
+  "imprint-086": {
+    "target": 4.0,
+    "value": 4,
+    "faces": [
+      4
+    ]
+  },
+  "imprint-087": {
+    "target": 20.0,
+    "value": 19.2,
+    "faces": [
+      8.7,
+      7.7,
+      2.8
+    ]
+  },
+  "imprint-088": {
+    "target": 8.0,
+    "value": 6.8,
+    "faces": [
+      2.8,
+      3,
+      1
+    ]
+  },
+  "imprint-089": {
+    "target": 20.0,
+    "value": 20.65,
+    "faces": [
+      8.7,
+      7,
+      4.95
+    ]
+  },
+  "imprint-090": {
+    "target": 3.0,
+    "value": 3.0,
+    "faces": [
+      1.7,
+      1.3
+    ]
+  },
+  "imprint-091": {
+    "target": 20.0,
+    "value": 19.3,
+    "faces": [
+      5.6,
+      7.6,
+      6.1
+    ]
+  },
+  "imprint-092": {
+    "target": 7.0,
+    "value": 6.3,
+    "faces": [
+      4.5,
+      1.8
+    ]
+  },
+  "imprint-093": {
+    "target": 20.0,
+    "value": 20.12,
+    "faces": [
+      8.6,
+      6.6,
+      4.92
+    ]
+  },
+  "imprint-094": {
+    "target": 4.0,
+    "value": 4.1,
+    "faces": [
+      4.1
+    ]
+  },
+  "imprint-095": {
+    "target": 20.0,
+    "value": 20.5,
+    "faces": [
+      8.55,
+      7,
+      4.95
+    ]
+  },
+  "imprint-096": {
+    "target": 8.0,
+    "value": 8.15,
+    "faces": [
+      4.95,
+      1.6,
+      1.6
+    ]
+  },
+  "imprint-097": {
+    "target": 20.0,
+    "value": 19.3,
+    "faces": [
+      9.1,
+      3.9,
+      6.3
+    ]
+  },
+  "imprint-098": {
+    "target": 7.0,
+    "value": 6.8,
+    "faces": [
+      4.2,
+      2.6
+    ]
+  },
+  "imprint-099": {
+    "target": 16.0,
+    "value": 16.54,
+    "faces": [
+      6.7,
+      4.92,
+      4.92
+    ]
+  },
+  "imprint-100": {
+    "target": 20.0,
+    "value": 20.25,
+    "faces": [
+      8.25,
+      6.6,
+      5.4
+    ]
+  },
+  "imprint-101": {
+    "target": 4.0,
+    "value": 4.4,
+    "faces": [
+      4.4
+    ]
+  },
+  "imprint-102": {
+    "target": 20.0,
+    "value": 18.9,
+    "faces": [
+      5.6,
+      5.6,
+      7.7
+    ]
+  },
+  "imprint-103": {
+    "target": 8.0,
+    "value": 9.1,
+    "faces": [
+      4.6,
+      3.0,
+      1.5
+    ]
+  },
+  "imprint-104": {
+    "target": 20.0,
+    "value": 19.5,
+    "faces": [
+      9.7,
+      7,
+      2.8
+    ]
+  },
+  "imprint-105": {
+    "target": 7.0,
+    "value": 5.8,
+    "faces": [
+      2.8,
+      3
+    ]
+  },
+  "imprint-108": {
+    "target": 20.0,
+    "value": 20.6,
+    "faces": [
+      9,
+      7,
+      4.6
+    ]
+  },
+  "imprint-109": {
+    "target": 4.0,
+    "value": 3.6,
+    "faces": [
+      3.6
+    ]
+  },
+  "imprint-110": {
+    "target": 18.0,
+    "value": 18.2,
+    "faces": [
+      8.7,
+      6.65,
+      2.85
+    ]
+  },
+  "imprint-111": {
+    "target": 1,
+    "value": 0.95,
+    "faces": [
+      0.95
+    ]
+  },
+  "imprint-112": {
+    "target": 15.0,
+    "value": 14.7,
+    "faces": [
+      8.7,
+      6
+    ]
+  },
+  "imprint-113": {
+    "target": 20.0,
+    "value": 20.35,
+    "faces": [
+      8.7,
+      6.7,
+      4.95
+    ]
+  },
+  "imprint-114": {
+    "target": 8.0,
+    "value": 7.77,
+    "faces": [
+      4.95,
+      2,
+      0.82
+    ]
+  },
+  "imprint-115": {
+    "target": 20.0,
+    "value": 19.2,
+    "faces": [
+      7.8,
+      6.3,
+      5.1
+    ]
+  },
+  "imprint-116": {
+    "target": 7.0,
+    "value": 6.7,
+    "faces": [
+      4.1,
+      2.6
+    ]
+  },
+  "imprint-117": {
+    "target": 20.0,
+    "value": 20.1,
+    "faces": [
+      8.6,
+      7.5,
+      4
+    ]
+  },
+  "imprint-118": {
+    "target": 4.0,
+    "value": 4,
+    "faces": [
+      4
+    ]
+  },
+  "imprint-119": {
+    "target": 20.0,
+    "value": 18.1,
+    "faces": [
+      6.1,
+      4.4,
+      7.6
+    ]
+  },
+  "imprint-120": {
+    "target": 8.0,
+    "value": 9.2,
+    "faces": [
+      3.6,
+      2.8,
+      2.8
+    ]
+  },
+  "imprint-121": {
+    "target": 15.0,
+    "value": 13.8,
+    "faces": [
+      7.8,
+      6
+    ]
+  },
+  "imprint-122": {
+    "target": 8.0,
+    "value": 6,
+    "faces": [
+      6
+    ]
+  },
+  "imprint-123": {
+    "target": 10.0,
+    "value": 10,
+    "faces": [
+      6,
+      2,
+      2
+    ]
+  },
+  "imprint-124": {
+    "target": 2.0,
+    "value": 2,
+    "faces": [
+      2
+    ]
+  },
+  "imprint-125": {
+    "target": 18.0,
+    "value": 16.07,
+    "faces": [
+      6.4,
+      6.4,
+      3.28
+    ]
+  },
+  "imprint-126": {
+    "target": 20.0,
+    "value": 19.6,
+    "faces": [
+      8.8,
+      6.8,
+      4
+    ]
+  },
+  "imprint-127": {
+    "target": 4.0,
+    "value": 4,
+    "faces": [
+      4
+    ]
+  },
+  "imprint-128": {
+    "target": 18.0,
+    "value": 16.59,
+    "faces": [
+      6,
+      6,
+      4.59
+    ]
+  },
+  "imprint-129": {
+    "target": 1,
+    "value": 2.3,
+    "faces": [
+      2.3
+    ]
+  },
+  "imprint-130": {
+    "target": 6.0,
+    "value": 6,
+    "faces": [
+      6
+    ]
+  },
+  "imprint-132": {
+    "target": 6.0,
+    "value": 5.9,
+    "faces": [
+      5.9
+    ]
+  },
+  "imprint-133": {
+    "target": 9.0,
+    "value": 8,
+    "faces": [
+      4,
+      4
+    ]
+  },
+  "imprint-134": {
+    "target": 15.0,
+    "value": 15.2,
+    "faces": [
+      8.6,
+      6.6
+    ]
+  },
+  "imprint-135": {
+    "target": 8.0,
+    "value": 9.66,
+    "faces": [
+      9.66
+    ]
+  },
+  "imprint-137": {
+    "target": 9.0,
+    "value": 9.6,
+    "faces": [
+      4.8,
+      4.8
+    ]
+  },
+  "imprint-138": {
+    "target": 13.0,
+    "value": 11.6,
+    "faces": [
+      6,
+      5.6
+    ]
+  },
+  "imprint-139": {
+    "target": 12.0,
+    "value": 13.2,
+    "faces": [
+      4,
+      4,
+      5.2
+    ]
+  },
+  "imprint-140": {
+    "target": 12.0,
+    "value": 12.2,
+    "faces": [
+      3.28,
+      4.92,
+      4
+    ]
+  },
+  "imprint-141": {
+    "target": 20.0,
+    "value": 18,
+    "faces": [
+      6,
+      6,
+      6
+    ]
+  },
+  "imprint-142": {
+    "target": 16.0,
+    "value": 14.32,
+    "faces": [
+      4.92,
+      4.7,
+      4.7
+    ]
+  },
+  "imprint-143": {
+    "target": 2.0,
+    "value": 1.6,
+    "faces": [
+      1.6
+    ]
+  },
+  "imprint-146": {
+    "target": 18.0,
+    "value": 16.8,
+    "faces": [
+      5.6,
+      7.6,
+      3.6
+    ]
+  },
+  "imprint-147": {
+    "target": 20.0,
+    "value": 19.52,
+    "faces": [
+      7.8,
+      6.8,
+      4.92
+    ]
+  },
+  "imprint-148": {
+    "target": 7.0,
+    "value": 6.56,
+    "faces": [
+      4.92,
+      1.64
+    ]
+  },
+  "imprint-151": {
+    "target": 20.0,
+    "value": 19.64,
+    "faces": [
+      8.04,
+      6,
+      5.6
+    ]
+  },
+  "imprint-152": {
+    "target": 7.0,
+    "value": 6.6,
+    "faces": [
+      4.6,
+      2
+    ]
+  },
+  "imprint-153": {
+    "target": 18.0,
+    "value": 16,
+    "faces": [
+      6,
+      6,
+      4
+    ]
+  },
+  "imprint-154": {
+    "target": 20.0,
+    "value": 19.29,
+    "faces": [
+      8.69,
+      6,
+      4.6
+    ]
+  },
+  "imprint-155": {
+    "target": 8.0,
+    "value": 8.6,
+    "faces": [
+      4.6,
+      2,
+      2
+    ]
+  },
+  "imprint-156": {
+    "target": 20.0,
+    "value": 18.7,
+    "faces": [
+      7.8,
+      5.98,
+      4.92
+    ]
+  },
+  "imprint-157": {
+    "target": 7.0,
+    "value": 7.28,
+    "faces": [
+      3.28,
+      4
+    ]
+  },
+  "imprint-158": {
+    "target": 20.0,
+    "value": 19.6,
+    "faces": [
+      8.6,
+      6,
+      5.0
+    ]
+  },
+  "imprint-159": {
+    "target": 7.0,
+    "value": 7.0,
+    "faces": [
+      5.0,
+      2
+    ]
+  },
+  "imprint-160": {
+    "target": 20.0,
+    "value": 19.4,
+    "faces": [
+      6.8,
+      6.8,
+      5.8
+    ]
+  },
+  "imprint-161": {
+    "target": 7.0,
+    "value": 7.0,
+    "faces": [
+      3.8,
+      3.2
+    ]
+  },
+  "imprint-162": {
+    "target": 20.0,
+    "value": 19.59,
+    "faces": [
+      6.8,
+      7.87,
+      4.92
+    ]
+  },
+  "imprint-165": {
+    "target": 16.0,
+    "value": 16.48,
+    "faces": [
+      6.64,
+      4.92,
+      4.92
+    ]
+  },
+  "imprint-166": {
+    "target": 2.0,
+    "value": 1.89,
+    "faces": [
+      1.89
+    ]
+  },
+  "imprint-167": {
+    "target": 20.0,
+    "value": 18.72,
+    "faces": [
+      7.8,
+      6,
+      4.92
+    ]
+  },
+  "imprint-168": {
+    "target": 20.0,
+    "value": 18.98,
+    "faces": [
+      7.8,
+      5.98,
+      5.2
+    ]
+  },
+  "imprint-169": {
+    "target": 4.0,
+    "value": 5.2,
+    "faces": [
+      5.2
+    ]
+  },
+  "imprint-170": {
+    "target": 20.0,
+    "value": 18.38,
+    "faces": [
+      5.6,
+      5.98,
+      6.8
+    ]
+  },
+  "imprint-171": {
+    "target": 7.0,
+    "value": 6.8,
+    "faces": [
+      2.8,
+      4
+    ]
+  },
+  "imprint-173": {
+    "target": 20.0,
+    "value": 19.4,
+    "faces": [
+      6.7,
+      6.7,
+      6
+    ]
+  },
+  "imprint-174": {
+    "target": 7.0,
+    "value": 6,
+    "faces": [
+      4,
+      2
+    ]
+  },
+  "imprint-176": {
+    "target": 7.0,
+    "value": 6.59,
+    "faces": [
+      4.59,
+      2
+    ]
+  },
+  "imprint-177": {
+    "target": 20.0,
+    "value": 19.78,
+    "faces": [
+      7.38,
+      7.8,
+      4.6
+    ]
+  },
+  "imprint-178": {
+    "target": 8.0,
+    "value": 8.8,
+    "faces": [
+      3.6,
+      2.6,
+      2.6
+    ]
+  },
+  "imprint-180": {
+    "target": 7.0,
+    "value": 7.06,
+    "faces": [
+      4.6,
+      2.46
+    ]
+  },
+  "imprint-181": {
+    "target": 18.0,
+    "value": 18.04,
+    "faces": [
+      7.38,
+      7.38,
+      3.28
+    ]
+  },
+  "imprint-182": {
+    "target": 18.0,
+    "value": 17.9,
+    "faces": [
+      8,
+      6.6,
+      3.3
+    ]
+  },
+  "imprint-183": {
+    "target": 18.0,
+    "value": 18.4,
+    "faces": [
+      8.8,
+      4.8,
+      4.8
+    ]
+  },
+  "imprint-184": {
+    "target": 2.0,
+    "value": 2.3,
+    "faces": [
+      2.3
+    ]
+  },
+  "imprint-185": {
+    "target": 20.0,
+    "value": 19.68,
+    "faces": [
+      7.38,
+      7.38,
+      4.92
+    ]
+  },
+  "imprint-186": {
+    "target": 20.0,
+    "value": 18.8,
+    "faces": [
+      7.5,
+      6.1,
+      5.2
+    ]
+  },
+  "imprint-187": {
+    "target": 3.0,
+    "value": 3.7,
+    "faces": [
+      2.9,
+      0.8
+    ]
+  },
+  "imprint-188": {
+    "target": 9.0,
+    "value": 9.1,
+    "faces": [
+      3.9,
+      5.2
+    ]
+  },
+  "imprint-189": {
+    "target": 20.0,
+    "value": 18.9,
+    "faces": [
+      5.6,
+      7.6,
+      5.7
+    ]
+  },
+  "imprint-190": {
+    "target": 4.0,
+    "value": 3.8,
+    "faces": [
+      3.8
+    ]
+  },
+  "imprint-191": {
+    "target": 18.0,
+    "value": 17.02,
+    "faces": [
+      6.1,
+      5.98,
+      4.94
+    ]
+  },
+  "imprint-192": {
+    "target": 20.0,
+    "value": 20.48,
+    "faces": [
+      9,
+      6.56,
+      4.92
+    ]
+  },
+  "imprint-194": {
+    "target": 20.0,
+    "value": 18.0,
+    "faces": [
+      6.1,
+      6.7,
+      5.2
+    ]
+  },
+  "imprint-195": {
+    "target": 7.0,
+    "value": 7.3,
+    "faces": [
+      5.1,
+      2.2
+    ]
+  },
+  "imprint-196": {
+    "target": 20.0,
+    "value": 18.9,
+    "faces": [
+      6.7,
+      5.6,
+      6.6
+    ]
+  },
+  "imprint-197": {
+    "target": 8.0,
+    "value": 8.9,
+    "faces": [
+      4.95,
+      2.3,
+      1.65
+    ]
+  },
+  "imprint-198": {
+    "target": 15.0,
+    "value": 14.85,
+    "faces": [
+      8.25,
+      6.6
+    ]
+  },
+  "imprint-200": {
+    "target": 20.0,
+    "value": 20,
+    "faces": [
+      8,
+      7,
+      5
+    ]
+  },
+  "imprint-201": {
+    "target": 20.0,
+    "value": 19.9,
+    "faces": [
+      9,
+      7,
+      3.9
+    ]
+  },
+  "imprint-202": {
+    "target": 4.0,
+    "value": 3.9,
+    "faces": [
+      3.9
+    ]
+  },
+  "imprint-203": {
+    "target": 20.0,
+    "value": 19.68,
+    "faces": [
+      9.3,
+      5.46,
+      4.92
+    ]
+  }
+}

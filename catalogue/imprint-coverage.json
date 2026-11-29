@@ -11,7 +11,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 8
         },
         "sourceKind": "hit",
         "imprint": "imprint-001"
@@ -24,7 +24,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-001"
@@ -37,7 +37,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 5
         },
         "sourceKind": "hit",
         "imprint": "imprint-001"
@@ -50,7 +50,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 4
         },
         "sourceKind": "hit",
         "imprint": "imprint-002"
@@ -63,7 +63,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "block",
         "imprint": "imprint-002"
@@ -97,7 +97,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 9,
           "tags": [
             "exert"
           ]
@@ -115,7 +115,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 9,
           "tags": [
             "exert"
           ]
@@ -133,7 +133,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
@@ -151,7 +151,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
@@ -167,7 +167,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "hit",
         "imprint": "imprint-004"
@@ -199,7 +199,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 8
         },
         "sourceKind": "hit",
         "imprint": "imprint-005"
@@ -212,7 +212,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "block",
         "imprint": "imprint-005"
@@ -258,7 +258,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -267,7 +267,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-006"
+        "retiredImprint": "imprint-006"
       },
       {
         "slot": 1,
@@ -276,7 +276,7 @@
         "sourceKeywords": [
           "cleave"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -285,20 +285,20 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-006"
+        "retiredImprint": "imprint-006"
       },
       {
         "slot": 2,
         "position": "top",
         "sourcePips": 1,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1
         },
         "sourceKind": "hit",
-        "imprint": "imprint-006"
+        "retiredImprint": "imprint-006"
       },
       {
         "slot": 3,
@@ -308,7 +308,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 4
         },
         "sourceKind": "hit",
         "imprint": "imprint-007"
@@ -321,7 +321,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "block",
         "imprint": "imprint-007"
@@ -349,7 +349,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "fresh"
           ]
@@ -367,7 +367,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "heavy"
           ]
@@ -385,7 +385,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "exert"
           ]
@@ -400,7 +400,7 @@
         "sourceKeywords": [
           "singleuse"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -409,7 +409,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-009"
+        "retiredImprint": "imprint-009"
       },
       {
         "slot": 4,
@@ -418,7 +418,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -427,7 +427,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-009"
+        "retiredImprint": "imprint-009"
       },
       {
         "slot": 5,
@@ -436,7 +436,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -445,7 +445,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-009"
+        "retiredImprint": "imprint-009"
       }
     ]
   },
@@ -460,7 +460,7 @@
         "sourceKeywords": [
           "deathwish"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -469,7 +469,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-010"
+        "retiredImprint": "imprint-010"
       },
       {
         "slot": 1,
@@ -478,7 +478,7 @@
         "sourceKeywords": [
           "cleave"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -487,7 +487,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-010"
+        "retiredImprint": "imprint-010"
       },
       {
         "slot": 2,
@@ -496,7 +496,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -505,7 +505,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-010"
+        "retiredImprint": "imprint-010"
       },
       {
         "slot": 3,
@@ -514,7 +514,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -523,7 +523,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-011"
+        "retiredImprint": "imprint-011"
       },
       {
         "slot": 4,
@@ -555,7 +555,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "selfBlock"
           ]
@@ -573,7 +573,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 5,
           "tags": [
             "selfBlock"
           ]
@@ -591,7 +591,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "heavy"
           ]
@@ -609,7 +609,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "heavy"
           ]
@@ -625,7 +625,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "boost",
         "imprint": "imprint-013"
@@ -653,7 +653,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "wounded"
           ]
@@ -671,7 +671,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "echo"
           ]
@@ -689,7 +689,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "growth"
           ]
@@ -707,7 +707,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
@@ -767,7 +767,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "opening"
           ]
@@ -785,7 +785,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "opening"
           ]
@@ -803,7 +803,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
@@ -821,7 +821,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
@@ -860,78 +860,78 @@
         "position": "left",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-018"
+        "imprint": "imprint-001"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-018"
+        "imprint": "imprint-001"
       },
       {
         "slot": 2,
         "position": "top",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-018"
+        "imprint": "imprint-001"
       },
       {
         "slot": 3,
         "position": "bottom",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-019"
+        "imprint": "imprint-002"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-019"
+        "imprint": "imprint-002"
       },
       {
         "slot": 5,
         "position": "rightmost",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-019"
+        "imprint": "imprint-002"
       }
     ]
   },
@@ -947,7 +947,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "group"
           ]
@@ -963,7 +963,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-020"
@@ -978,7 +978,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -996,7 +996,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -1045,7 +1045,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 8,
           "tags": [
             "spite"
           ]
@@ -1063,7 +1063,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "spite"
           ]
@@ -1081,7 +1081,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "armored"
           ]
@@ -1099,7 +1099,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "armored"
           ]
@@ -1138,7 +1138,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cleave",
             "follow"
@@ -1155,7 +1155,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "block",
         "imprint": "imprint-024"
@@ -1170,7 +1170,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 6,
           "tags": [
             "exert"
           ]
@@ -1188,7 +1188,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "exert"
           ]
@@ -1204,7 +1204,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "block",
         "imprint": "imprint-025"
@@ -1229,7 +1229,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -1238,7 +1238,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-026"
+        "retiredImprint": "imprint-026"
       },
       {
         "slot": 1,
@@ -1247,7 +1247,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -1256,7 +1256,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-026"
+        "retiredImprint": "imprint-026"
       },
       {
         "slot": 2,
@@ -1265,7 +1265,7 @@
         "sourceKeywords": [
           "bloodlust"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -1274,7 +1274,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-026"
+        "retiredImprint": "imprint-026"
       },
       {
         "slot": 3,
@@ -1283,7 +1283,7 @@
         "sourceKeywords": [
           "bloodlust"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -1292,7 +1292,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-027"
+        "retiredImprint": "imprint-027"
       },
       {
         "slot": 4,
@@ -1301,7 +1301,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -1310,7 +1310,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-027"
+        "retiredImprint": "imprint-027"
       },
       {
         "slot": 5,
@@ -1319,7 +1319,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -1328,7 +1328,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-027"
+        "retiredImprint": "imprint-027"
       }
     ]
   },
@@ -1346,7 +1346,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "armored"
           ]
@@ -1364,7 +1364,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "selfBlock"
           ]
@@ -1382,7 +1382,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "execute"
           ]
@@ -1400,7 +1400,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "execute"
           ]
@@ -1418,7 +1418,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "selfBlock"
           ]
@@ -1449,7 +1449,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 7,
           "tags": [
             "opening"
           ]
@@ -1467,7 +1467,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "execute"
           ]
@@ -1485,7 +1485,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "charged"
           ]
@@ -1503,7 +1503,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -1521,7 +1521,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "armored"
           ]
@@ -1561,7 +1561,10 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "refresh",
         "imprint": "imprint-032"
@@ -1576,7 +1579,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "echo"
           ]
@@ -1592,7 +1595,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 6
         },
         "sourceKind": "hit",
         "imprint": "imprint-032"
@@ -1605,7 +1608,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "hit",
         "imprint": "imprint-033"
@@ -1646,78 +1649,78 @@
         "position": "left",
         "sourcePips": 4,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-034"
+        "imprint": "imprint-001"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 4,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-034"
+        "imprint": "imprint-001"
       },
       {
         "slot": 2,
         "position": "top",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-034"
+        "imprint": "imprint-001"
       },
       {
         "slot": 3,
         "position": "bottom",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-035"
+        "imprint": "imprint-002"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-035"
+        "imprint": "imprint-002"
       },
       {
         "slot": 5,
         "position": "rightmost",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-035"
+        "imprint": "imprint-002"
       }
     ]
   },
@@ -1735,7 +1738,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 9,
           "tags": [
             "exert"
           ]
@@ -1753,7 +1756,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "armored"
           ]
@@ -1771,7 +1774,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 5,
           "tags": [
             "heavy"
           ]
@@ -1786,7 +1789,7 @@
         "sourceKeywords": [
           "heavy"
         ],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -1795,20 +1798,20 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-037"
+        "imprint": "imprint-013"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": null,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "boost",
-        "imprint": "imprint-037"
+        "imprint": "imprint-013"
       },
       {
         "slot": 5,
@@ -1845,7 +1848,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "hit",
         "imprint": "imprint-038"
@@ -1880,7 +1883,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "fresh"
           ]
@@ -1904,7 +1907,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "follow"
           ]
@@ -1923,7 +1926,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave",
             "follow"
@@ -1940,7 +1943,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "block",
         "imprint": "imprint-039"
@@ -1953,7 +1956,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "block",
         "imprint": "imprint-040"
@@ -2001,7 +2004,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 8,
           "tags": [
             "fresh"
           ]
@@ -2019,7 +2022,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "follow"
           ]
@@ -2037,7 +2040,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "fresh"
           ]
@@ -2055,7 +2058,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "fresh"
           ]
@@ -2104,7 +2107,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "pierce"
           ]
@@ -2120,7 +2123,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-043"
@@ -2147,7 +2150,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "hit",
         "imprint": "imprint-043"
@@ -2173,7 +2176,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "group"
           ]
@@ -2191,7 +2194,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "mark"
           ]
@@ -2244,7 +2247,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "pierce",
             "poison"
@@ -2263,7 +2266,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "finish"
           ]
@@ -2281,7 +2284,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "finish"
           ]
@@ -2299,7 +2302,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "finish"
           ]
@@ -2348,7 +2351,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "block",
         "imprint": "imprint-047"
@@ -2361,7 +2364,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-047"
@@ -2374,7 +2377,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-047"
@@ -2421,7 +2424,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "cantrip"
           ]
@@ -2439,7 +2442,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "cantrip"
           ]
@@ -2457,7 +2460,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -2475,7 +2478,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -2493,7 +2496,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -2533,7 +2536,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 9
         },
         "sourceKind": "hit",
         "imprint": "imprint-051"
@@ -2546,7 +2549,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-051"
@@ -2559,7 +2562,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-051"
@@ -2592,7 +2595,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "block",
         "imprint": "imprint-052"
@@ -2611,7 +2614,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 8
         },
         "sourceKind": "hit",
         "imprint": "imprint-053"
@@ -2624,7 +2627,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-053"
@@ -2651,7 +2654,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "hit",
         "imprint": "imprint-053"
@@ -2680,7 +2683,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "opening",
             "pierce"
@@ -2700,7 +2703,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave",
             "pierce"
@@ -2720,7 +2723,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cleave",
             "pierce"
@@ -2740,7 +2743,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cleave",
             "pierce"
@@ -2790,7 +2793,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "finish"
           ]
@@ -2808,7 +2811,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "cantrip"
           ]
@@ -2826,7 +2829,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "poison"
           ]
@@ -2844,7 +2847,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "poison"
           ]
@@ -2878,7 +2881,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "once"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-057"
@@ -2899,8 +2905,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 2,
+          "pips": 3,
           "tags": [
+            "charge",
             "pierce"
           ]
         },
@@ -2915,7 +2922,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-058"
@@ -2930,7 +2940,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "mark"
           ]
@@ -2948,7 +2958,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "mark"
           ]
@@ -2992,7 +3002,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 8,
           "tags": [
             "follow"
           ]
@@ -3010,7 +3020,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "poison"
           ]
@@ -3028,7 +3038,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -3046,7 +3056,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -3096,7 +3106,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "echo"
           ]
@@ -3114,7 +3124,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "follow"
           ]
@@ -3132,7 +3142,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "follow"
           ]
@@ -3150,7 +3160,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "follow"
           ]
@@ -3194,7 +3204,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "cantrip"
           ]
@@ -3212,7 +3222,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 5,
           "tags": [
             "cantrip"
           ]
@@ -3230,7 +3240,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -3248,7 +3258,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -3266,7 +3276,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -3292,39 +3302,39 @@
         "position": "left",
         "sourcePips": 6,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 6
+          "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-066"
+        "imprint": "imprint-001"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 5
+          "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-066"
+        "imprint": "imprint-001"
       },
       {
         "slot": 2,
         "position": "top",
         "sourcePips": 4,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-066"
+        "imprint": "imprint-001"
       },
       {
         "slot": 3,
@@ -3334,7 +3344,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "hit",
         "imprint": "imprint-067"
@@ -3347,7 +3357,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "hit",
         "imprint": "imprint-067"
@@ -3360,7 +3370,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "hit",
         "imprint": "imprint-067"
@@ -3381,7 +3391,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "finish"
           ]
@@ -3399,7 +3409,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "poison"
           ]
@@ -3418,7 +3428,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "opening",
             "pierce"
@@ -3481,7 +3491,7 @@
           "pain",
           "rampage"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -3492,7 +3502,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-070"
+        "retiredImprint": "imprint-070"
       },
       {
         "slot": 1,
@@ -3501,7 +3511,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "reroll",
           "pips": 1,
@@ -3510,7 +3520,7 @@
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-070"
+        "retiredImprint": "imprint-070"
       },
       {
         "slot": 2,
@@ -3519,7 +3529,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -3528,7 +3538,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-070"
+        "retiredImprint": "imprint-070"
       },
       {
         "slot": 3,
@@ -3540,7 +3550,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -3556,7 +3566,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 2
         },
         "sourceKind": "hit",
         "imprint": "imprint-071"
@@ -3569,7 +3579,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "once"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-071"
@@ -3590,7 +3603,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 9,
           "tags": [
             "full"
           ]
@@ -3606,7 +3619,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "group"
           ]
@@ -3624,7 +3637,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "echo"
           ]
@@ -3642,7 +3655,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "echo"
           ]
@@ -3686,8 +3699,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 2,
+          "pips": 3,
           "tags": [
+            "charge",
             "pierce"
           ]
         },
@@ -3704,7 +3718,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 7,
           "tags": [
             "pierce"
           ]
@@ -3722,7 +3736,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "pierce"
           ]
@@ -3740,7 +3754,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "pierce"
           ]
@@ -3759,7 +3773,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "follow",
             "pierce"
@@ -3792,7 +3806,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "poison"
           ]
@@ -3878,7 +3892,7 @@
           "mandatory",
           "sticky"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -3888,20 +3902,20 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-077"
+        "retiredImprint": "imprint-077"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-077"
+        "retiredImprint": "imprint-077"
       },
       {
         "slot": 2,
@@ -3910,7 +3924,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -3919,7 +3933,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-077"
+        "retiredImprint": "imprint-077"
       },
       {
         "slot": 3,
@@ -3931,7 +3945,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cantrip"
           ]
@@ -3989,7 +4003,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-079"
@@ -4002,7 +4016,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-079"
@@ -4015,7 +4029,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 6
         },
         "sourceKind": "hit",
         "imprint": "imprint-079"
@@ -4025,26 +4039,26 @@
         "position": "bottom",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-080"
+        "imprint": "imprint-007"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 4
+          "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-080"
+        "imprint": "imprint-007"
       },
       {
         "slot": 5,
@@ -4070,7 +4084,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 9,
           "tags": [
             "once"
           ]
@@ -4088,7 +4102,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "echo"
           ]
@@ -4106,7 +4120,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "fresh"
           ]
@@ -4124,7 +4138,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "fresh"
           ]
@@ -4171,7 +4185,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 8
         },
         "sourceKind": "block",
         "imprint": "imprint-083"
@@ -4184,7 +4198,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 7
         },
         "sourceKind": "block",
         "imprint": "imprint-083"
@@ -4197,7 +4211,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 5
         },
         "sourceKind": "hit",
         "imprint": "imprint-083"
@@ -4207,26 +4221,26 @@
         "position": "bottom",
         "sourcePips": 1,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 1
+          "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-084"
+        "imprint": "imprint-007"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": 1,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-084"
+        "imprint": "imprint-007"
       },
       {
         "slot": 5,
@@ -4251,7 +4265,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "full"
           ]
@@ -4269,7 +4283,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "heavy"
           ]
@@ -4285,7 +4299,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 5
         },
         "sourceKind": "block",
         "imprint": "imprint-085"
@@ -4298,7 +4312,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 4
         },
         "sourceKind": "block",
         "imprint": "imprint-086"
@@ -4333,7 +4347,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "follow"
           ]
@@ -4351,7 +4365,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "follow"
           ]
@@ -4403,7 +4417,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "block",
         "imprint": "imprint-088"
@@ -4437,7 +4451,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 8,
           "tags": [
             "follow"
           ]
@@ -4455,7 +4469,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "retaliate"
           ]
@@ -4473,7 +4487,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -4538,7 +4552,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-091"
@@ -4553,7 +4570,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "selfBlock"
           ]
@@ -4569,7 +4586,10 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 3,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "boost",
         "imprint": "imprint-091"
@@ -4582,7 +4602,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "boost",
         "imprint": "imprint-092"
@@ -4628,7 +4648,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "armored"
           ]
@@ -4646,7 +4666,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 6,
           "tags": [
             "armored"
           ]
@@ -4664,7 +4684,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 6,
           "tags": [
             "exert"
           ]
@@ -4682,7 +4702,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "exert"
           ]
@@ -4720,7 +4740,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 9,
           "tags": [
             "heavy"
           ]
@@ -4736,7 +4756,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "block",
         "imprint": "imprint-095"
@@ -4751,7 +4771,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -4769,7 +4789,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -4829,7 +4849,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "cantrip"
           ]
@@ -4863,7 +4883,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "group"
           ]
@@ -4879,7 +4899,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "group"
           ]
@@ -4897,7 +4917,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -4935,7 +4955,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "cleanse"
           ]
@@ -4953,7 +4973,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -4971,7 +4991,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -5009,7 +5029,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "cleave"
           ]
@@ -5027,7 +5047,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cleave"
           ]
@@ -5045,7 +5065,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "opening"
           ]
@@ -5099,7 +5119,10 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "refresh",
         "imprint": "imprint-102"
@@ -5112,7 +5135,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-102"
@@ -5127,8 +5153,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "selfBlock"
           ]
         },
@@ -5145,7 +5172,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "selfBlock"
           ]
@@ -5161,7 +5188,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "boost",
         "imprint": "imprint-103"
@@ -5195,7 +5222,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 9,
           "tags": [
             "cleanse"
           ]
@@ -5213,7 +5240,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "retaliate"
           ]
@@ -5267,7 +5294,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "retaliate"
           ]
@@ -5293,78 +5320,78 @@
         "position": "left",
         "sourcePips": 4,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 4
+          "pips": 8
         },
         "sourceKind": "block",
-        "imprint": "imprint-106"
+        "imprint": "imprint-083"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-106"
+        "imprint": "imprint-083"
       },
       {
         "slot": 2,
         "position": "top",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-106"
+        "imprint": "imprint-083"
       },
       {
         "slot": 3,
         "position": "bottom",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-107"
+        "imprint": "imprint-002"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-107"
+        "imprint": "imprint-002"
       },
       {
         "slot": 5,
         "position": "rightmost",
         "sourcePips": 1,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "block",
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-107"
+        "imprint": "imprint-002"
       }
     ]
   },
@@ -5382,7 +5409,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "retaliate"
           ]
@@ -5400,7 +5427,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "retaliate"
           ]
@@ -5436,7 +5463,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "armored"
           ]
@@ -5477,7 +5504,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "cleanse"
           ]
@@ -5495,7 +5522,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 7,
           "tags": [
             "heavy"
           ]
@@ -5545,7 +5572,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "heavy"
           ]
@@ -5569,7 +5596,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "follow"
           ]
@@ -5587,7 +5614,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "echo"
           ]
@@ -5639,7 +5666,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "cleanse"
           ]
@@ -5657,7 +5684,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 6,
           "tags": [
             "cleanse"
           ]
@@ -5675,7 +5702,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -5693,7 +5720,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -5729,7 +5756,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 1,
           "tags": [
             "exert"
           ]
@@ -5753,7 +5780,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -5769,7 +5796,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "group"
           ]
@@ -5787,7 +5814,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "charged"
           ]
@@ -5805,7 +5832,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "charged"
           ]
@@ -5823,7 +5850,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -5854,7 +5881,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "wounded"
           ]
@@ -5872,7 +5899,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "onRescue"
           ]
@@ -5934,7 +5961,10 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 3,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "boost",
         "imprint": "imprint-119"
@@ -5951,6 +5981,7 @@
           "kind": "redirect",
           "pips": 1,
           "tags": [
+            "charge",
             "selfBlock"
           ]
         },
@@ -5967,7 +5998,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "selfBlock"
           ]
@@ -6043,7 +6074,10 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3,
+          "tags": [
+            "cantrip"
+          ]
         },
         "sourceKind": "charge",
         "imprint": "imprint-121"
@@ -6056,7 +6090,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-121"
@@ -6103,7 +6137,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-122"
@@ -6170,7 +6204,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-123"
@@ -6299,6 +6333,7 @@
           "kind": "charge",
           "pips": 3,
           "tags": [
+            "cantrip",
             "once"
           ]
         },
@@ -6315,8 +6350,9 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
+            "cantrip",
             "once"
           ]
         },
@@ -6351,7 +6387,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "once"
           ]
@@ -6382,7 +6418,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "growth"
           ]
@@ -6400,7 +6436,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "growth"
           ]
@@ -6416,7 +6452,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-126"
@@ -6429,7 +6465,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-127"
@@ -6464,7 +6500,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-128"
@@ -6477,7 +6513,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-128"
@@ -6511,7 +6547,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once",
             "poison"
@@ -6561,7 +6597,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-130"
@@ -6665,26 +6701,29 @@
         "position": "left",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3,
+          "tags": [
+            "cantrip"
+          ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-131"
+        "imprint": "imprint-121"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-131"
+        "imprint": "imprint-121"
       },
       {
         "slot": 2,
@@ -6743,7 +6782,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "opening"
           ]
@@ -6821,7 +6860,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-133"
@@ -6834,7 +6873,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-133"
@@ -6869,7 +6908,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "weak"
           ]
@@ -6887,7 +6926,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "weak"
           ]
@@ -6947,7 +6986,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "group",
             "poison"
@@ -7051,7 +7090,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -7060,7 +7099,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-136"
+        "retiredImprint": "imprint-136"
       }
     ]
   },
@@ -7152,7 +7191,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "growth"
           ]
@@ -7170,7 +7209,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "growth"
           ]
@@ -7208,7 +7247,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-138"
@@ -7241,7 +7280,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "weak"
           ]
@@ -7298,7 +7337,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-139"
@@ -7311,7 +7350,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-139"
@@ -7431,7 +7470,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "once"
           ]
@@ -7449,7 +7488,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -7491,7 +7530,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-141"
@@ -7504,7 +7543,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-141"
@@ -7517,7 +7556,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-141"
@@ -7530,7 +7569,7 @@
         "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-127"
@@ -7574,7 +7613,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -7592,7 +7631,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "pair"
           ]
@@ -7610,7 +7649,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "pair"
           ]
@@ -7628,7 +7667,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "fresh"
           ]
@@ -7654,13 +7693,13 @@
         "position": "left",
         "sourcePips": 3,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-144"
+        "retiredImprint": "imprint-144"
       },
       {
         "slot": 1,
@@ -7669,7 +7708,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -7678,7 +7717,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-144"
+        "retiredImprint": "imprint-144"
       },
       {
         "slot": 2,
@@ -7687,7 +7726,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -7696,7 +7735,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-144"
+        "retiredImprint": "imprint-144"
       },
       {
         "slot": 3,
@@ -7705,7 +7744,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -7714,7 +7753,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-145"
+        "retiredImprint": "imprint-145"
       },
       {
         "slot": 4,
@@ -7724,7 +7763,7 @@
           "boned",
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -7733,7 +7772,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-145"
+        "retiredImprint": "imprint-145"
       },
       {
         "slot": 5,
@@ -7743,7 +7782,7 @@
           "boned",
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -7752,7 +7791,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-145"
+        "retiredImprint": "imprint-145"
       }
     ]
   },
@@ -7768,7 +7807,10 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "refresh",
         "imprint": "imprint-146"
@@ -7783,7 +7825,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "charge"
           ]
@@ -7815,7 +7857,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "charge"
           ]
@@ -7846,7 +7888,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -7864,7 +7906,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "growth"
           ]
@@ -7882,7 +7924,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -7900,7 +7942,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -7946,7 +7988,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -7955,7 +7997,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-149"
+        "retiredImprint": "imprint-149"
       },
       {
         "slot": 1,
@@ -7964,7 +8006,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -7973,7 +8015,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-149"
+        "retiredImprint": "imprint-149"
       },
       {
         "slot": 2,
@@ -8002,7 +8044,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -8011,7 +8053,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-149"
+        "retiredImprint": "imprint-149"
       },
       {
         "slot": 5,
@@ -8020,7 +8062,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -8029,7 +8071,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-150"
+        "retiredImprint": "imprint-150"
       }
     ]
   },
@@ -8048,7 +8090,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 9,
           "tags": [
             "finish",
             "once"
@@ -8065,7 +8107,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-151"
@@ -8080,7 +8122,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "charge"
           ]
@@ -8098,7 +8140,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -8153,7 +8195,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-153"
@@ -8180,7 +8222,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-153"
@@ -8209,7 +8251,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 9,
           "tags": [
             "once",
             "weak"
@@ -8226,7 +8268,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-154"
@@ -8241,7 +8283,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -8259,7 +8301,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -8307,7 +8349,10 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3,
+          "tags": [
+            "cantrip"
+          ]
         },
         "sourceKind": "charge",
         "imprint": "imprint-156"
@@ -8324,7 +8369,8 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip"
+            "cantrip",
+            "charge"
           ]
         },
         "sourceKind": "reroll",
@@ -8340,7 +8386,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -8358,7 +8404,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "once"
           ]
@@ -8402,7 +8448,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "charge"
           ]
@@ -8418,7 +8464,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-158"
@@ -8434,7 +8480,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 0,
+          "pips": 5,
           "tags": [
             "charged",
             "once"
@@ -8454,7 +8500,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 0,
+          "pips": 5,
           "tags": [
             "charged",
             "once"
@@ -8501,7 +8547,8 @@
           "kind": "charge",
           "pips": 3,
           "tags": [
-            "decay"
+            "decay",
+            "selfBlock"
           ]
         },
         "sourceKind": "charge",
@@ -8517,9 +8564,10 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
-            "decay"
+            "decay",
+            "selfBlock"
           ]
         },
         "sourceKind": "charge",
@@ -8535,7 +8583,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "growth"
           ]
@@ -8553,7 +8601,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "growth"
           ]
@@ -8571,7 +8619,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "decay"
           ]
@@ -8602,7 +8650,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "growth"
           ]
@@ -8621,7 +8669,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "once",
             "poison"
@@ -8640,7 +8688,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -8655,7 +8703,7 @@
         "sourceKeywords": [
           "singleuse"
         ],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -8664,20 +8712,20 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-163"
+        "imprint": "imprint-157"
       },
       {
         "slot": 4,
         "position": "right",
         "sourcePips": null,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "shared",
         "face": {
           "kind": "dodge",
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-163"
+        "imprint": "imprint-157"
       },
       {
         "slot": 5,
@@ -8699,7 +8747,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -8708,7 +8756,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-164"
+        "retiredImprint": "imprint-164"
       },
       {
         "slot": 1,
@@ -8717,7 +8765,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -8726,7 +8774,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-164"
+        "retiredImprint": "imprint-164"
       },
       {
         "slot": 2,
@@ -8755,7 +8803,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -8764,7 +8812,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-164"
+        "retiredImprint": "imprint-164"
       },
       {
         "slot": 5,
@@ -8800,7 +8848,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 7,
           "tags": [
             "charged",
             "once"
@@ -8819,7 +8867,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -8837,7 +8885,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -8856,7 +8904,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "once",
             "poison"
@@ -8888,7 +8936,10 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 0
+          "pips": 3,
+          "tags": [
+            "cantrip"
+          ]
         },
         "sourceKind": "charge",
         "imprint": "imprint-167"
@@ -8901,7 +8952,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-167"
@@ -8916,7 +8967,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -8940,7 +8991,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-163"
+        "imprint": "imprint-157"
       },
       {
         "slot": 4,
@@ -8953,7 +9004,7 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-163"
+        "imprint": "imprint-157"
       },
       {
         "slot": 5,
@@ -8978,7 +9029,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -8998,7 +9049,8 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip"
+            "cantrip",
+            "charge"
           ]
         },
         "sourceKind": "reroll",
@@ -9014,7 +9066,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -9032,7 +9084,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
@@ -9068,7 +9120,10 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "refresh",
         "imprint": "imprint-170"
@@ -9085,7 +9140,8 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip"
+            "cantrip",
+            "charge"
           ]
         },
         "sourceKind": "reroll",
@@ -9101,7 +9157,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "growth"
           ]
@@ -9160,7 +9216,7 @@
         "sourceKeywords": [
           "bloodlust"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 1,
@@ -9169,7 +9225,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-172"
+        "retiredImprint": "imprint-172"
       },
       {
         "slot": 1,
@@ -9188,7 +9244,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -9197,7 +9253,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-172"
+        "retiredImprint": "imprint-172"
       },
       {
         "slot": 3,
@@ -9206,7 +9262,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -9215,7 +9271,7 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-172"
+        "retiredImprint": "imprint-172"
       },
       {
         "slot": 4,
@@ -9247,7 +9303,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "pair"
           ]
@@ -9265,7 +9321,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "pair"
           ]
@@ -9281,7 +9337,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 3
         },
         "sourceKind": "charge",
         "imprint": "imprint-173"
@@ -9294,7 +9350,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1
+          "pips": 2
         },
         "sourceKind": "charge",
         "imprint": "imprint-174"
@@ -9332,7 +9388,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2,
@@ -9341,20 +9397,20 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-175"
+        "retiredImprint": "imprint-175"
       },
       {
         "slot": 1,
         "position": "middle",
         "sourcePips": 2,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "charge",
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-175"
+        "retiredImprint": "imprint-175"
       },
       {
         "slot": 2,
@@ -9364,7 +9420,7 @@
           "singleuse",
           "weaken"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -9374,7 +9430,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-175"
+        "retiredImprint": "imprint-175"
       },
       {
         "slot": 3,
@@ -9387,7 +9443,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "once",
             "weak"
@@ -9433,7 +9489,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 9,
           "tags": [
             "once"
           ]
@@ -9451,7 +9507,7 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -9469,7 +9525,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "charge"
           ]
@@ -9487,7 +9543,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "charge"
           ]
@@ -9544,7 +9600,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -9553,7 +9609,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-179"
+        "retiredImprint": "imprint-179"
       },
       {
         "slot": 1,
@@ -9562,7 +9618,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 2,
@@ -9571,7 +9627,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-179"
+        "retiredImprint": "imprint-179"
       },
       {
         "slot": 2,
@@ -9580,7 +9636,7 @@
         "sourceKeywords": [
           "mandatory"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 3,
@@ -9589,7 +9645,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-179"
+        "retiredImprint": "imprint-179"
       },
       {
         "slot": 3,
@@ -9601,7 +9657,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "fresh"
           ]
@@ -9619,7 +9675,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "once"
           ]
@@ -9651,7 +9707,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 9,
           "tags": [
             "once"
           ]
@@ -9670,7 +9726,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "echo",
             "once"
@@ -9704,7 +9760,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "echo",
             "once"
@@ -9734,7 +9790,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 8
         },
         "sourceKind": "hit",
         "imprint": "imprint-182"
@@ -9749,7 +9805,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cleave"
           ]
@@ -9781,7 +9837,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cleave"
           ]
@@ -9812,7 +9868,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "growth"
           ]
@@ -9839,7 +9895,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "growth"
           ]
@@ -9857,7 +9913,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "growth"
           ]
@@ -9955,7 +10011,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 9,
           "tags": [
             "once"
           ]
@@ -9974,7 +10030,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 9,
           "tags": [
             "once"
           ]
@@ -9992,7 +10048,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "once"
           ]
@@ -10043,8 +10099,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "finish",
             "wounded"
           ]
@@ -10062,8 +10119,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "poison"
           ]
         },
@@ -10091,7 +10149,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cleanse"
           ]
@@ -10127,7 +10185,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 0,
           "tags": [
             "growth"
           ]
@@ -10165,7 +10223,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -10183,7 +10241,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cantrip"
           ]
@@ -10219,7 +10277,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-189"
@@ -10234,7 +10295,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 8,
           "tags": [
             "heavy"
           ]
@@ -10252,7 +10313,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 6,
           "tags": [
             "heavy"
           ]
@@ -10270,7 +10331,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "heavy"
           ]
@@ -10402,7 +10463,10 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1
+          "pips": 3,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "boost",
         "imprint": "imprint-191"
@@ -10419,7 +10483,8 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip"
+            "cantrip",
+            "charge"
           ]
         },
         "sourceKind": "reroll",
@@ -10451,7 +10516,8 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip"
+            "cantrip",
+            "selfBlock"
           ]
         },
         "sourceKind": "reroll",
@@ -10480,7 +10546,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 8,
           "tags": [
             "retaliate"
           ]
@@ -10498,7 +10564,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 8,
           "tags": [
             "once"
           ]
@@ -10516,7 +10582,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "once"
           ]
@@ -10531,7 +10597,7 @@
         "sourceKeywords": [
           "singleuse"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -10540,7 +10606,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-193"
+        "retiredImprint": "imprint-193"
       },
       {
         "slot": 4,
@@ -10549,7 +10615,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "block",
           "pips": 3,
@@ -10558,7 +10624,7 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-193"
+        "retiredImprint": "imprint-193"
       },
       {
         "slot": 5,
@@ -10567,7 +10633,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "block",
           "pips": 3,
@@ -10576,7 +10642,7 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-193"
+        "retiredImprint": "imprint-193"
       }
     ]
   },
@@ -10594,8 +10660,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "poison"
           ]
         },
@@ -10612,8 +10679,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "fresh"
           ]
         },
@@ -10630,8 +10698,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 2,
           "tags": [
+            "charge",
             "fresh"
           ]
         },
@@ -10648,7 +10717,7 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
             "fresh"
           ]
@@ -10697,8 +10766,9 @@
         "decision": "adapted",
         "face": {
           "kind": "boost",
-          "pips": 1,
+          "pips": 3,
           "tags": [
+            "charge",
             "guardHigh"
           ]
         },
@@ -10713,7 +10783,10 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1
+          "pips": 1,
+          "tags": [
+            "charge"
+          ]
         },
         "sourceKind": "dodge",
         "imprint": "imprint-196"
@@ -10728,7 +10801,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 4,
           "tags": [
             "cleave"
           ]
@@ -10746,7 +10819,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "cleave"
           ]
@@ -10764,7 +10837,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "poison"
           ]
@@ -10782,7 +10855,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cleave"
           ]
@@ -10806,7 +10879,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 5,
           "tags": [
             "cleave"
           ]
@@ -10824,7 +10897,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 4,
           "tags": [
             "cleave"
           ]
@@ -10880,13 +10953,13 @@
         "position": "middle",
         "sourcePips": 5,
         "sourceKeywords": [],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "block",
           "pips": 4
         },
         "sourceKind": "block",
-        "imprint": "imprint-199"
+        "retiredImprint": "imprint-199"
       },
       {
         "slot": 2,
@@ -10895,7 +10968,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -10904,7 +10977,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-199"
+        "retiredImprint": "imprint-199"
       },
       {
         "slot": 3,
@@ -10913,7 +10986,7 @@
         "sourceKeywords": [
           "death"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 4,
@@ -10922,7 +10995,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-199"
+        "retiredImprint": "imprint-199"
       },
       {
         "slot": 4,
@@ -10952,7 +11025,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 8
         },
         "sourceKind": "hit",
         "imprint": "imprint-200"
@@ -10965,7 +11038,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-200"
@@ -10978,7 +11051,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 5
         },
         "sourceKind": "block",
         "imprint": "imprint-200"
@@ -10991,7 +11064,7 @@
         "decision": "shared",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 4
         },
         "sourceKind": "block",
         "imprint": "imprint-086"
@@ -11024,7 +11097,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 9
         },
         "sourceKind": "hit",
         "imprint": "imprint-201"
@@ -11037,7 +11110,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 7
         },
         "sourceKind": "hit",
         "imprint": "imprint-201"
@@ -11052,7 +11125,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -11070,7 +11143,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
@@ -11110,7 +11183,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 7,
           "tags": [
             "execute",
             "onRescue",
@@ -11130,7 +11203,7 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cantrip",
             "group"
@@ -11150,7 +11223,7 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 6,
           "tags": [
             "once"
           ]
@@ -11176,7 +11249,7 @@
           "duplicate",
           "ranged"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -11186,7 +11259,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-204"
+        "retiredImprint": "imprint-204"
       },
       {
         "slot": 5,
@@ -11195,7 +11268,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "block",
           "pips": 1,
@@ -11204,7 +11277,7 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-204"
+        "retiredImprint": "imprint-204"
       }
     ]
   },
@@ -11239,7 +11312,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -11248,7 +11321,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-205"
+        "retiredImprint": "imprint-205"
       },
       {
         "slot": 3,
@@ -11257,7 +11330,7 @@
         "sourceKeywords": [
           "pain"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -11266,7 +11339,7 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-205"
+        "retiredImprint": "imprint-205"
       },
       {
         "slot": 4,

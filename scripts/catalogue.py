@@ -11,6 +11,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from balance_imprints import MODEL, tune
+
 ROOT = Path(__file__).resolve().parents[1]
 ADJECTIVES = "Ashen Brazen Cauterized Chiming Clouded Copper Deep Dusky Ember Gilded Glimmering Hollow Iron Knotted Lantern Lunar Misted Molten Moss Opal Oxblood Pearl Quiet Rain Rough Sable Salt Scorched Shard Shining Silver Slate Smoked Smoky Snow Softsplit Stillstone Storm Tarnished Thorn Tidal Umber Veiled Verdant Waking Woven".split()
 NOUNS = "Bell Clasp Cog Crown Flake Flint Hook Lens Mantle Needle Plume Rod Screw Seal Talisman Thread Torque Veil Whistle".split()
@@ -350,11 +352,62 @@ def build(reference):
     assert sum(row[0]=='Items.md' for row in audit) == 470, Counter(row[0] for row in audit)
     return imprints,equipment,audit,coverage,retired
 
+def tune_imprints(imprints,audit,coverage):
+    balanced, archived, seen, resolved, balance_by_id = [], [], {}, {}, {}
+    # Filter and tune after identifying source recipes so their existing IDs and names stay stable.
+    for entry in imprints:
+        item_id=entry['id']
+        if any('reckless' in edit['face'].get('tags',[]) for edit in entry['edits']):
+            archived.append(dict(imprint=entry, reason='Pain or Recoil'))
+            resolved[item_id]=None
+            continue
+        edits, balance=tune(entry['edits'])
+        key=json.dumps(edits,sort_keys=True)
+        if key not in seen:
+            updated={**entry,'edits':edits}
+            balanced.append(updated)
+            seen[key]=updated
+            balance_by_id[item_id]=balance
+        resolved[item_id]=seen[key]
+
+    retired_by_id={entry['imprint']['id']:entry for entry in archived}
+    for hero in coverage:
+        for record in hero['slots']:
+            item_id=record.get('imprint')
+            if item_id is None:
+                continue
+            recipe=resolved[item_id]
+            if recipe is None:
+                record['retiredImprint']=record.pop('imprint')
+                record['decision']='pain'
+                retired_by_id[item_id].setdefault('sourceFaces',[]).append(dict(
+                    hero=hero['hero'],line=hero['line'],slot=record['position'],pips=record['sourcePips'],
+                    keywords=record['sourceKeywords']))
+                continue
+            item=recipe
+            if item['id']!=item_id:
+                record['decision']='shared'
+            record['imprint']=item['id']
+            record['face']=next(edit['face'] for edit in item['edits'] if edit['slot']==record['slot'])
+
+    for row in audit:
+        item_id=row[2]
+        if item_id not in resolved:
+            continue
+        recipe=resolved[item_id]
+        if recipe is None:
+            row[2:]=['','excluded','retired for Pain or Recoil: '+item_id]
+        elif recipe['id']!=item_id:
+            row[2:4]=[recipe['id'],'shared']
+    return balanced, archived, balance_by_id
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('reference', type=Path, help='Local directory containing Items.md and Characters.md')
     args = parser.parse_args()
     imprints,equipment,audit,coverage,retired = build(args.reference)
+    imprints, removed_pain, budget_audit = tune_imprints(imprints,audit,coverage)
     for name,records in [('imprints',imprints),('equipment',equipment)]:
         data = '\n'.join('  '+json.dumps(record, ensure_ascii=True) for record in records)
         (ROOT/'src'/f'{name}.json').write_text('[\n'+',\n'.join(data.splitlines())+'\n]\n',encoding='utf-8')
@@ -362,6 +415,9 @@ if __name__ == '__main__':
         writer = csv.writer(output)
         writer.writerow(['reference','line','prototype_id','decision','adaptation'])
         writer.writerows(audit)
-    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired)]:
+    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired),('retired-pain-imprints.json',removed_pain),('imprint-budgets.json',budget_audit)]:
         (ROOT/'catalogue'/filename).write_text(json.dumps(records,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
+    outside=[item_id for item_id,score in budget_audit.items()
+        if abs(score['value']-score['target']) > MODEL['maximumBudgetDeviation']]
+    print(f'{len(removed_pain)} Pain recipes archived; {len(outside)} recipes outside the slot budget tolerance')
     print(f'{len(imprints)} imprints, {len(equipment)} equipment definitions, {sum(r[3]=="excluded" for r in audit)} exclusions')
