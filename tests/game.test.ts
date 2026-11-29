@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
-import { availableFace, enemyPhase, planned } from '../src/fight.ts';
+import { availableFace, enemyPhase, enemyTargets, forecastEnemyTurn, planned } from '../src/fight.ts';
+import { encounter } from '../src/enemies.ts';
 import { generateMap } from '../src/map.ts';
 import { rng } from '../src/random.ts';
 import {
@@ -11,17 +12,17 @@ import {
   moveGear, newRun, rollDice, setActions, travel, treat, undo,
 } from '../src/run.ts';
 import { kinds, tags } from '../src/types.ts';
-import type { Face } from '../src/types.ts';
+import type { EnemyFace, Face } from '../src/types.ts';
 
 test('all authored catalogue entries are audited and supported by the live schema', () => {
   const rows=readFileSync(new URL('../catalogue-audit.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
-  assert.equal(rows.length,598);
-  assert.equal(IMPRINTS.length,128);
-  assert.equal(ITEMS.length,428);
-  assert.equal(rows.filter(row=>row.includes(',excluded,')).length,42);
   const ids=new Set([...IMPRINTS,...ITEMS].map(item=>item.id));
-  assert.equal(ids.size,556);
+  assert.equal(ids.size,IMPRINTS.length+ITEMS.length);
+  assert.ok(ITEMS.length<428);
+  assert.ok(IMPRINTS.length>128);
+  assert.equal(rows.filter(row=>row.startsWith('Items.md,')).length,470);
   for(const id of ids) assert.equal(rows.filter(row=>row.includes(','+id+',adapted,')).length,1);
+  assert.equal(new Set(IMPRINTS.map(imprint=>JSON.stringify(imprint.edits))).size,IMPRINTS.length);
   const slots=(indices:number[])=>indices.forEach(slot=>assert.ok(Number.isInteger(slot)&&slot>=0&&slot<6));
   const validateFace=(face:Face)=>{
     assert.ok(kinds.includes(face.kind));
@@ -38,17 +39,24 @@ test('all authored catalogue entries are audited and supported by the live schem
   const run=newRun('validation');
   for(const item of ITEMS) {
     run.heroes[0].equipment=[item.id,null,null];
-    assert.equal(diceFaces(run.heroes)[0].length,6);
+    const live=diceFaces(run.heroes)[0];
+    assert.equal(live.length,6);
+    live.forEach(validateFace);
     for(const effect of item.effects) {
       switch(effect.op){
-        case 'face': slots(effect.slots??[]); if(effect.tag)assert.ok(tags.includes(effect.tag)); break;
+        case 'face':
+          slots(effect.slots??[]);
+          if(effect.kind) assert.ok(kinds.includes(effect.kind));
+          if(effect.tag) assert.ok(tags.includes(effect.tag));
+          if(effect.remove && effect.remove!=='all') assert.ok(tags.includes(effect.remove));
+          break;
         case 'copy': case 'pipShift':slots([effect.from,effect.to]);break;
         case 'swap':slots(effect.slots);assert.ok(effect.slots.length>=2);break;
         case 'spell':
           validateFace(effect.spell.face);
           if(effect.spell.alt)validateFace(effect.spell.alt);
           assert.ok(effect.spell.cost>=1&&effect.spell.cost<=3);break;
-        case 'trigger':validateFace(effect.face);break;
+        case 'trigger':validateFace(effect.face);assert.notEqual(effect.when,'heal');break;
         case 'borrow':case 'hp':break;
         default:assert.fail('Unsupported equipment operation');
       }
@@ -157,7 +165,7 @@ test('rolled dice, targeted moves, spells and undo survive a reload',()=>{
   assert.equal(planned(restored.fight!,ctx).charge,2);
 });
 
-test('forecast matches a committed turn and healing respects the entry cap',()=>{
+test('forecast matches a committed turn and starter block never restores HP',()=>{
   const run=newRun('forecast');
   run.heroes[3].wounds=6;
   travel(run,run.map.starts[0]);
@@ -168,7 +176,8 @@ test('forecast matches a committed turn and healing respects the entry cap',()=>
   assert.ok(availableFace(fight,fightContext(run),3));
   fight.team[3].hp--;
   assert.ok(act(run,{source:3,target:3}));
-  assert.equal(planned(fight,fightContext(run)).team[3].hp,fight.entry[3]);
+  assert.equal(planned(fight,fightContext(run)).team[3].hp,fight.entry[3]-1);
+  assert.equal(planned(fight,fightContext(run)).team[3].guard,2);
   const prediction=enemyPhase(fight,fightContext(run));
   assert.ok(commit(run));
   assert.deepEqual(run.fight?.team.map(hero=>hero.hp),prediction.team.map(hero=>hero.hp));
@@ -199,4 +208,105 @@ test('elite gear is awarded once and shop purchases or treatment are limited',()
   run.phase='camp';
   assert.ok(camp(run));
   assert.equal(run.heroes[0].wounds,0);
+});
+
+test('all six source slots are accounted for and meaningful pip ordering is retained',()=>{
+  const cover=JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as {
+    hero:string;slots:{slot:number;decision:string;imprint?:string;sourcePips:number|null;face?:Face}[];
+  }[];
+  const retired=JSON.parse(readFileSync(new URL('../catalogue/source-healing.json',import.meta.url),'utf8'));
+  assert.equal(cover.length,128);
+  assert.ok(cover.some(record=>new Set(record.slots.map(slot=>slot.imprint).filter(Boolean)).size>1));
+  assert.ok(cover.some(record=>record.slots.some(slot=>slot.decision==='shared')));
+  for(const {hero,slots} of cover) {
+    assert.deepEqual(slots.map(slot=>slot.slot),[0,1,2,3,4,5]);
+    for(const slot of slots) {
+      if(slot.decision==='healing') {
+        assert.equal(slot.imprint,undefined);
+        assert.ok(retired.some((row:{hero?:string;slot:string})=>row.hero===hero));
+        continue;
+      }
+      if(slot.decision==='blank') { assert.equal(slot.imprint,undefined); continue; }
+      const imprinted=imprintById[slot.imprint!].edits.find(edit=>edit.slot===slot.slot);
+      assert.deepEqual(imprinted?.face,slot.face);
+      for(const other of slots) {
+        if(!slot.face || !other.face || slot.sourcePips===null || other.sourcePips===null)continue;
+        if(slot.face.kind!==other.face.kind || JSON.stringify(slot.face.tags)!==JSON.stringify(other.face.tags))continue;
+        assert.equal(Math.sign(slot.sourcePips-other.sourcePips),Math.sign(slot.face.pips-other.face.pips));
+      }
+    }
+  }
+  assert.ok(cover.find(record=>record.hero==='Leader')?.slots.some(slot=>slot.face?.kind==='refresh'));
+  const shipped=JSON.parse(readFileSync(new URL('../catalogue/shipped-healing.json',import.meta.url),'utf8'));
+  assert.equal(shipped.starters.length,2);
+  assert.ok(shipped.imprints.length>0);
+  assert.ok(shipped.equipment.every(({id}:{id:string})=>!itemById[id]));
+});
+
+test('each encounter uses six provenance-backed faces and seeded rolls survive reload',()=>{
+  const units=new Set<string>();
+  for(let index=0;index<60;index++)for(let act=0;act<3;act++)for(const rank of ['normal','elite','boss'] as const) {
+    for(const unit of encounter(act,rank,index,9)) {
+      units.add(unit.name);
+      assert.equal(unit.dice.length,6);
+      unit.dice.forEach(face=>{
+        assert.ok(face.source.monster && face.source.template);
+        assert.ok(Number.isInteger(face.source.pips));
+        assert.ok(['hit','blank'].includes(face.kind));
+        assert.ok(face.kind!=='blank'||face.pips===0);
+      });
+    }
+  }
+  assert.equal(units.size,18);
+  const run=newRun('enemy-seed');
+  travel(run,run.map.starts[0]);
+  const state=run.fight!;
+  const snapshot=state.foes.map(enemy=>[enemy.rolled,enemy.targets]);
+  assert.ok(state.foes.every(enemy=>enemy.rolled>=0&&enemy.rolled<6));
+  rollDice(run);
+  rollDice(run);
+  assert.deepEqual(loadRun(JSON.stringify(run))?.fight?.foes.map(enemy=>[enemy.rolled,enemy.targets]),snapshot);
+  assert.equal(loadRun(JSON.stringify({...run,version:1})),null);
+});
+
+test('enemy targeting supports weakest, strongest, adjacent, party and blank',()=>{
+  const run=newRun('enemy-targets');
+  travel(run,run.map.starts[0]);
+  const team=run.fight!.team;
+  const face=run.fight!.foes[0].dice[0];
+  const targets=(tags:EnemyFace['tags'],at=0)=>enemyTargets({...face,tags},team,()=>at);
+  [5,2,9,6,4].forEach((hp,index)=>team[index].hp=hp);
+  assert.deepEqual(targets(['light']),[1]);
+  assert.deepEqual(targets(['heavy']),[2]);
+  assert.deepEqual(targets(['cleave'],2),[2,1,3]);
+  team[1].hp=0;
+  assert.deepEqual(targets(['cleave'],1),[2,3]);
+  assert.deepEqual(targets(['group']),[0,2,3,4]);
+  assert.deepEqual(enemyTargets({...face,kind:'blank'},team,()=>0),[]);
+});
+
+test('enemy forecast tracks redirection, status stacks, stagger and poison knockouts',()=>{
+  const run=newRun('enemy-status');
+  travel(run,run.map.starts[0]);
+  const battle=run.fight!;
+  const enemy=battle.foes[0];
+  const ctx=fightContext(run);
+  enemy.targets=[0];
+  enemy.dice=[...enemy.dice];
+  enemy.dice[enemy.rolled]={...enemy.dice[enemy.rolled],pips:2,tags:['poison','weak','selfBlock']};
+  battle.team[1].guard=2;
+  battle.team[1].redirect=true;
+  const result=forecastEnemyTurn(battle,ctx);
+  assert.deepEqual(result.intents[0].targets,[1]);
+  assert.ok(result.intents[0].redirected);
+  assert.equal(result.outcome.team[0].hp,battle.team[0].hp);
+  assert.equal(result.outcome.team[1].hp,battle.team[1].hp-2);
+  assert.equal(result.outcome.team[1].poison,1);
+  assert.equal(result.outcome.team[1].weak,2);
+  assert.equal(result.outcome.foes[0].guard,2);
+  assert.ok(battle.team[1].redirect);
+  enemy.skipped=true;
+  assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'staggered');
+  enemy.poison=enemy.hp;
+  assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'down');
 });

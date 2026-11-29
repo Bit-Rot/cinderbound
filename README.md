@@ -18,21 +18,21 @@ npm run build
 
 For desktop and mobile browser checks, run `npx playwright install chromium webkit` and `npm run test:browser`. On Linux, Playwright can install the system packages with `--with-deps`.
 
-The game engine is deterministic. Map, intent, roll, and reward draws use separate seed inputs. The renderer never decides a result. The browser stores one local run, including the current roll and action queue. `npm run simulate -- march-7 cinder` exercises both route styles with a heuristic player.
+The game engine is deterministic. Map, intent, roll, and reward draws use separate seed inputs. The renderer never decides a result. The current rules use the cinderbound/v2 save slot, including rolled enemy slots and the queued player actions. The previous save slot is retained as an archive. `npm run simulate -- dice-8 cinder` exercises both route styles with a heuristic player.
 
 ## Rules
 
-The party rolls one die per standing hero. Lock useful faces, reroll unlocked dice twice, then choose the order and targets. The health preview includes surviving enemy intents. Undo reverses the last assignment before the enemy turn. Mark adds damage to the next hit. Block is spent first, poison bypasses block, and a held face with Auto resolves when rolled.
+Each living enemy first rolls one of six equally likely faces. Its rolled face and intent appear beside its HP. Inspect the die to see all six faces. The party then rolls one die per standing hero. Lock useful faces, reroll unlocked dice twice, then choose the order and targets. The health preview includes surviving enemy intents. Undo reverses the last assignment before the enemy turn. Mark adds damage to the next hit. Block is spent first, poison bypasses block, and a held face with Auto resolves when rolled.
 
-HP carries between rooms. Combat healing restores only wounds received during the current fight. Camps and merchant treatment remove older wounds. The first two bosses fully heal the party. Equipment that adds maximum HP changes capacity without erasing wounds.
+HP carries between rooms. HP recovery happens between fights through camps, merchant treatment, and events. The first two bosses fully heal the party. Equipment that adds maximum HP changes capacity without erasing wounds.
 
 Imprints write one to three fixed slots on a chosen die. The preview marks the slots and shows any camp upgrade that the imprint would erase. Equipment works on top of that die. Each hero has three ordered slots, with gear changes available between battles. Position-changing effects read the faces as they exist immediately before the effect resolves. Borrowing takes the first eligible effect from the neighboring hero and excludes other borrowing effects and spells.
 
 ## Catalogue
 
-The shipped catalogue contains 128 imprints and 428 equipment definitions, including 25 spell grants and two tactic adaptations that also use Charge. The audit records the 598 reviewed fixed reference rows by file and line. Forty-two items were excluded for being curses, potions, jokes, or no-ops. Some adaptations share an effect pattern. Tuning uses bounded effect families and seeded runs as a first pass.
+The shipped catalogue contains 205 distinct imprints and 373 equipment definitions. The imprint coverage file accounts for all six slots on each of the 128 designed reference heroes. It records source pips and keywords, playable recipes, shared recipes, and exclusions. The catalogue folder also preserves the source healing faces and the healing content retired from the first release. Enemy face definitions carry mechanical provenance and their original pips. Tuning uses bounded effect families and seeded runs as a first pass.
 
-The runtime consumes only original game data and art. `scripts/catalogue.py` regenerates the JSON and audit from the local mechanical analysis notes. Those notes are optional for building or playing the game.
+The runtime consumes only original game data and art. `scripts/catalogue.py` regenerates the JSON and audit from the local mechanical analysis notes. To validate the enemy sourcing, run `node scripts/check-enemy-sources.ts <SnD Analysis.md> <SnD side blob directory>`. Those references are optional for building or playing the game.
 
 ## GitHub Pages
 

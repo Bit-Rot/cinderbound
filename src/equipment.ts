@@ -42,7 +42,7 @@ export function diceFaces(heroes: Hero[]): Face[][] {
               (effect.kind && face.kind !== effect.kind) || face.pips < (effect.minPips ?? 0)) return;
           const tags = (face.tags ?? []).filter(tag => effect.remove !== 'all' && tag !== effect.remove);
           if (effect.tag && !tags.includes(effect.tag)) tags.push(effect.tag);
-          faces[slot] = f(face.kind, Math.max(1, Math.min(9, face.pips + (effect.pip ?? 0))), ...tags);
+          faces[slot] = f(face.kind, Math.max(0, Math.min(9, face.pips + (effect.pip ?? 0))), ...tags);
         });
       } else if (effect.op === 'copy') {
         const source = effect.neighbor ? dice[index + effect.neighbor] ?? dice[index - effect.neighbor] : faces;

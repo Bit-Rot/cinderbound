@@ -1,6 +1,6 @@
 import { imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
-import { availableFace, enemyPhase, legalTargets, planned } from '../src/fight.ts';
+import { availableFace, enemyPhase, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
 import {
   act, applyImprint, buy, camp, choices, chooseEvent, commit, currentRoom, fightContext,
   holdDie, imprintPreview, moveGear, newRun, rollDice, setActions, skip, travel, treat, undo,
@@ -9,8 +9,8 @@ import type { Face, Fight, Move, Run } from '../src/types.ts';
 
 function scoreFace(face: Face): number {
   const factor = {
-    hit:1.5,block:.74,charge:1.35,heal:.62,mark:.76,poison:1.75,weak:1,
-    boost:1.2,refresh:3.8,cleanse:.5,redirect:1.1,dodge:2.2,reroll:1.05,revive:.65,blank:0,
+    hit:1.5,block:.74,charge:1.35,mark:.76,poison:1.75,weak:1,
+    boost:1.2,refresh:3.8,cleanse:.5,redirect:1.1,dodge:2.2,reroll:1.05,blank:0,
   }[face.kind];
   return factor * face.pips + (face.tags?.length ?? 0)*.35 +
     (face.tags?.includes('group') || face.tags?.includes('cleave') ? 1 : 0);
@@ -60,7 +60,7 @@ function simulateTurn(run:Run) {
   rollDice(run);
   if (run.phase!=='fight') return;
   for (let i=0;i<2;i++){
-    const incoming=fight.foes.reduce((sum,foe)=>sum+(['hit','group'].includes(foe.intent.action)?foe.intent.value*foe.intent.targets.length:0),0);
+    const incoming=forecastEnemyTurn(fight,ctx).intents.reduce((sum,intent)=>sum+intent.value*intent.targets.length,0);
     let blocks=0;
     for(let hero=0;hero<5;hero++){
       const face=ctx.dice[hero][fight.rolled[hero]];

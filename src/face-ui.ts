@@ -226,6 +226,10 @@ export class FaceInspector {
     this.present(anchor,false);
   }
 
+  openDie(anchor: HTMLElement) {
+    this.showDie(anchor,true,true);
+  }
+
   private showDie(anchor: HTMLElement, pinned = false, keyboard = false) {
     const die = dice.get(anchor);
     if (!die || !anchor.isConnected) return;

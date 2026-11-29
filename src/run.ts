@@ -5,7 +5,7 @@ import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
 import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
 
-export const saveKey = 'cinderbound/v1';
+export const saveKey = 'cinderbound/v2';
 export const prices = { imprint: 30, item: 55, treatment: 20 };
 const poolByRarity = Object.fromEntries(['common','uncommon','rare'].map(rarity => [
   rarity, IMPRINTS.filter(imprint => imprint.rarity === rarity).map(imprint => imprint.id),
@@ -13,14 +13,14 @@ const poolByRarity = Object.fromEntries(['common','uncommon','rare'].map(rarity 
 
 export function newRun(seed: string): Run {
   return {
-    version: 1, seed, rng: 0, act: 0, room: null, map: generateMap(seed,0), visited: [],
+    version: 2, seed, rng: 0, act: 0, room: null, map: generateMap(seed,0), visited: [],
     phase: 'map', heroes: startingParty(), gold: 0, inventory: [], fight: null, reward: null, shop: null, journal: [],
   };
 }
 export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
-    if (!value || value.version !== 1 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
+    if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
     return value;
   } catch { return null; }
 }

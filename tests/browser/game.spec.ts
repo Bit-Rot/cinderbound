@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { f, IMPRINTS, ITEMS } from '../../src/content.ts';
 import { startFight } from '../../src/fight.ts';
-import { choices, fightContext, newRun, prices, rollDice, saveKey, travel } from '../../src/run.ts';
+import { choices, fightContext, newRun, prices, rollDice, saveKey, setActions, travel } from '../../src/run.ts';
 import type { Run } from '../../src/types.ts';
 
 const path = process.env.CINDERBOUND_URL ? './' : '/';
@@ -174,6 +174,40 @@ test('portrait combat shows the party, dice and all enemies together',async({pag
   await expect(page.locator('.enemy.legal')).toHaveCount(3);
   await page.locator('.enemy.legal').last().click();
   await expect(page.getByRole('button',{name:'Undo'})).toBeEnabled();
+});
+
+test('enemy dice show the rolled slot and open without consuming the selected action',async({page,isMobile})=>{
+  await page.setViewportSize({width:320,height:568});
+  const fixture=newRun('enemy-inspection');
+  travel(fixture,choices(fixture)[0]);
+  rollDice(fixture);
+  fixture.fight!.rolled[0]=0;
+  setActions(fixture);
+  await saved(page,fixture);
+  await page.addInitScript(()=>localStorage.setItem('cinderbound/v1','archived'));
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  await page.locator('[data-focus="die-0"]').click();
+  const target=page.locator('.enemy.legal').first();
+  await expect(target).toBeVisible();
+  const enemyDie=page.getByRole('button',{name:/Inspect Coal Jackal die/});
+  const rolled=String(fixture.fight!.foes[0].rolled);
+  await expect(enemyDie).toHaveAttribute('data-rolled-slot',rolled);
+  if(isMobile) await enemyDie.tap(); else await enemyDie.press('Enter');
+  const inspector=page.getByRole('dialog',{name:'Coal Jackal die faces'});
+  await expect(inspector).toBeVisible();
+  await expect(inspector.locator('.inspect-face')).toHaveCount(6);
+  await expect(inspector.locator('.rolled-face')).toHaveAttribute('data-slot',rolled);
+  await inspector.getByRole('button',{name:'Close die faces'}).click();
+  await expect(inspector).toHaveCount(0);
+  await expect(target).toBeVisible();
+  await target.click();
+  await expect(page.getByRole('button',{name:'Undo',exact:true})).toBeEnabled();
+  expect(await page.evaluate(()=>localStorage.getItem('cinderbound/v1'))).toBe('archived');
+  await page.reload();
+  await page.getByRole('button',{name:'Continue'}).click();
+  await expect(enemyDie).toHaveAttribute('data-rolled-slot',rolled);
+  expect(await page.evaluate(()=>localStorage.getItem('cinderbound/v1'))).toBe('archived');
 });
 
 test('inspect and confirm a multi-face imprint, then transfer gear',async({page,isMobile,browserName})=>{

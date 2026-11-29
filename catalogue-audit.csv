@@ -1,132 +1,218 @@
 reference,line,prototype_id,decision,adaptation
-Characters.md,72,imprint-001,adapted,"partial set: hit, block"
-Characters.md,73,imprint-002,adapted,"partial set: hit, hit, hit"
-Characters.md,74,imprint-003,adapted,"partial set: block, hit"
-Characters.md,75,imprint-004,adapted,"partial set: hit, block"
-Characters.md,76,imprint-005,adapted,"partial set: hit, hit, hit"
-Characters.md,82,imprint-006,adapted,"partial set: hit, hit"
-Characters.md,83,imprint-007,adapted,partial set: hit
-Characters.md,84,imprint-008,adapted,"partial set: hit, block"
-Characters.md,85,imprint-009,adapted,"partial set: hit, hit"
-Characters.md,86,imprint-010,adapted,"partial set: block, block, hit"
-Characters.md,87,imprint-011,adapted,"partial set: block, hit, hit"
-Characters.md,88,imprint-012,adapted,"partial set: hit, hit"
-Characters.md,89,imprint-013,adapted,"partial set: hit, hit, hit"
-Characters.md,95,imprint-014,adapted,"partial set: hit, hit, hit"
-Characters.md,96,imprint-015,adapted,"partial set: hit, hit"
-Characters.md,97,imprint-016,adapted,"partial set: hit, block"
-Characters.md,98,imprint-017,adapted,"partial set: hit, block, hit"
-Characters.md,99,imprint-018,adapted,"partial set: block, block"
-Characters.md,100,imprint-019,adapted,"partial set: hit, hit, hit"
-Characters.md,101,imprint-020,adapted,"partial set: hit, hit"
-Characters.md,102,imprint-021,adapted,"partial set: hit, hit"
-Characters.md,103,imprint-022,adapted,"partial set: block, hit"
-Characters.md,113,imprint-023,adapted,partial set: hit
-Characters.md,114,imprint-024,adapted,partial set: hit
-Characters.md,115,imprint-025,adapted,"partial set: hit, hit"
-Characters.md,116,imprint-026,adapted,"partial set: hit, charge"
-Characters.md,117,imprint-027,adapted,partial set: hit
-Characters.md,123,imprint-028,adapted,partial set: heal
-Characters.md,124,imprint-029,adapted,"partial set: hit, hit"
-Characters.md,125,imprint-030,adapted,"partial set: hit, hit"
-Characters.md,126,imprint-031,adapted,"partial set: hit, hit, hit"
-Characters.md,127,imprint-032,adapted,"partial set: hit, hit"
-Characters.md,128,imprint-033,adapted,"partial set: hit, hit"
-Characters.md,129,imprint-034,adapted,"partial set: hit, hit, hit"
-Characters.md,130,imprint-035,adapted,"partial set: hit, hit"
-Characters.md,136,imprint-036,adapted,"partial set: hit, hit, hit"
-Characters.md,137,imprint-037,adapted,"partial set: hit, hit, hit"
-Characters.md,138,imprint-038,adapted,"partial set: hit, hit"
-Characters.md,139,imprint-039,adapted,partial set: hit
-Characters.md,140,imprint-040,adapted,"partial set: hit, hit"
-Characters.md,141,imprint-041,adapted,"partial set: hit, hit"
-Characters.md,142,imprint-042,adapted,"partial set: hit, hit, hit"
-Characters.md,143,imprint-043,adapted,"partial set: charge, heal, block"
-Characters.md,144,imprint-044,adapted,"partial set: hit, hit"
-Characters.md,154,imprint-045,adapted,"partial set: block, hit, hit"
-Characters.md,155,imprint-046,adapted,"partial set: block, hit, block"
-Characters.md,156,imprint-047,adapted,partial set: redirect
-Characters.md,157,imprint-048,adapted,"partial set: block, block"
-Characters.md,158,imprint-049,adapted,"partial set: hit, hit, dodge"
-Characters.md,164,imprint-050,adapted,"partial set: block, hit"
-Characters.md,165,imprint-051,adapted,"partial set: hit, block"
-Characters.md,166,imprint-052,adapted,"partial set: hit, block"
-Characters.md,167,imprint-053,adapted,"partial set: charge, block"
-Characters.md,168,imprint-054,adapted,partial set: block
-Characters.md,169,imprint-055,adapted,"partial set: boost, boost, dodge"
-Characters.md,170,imprint-056,adapted,"partial set: block, block"
-Characters.md,171,imprint-057,adapted,partial set: block
-Characters.md,177,imprint-058,adapted,"partial set: boost, block"
-Characters.md,178,imprint-059,adapted,partial set: heal
-Characters.md,179,imprint-060,adapted,"partial set: heal, heal"
-Characters.md,180,imprint-061,adapted,"partial set: block, block, block"
-Characters.md,181,imprint-062,adapted,"partial set: charge, block, block"
-Characters.md,182,imprint-063,adapted,"partial set: block, hit"
-Characters.md,183,imprint-064,adapted,"partial set: hit, redirect, redirect"
-Characters.md,193,imprint-065,adapted,"partial set: heal, heal"
-Characters.md,194,imprint-066,adapted,"partial set: heal, heal, heal"
-Characters.md,195,imprint-067,adapted,"partial set: heal, block"
-Characters.md,196,imprint-068,adapted,"partial set: heal, heal, heal"
-Characters.md,197,imprint-069,adapted,"partial set: heal, charge, charge"
-Characters.md,203,imprint-070,adapted,partial set: hit
-Characters.md,204,imprint-071,adapted,partial set: hit
-Characters.md,205,imprint-072,adapted,partial set: heal
-Characters.md,206,imprint-073,adapted,partial set: heal
-Characters.md,207,imprint-074,adapted,"partial set: hit, hit, heal"
-Characters.md,208,imprint-075,adapted,"partial set: boost, heal"
-Characters.md,209,imprint-076,adapted,partial set: heal
-Characters.md,210,imprint-077,adapted,"partial set: heal, heal, heal"
-Characters.md,216,imprint-078,adapted,"partial set: hit, heal"
-Characters.md,217,imprint-079,adapted,"partial set: charge, hit, heal"
-Characters.md,218,imprint-080,adapted,partial set: heal
-Characters.md,219,imprint-081,adapted,"partial set: heal, block"
-Characters.md,220,imprint-082,adapted,"partial set: heal, hit"
-Characters.md,221,imprint-083,adapted,"partial set: boost, hit, dodge"
-Characters.md,222,imprint-084,adapted,"partial set: heal, heal"
-Characters.md,223,imprint-085,adapted,"partial set: heal, heal"
-Characters.md,233,imprint-086,adapted,partial set: charge
-Characters.md,234,imprint-087,adapted,"partial set: charge, charge"
-Characters.md,235,imprint-088,adapted,"partial set: charge, charge, charge"
-Characters.md,236,imprint-089,adapted,"partial set: block, block"
-Characters.md,237,imprint-090,adapted,"partial set: charge, charge, charge"
-Characters.md,238,imprint-091,adapted,partial set: hit
-Characters.md,244,imprint-092,adapted,partial set: hit
-Characters.md,245,imprint-093,adapted,"partial set: charge, charge"
-Characters.md,246,imprint-094,adapted,partial set: hit
-Characters.md,247,imprint-095,adapted,"partial set: charge, charge"
-Characters.md,248,imprint-096,adapted,"partial set: hit, hit"
-Characters.md,249,imprint-097,adapted,"partial set: charge, hit, block"
-Characters.md,250,imprint-098,adapted,"partial set: hit, charge, charge"
-Characters.md,251,imprint-099,adapted,"partial set: hit, hit, charge"
-Characters.md,257,imprint-100,adapted,partial set: hit
-Characters.md,258,imprint-101,adapted,"partial set: charge, charge"
-Characters.md,259,imprint-102,adapted,partial set: charge
-Characters.md,260,imprint-103,adapted,partial set: charge
-Characters.md,261,imprint-104,adapted,partial set: hit
-Characters.md,262,imprint-105,adapted,"partial set: charge, block"
-Characters.md,263,imprint-106,adapted,"partial set: hit, hit"
-Characters.md,264,imprint-107,adapted,"partial set: charge, block, hit"
-Characters.md,274,imprint-108,adapted,"partial set: hit, hit"
-Characters.md,275,imprint-109,adapted,"partial set: hit, hit, hit"
-Characters.md,276,imprint-110,adapted,"partial set: hit, hit, hit"
-Characters.md,277,imprint-111,adapted,"partial set: block, block"
-Characters.md,278,imprint-112,adapted,"partial set: revive, revive"
-Characters.md,279,imprint-113,adapted,partial set: hit
-Characters.md,285,imprint-114,adapted,"partial set: boost, block"
-Characters.md,286,imprint-115,adapted,partial set: hit
-Characters.md,287,imprint-116,adapted,"partial set: hit, hit"
-Characters.md,288,imprint-117,adapted,"partial set: block, dodge"
-Characters.md,289,imprint-118,adapted,"partial set: block, dodge"
-Characters.md,290,imprint-119,adapted,"partial set: reroll, reroll, boost"
-Characters.md,291,imprint-120,adapted,partial set: block
-Characters.md,292,imprint-121,adapted,partial set: boost
-Characters.md,298,imprint-122,adapted,"partial set: hit, hit"
-Characters.md,299,imprint-123,adapted,"partial set: block, block"
-Characters.md,300,imprint-124,adapted,partial set: hit
-Characters.md,301,imprint-125,adapted,"partial set: hit, hit"
-Characters.md,302,imprint-126,adapted,"partial set: block, block"
-Characters.md,303,imprint-127,adapted,partial set: hit
-Characters.md,304,imprint-128,adapted,"partial set: hit, hit"
+Characters.md,72,imprint-001,adapted,"slots: left, middle, top"
+Characters.md,72,imprint-002,adapted,"slots: bottom, right, rightmost"
+Characters.md,73,imprint-003,adapted,"slots: left, middle, top"
+Characters.md,73,imprint-004,adapted,"slots: bottom, right, rightmost"
+Characters.md,74,imprint-005,adapted,"slots: left, middle"
+Characters.md,75,imprint-006,adapted,"slots: left, middle, top"
+Characters.md,75,imprint-007,adapted,"slots: bottom, right"
+Characters.md,76,imprint-008,adapted,"slots: left, middle, top"
+Characters.md,76,imprint-009,adapted,"slots: bottom, right, rightmost"
+Characters.md,82,imprint-010,adapted,"slots: left, middle, top"
+Characters.md,82,imprint-011,adapted,slots: bottom
+Characters.md,83,imprint-012,adapted,"slots: left, middle, top"
+Characters.md,83,imprint-013,adapted,"slots: bottom, right"
+Characters.md,84,imprint-014,adapted,"slots: left, middle, top"
+Characters.md,84,imprint-015,adapted,"slots: bottom, right, rightmost"
+Characters.md,85,imprint-016,adapted,"slots: left, middle, top"
+Characters.md,85,imprint-017,adapted,"slots: bottom, right"
+Characters.md,86,imprint-018,adapted,"slots: left, middle, top"
+Characters.md,86,imprint-019,adapted,"slots: bottom, right, rightmost"
+Characters.md,87,imprint-020,adapted,"slots: left, middle, top"
+Characters.md,87,imprint-021,adapted,"slots: bottom, right"
+Characters.md,88,imprint-022,adapted,"slots: left, middle, top"
+Characters.md,88,imprint-023,adapted,slots: bottom
+Characters.md,89,imprint-024,adapted,"slots: left, middle, top"
+Characters.md,89,imprint-025,adapted,"slots: bottom, right"
+Characters.md,95,imprint-026,adapted,"slots: left, middle, top"
+Characters.md,95,imprint-027,adapted,"slots: bottom, right, rightmost"
+Characters.md,96,imprint-028,adapted,"slots: left, middle, top"
+Characters.md,96,imprint-029,adapted,"slots: bottom, right"
+Characters.md,97,imprint-030,adapted,"slots: left, middle, top"
+Characters.md,97,imprint-031,adapted,"slots: bottom, right, rightmost"
+Characters.md,98,imprint-032,adapted,"slots: left, middle, top"
+Characters.md,98,imprint-033,adapted,"slots: bottom, right"
+Characters.md,99,imprint-034,adapted,"slots: left, middle, top"
+Characters.md,99,imprint-035,adapted,"slots: bottom, right, rightmost"
+Characters.md,100,imprint-036,adapted,"slots: left, middle, top"
+Characters.md,100,imprint-037,adapted,"slots: bottom, right"
+Characters.md,101,imprint-038,adapted,"slots: top, right, rightmost"
+Characters.md,102,imprint-039,adapted,"slots: left, middle, top"
+Characters.md,102,imprint-040,adapted,"slots: bottom, right"
+Characters.md,103,imprint-041,adapted,"slots: left, middle, top"
+Characters.md,103,imprint-042,adapted,"slots: bottom, right"
+Characters.md,113,imprint-043,adapted,"slots: left, middle, right"
+Characters.md,114,imprint-044,adapted,"slots: left, middle"
+Characters.md,115,imprint-045,adapted,"slots: left, middle, top"
+Characters.md,115,imprint-046,adapted,"slots: bottom, right"
+Characters.md,116,imprint-047,adapted,"slots: middle, top, bottom"
+Characters.md,116,imprint-048,adapted,"slots: right, rightmost"
+Characters.md,117,imprint-049,adapted,"slots: left, middle, top"
+Characters.md,117,imprint-050,adapted,"slots: bottom, right, rightmost"
+Characters.md,123,imprint-051,adapted,"slots: left, middle, top"
+Characters.md,123,imprint-052,adapted,"slots: right, rightmost"
+Characters.md,124,imprint-053,adapted,"slots: left, middle, right"
+Characters.md,125,imprint-054,adapted,"slots: left, middle, top"
+Characters.md,125,imprint-055,adapted,"slots: bottom, right"
+Characters.md,126,imprint-056,adapted,"slots: left, middle, top"
+Characters.md,126,imprint-057,adapted,"slots: bottom, right, rightmost"
+Characters.md,127,imprint-058,adapted,"slots: left, middle, top"
+Characters.md,127,imprint-059,adapted,"slots: bottom, right"
+Characters.md,128,imprint-060,adapted,"slots: left, middle, top"
+Characters.md,128,imprint-061,adapted,"slots: bottom, right, rightmost"
+Characters.md,129,imprint-062,adapted,"slots: left, middle, top"
+Characters.md,129,imprint-063,adapted,"slots: bottom, right"
+Characters.md,130,imprint-064,adapted,"slots: left, middle, top"
+Characters.md,130,imprint-065,adapted,"slots: bottom, right"
+Characters.md,136,imprint-066,adapted,"slots: left, middle, top"
+Characters.md,136,imprint-067,adapted,"slots: bottom, right, rightmost"
+Characters.md,137,imprint-068,adapted,"slots: left, middle, top"
+Characters.md,137,imprint-069,adapted,"slots: bottom, right"
+Characters.md,138,imprint-070,adapted,"slots: left, middle, top"
+Characters.md,138,imprint-071,adapted,"slots: bottom, right, rightmost"
+Characters.md,139,imprint-072,adapted,"slots: left, middle, top"
+Characters.md,139,imprint-073,adapted,"slots: bottom, right"
+Characters.md,140,imprint-074,adapted,"slots: left, middle, top"
+Characters.md,140,imprint-075,adapted,"slots: bottom, right"
+Characters.md,141,imprint-076,adapted,"slots: left, top, bottom"
+Characters.md,142,imprint-077,adapted,"slots: left, middle, top"
+Characters.md,142,imprint-078,adapted,"slots: bottom, right, rightmost"
+Characters.md,143,imprint-079,adapted,"slots: left, middle, top"
+Characters.md,143,imprint-080,adapted,"slots: bottom, right"
+Characters.md,144,imprint-081,adapted,"slots: left, middle, top"
+Characters.md,144,imprint-082,adapted,"slots: bottom, right"
+Characters.md,154,imprint-083,adapted,"slots: left, middle, top"
+Characters.md,154,imprint-084,adapted,"slots: bottom, right"
+Characters.md,155,imprint-085,adapted,"slots: left, middle, top"
+Characters.md,155,imprint-086,adapted,slots: bottom
+Characters.md,156,imprint-087,adapted,"slots: left, middle, top"
+Characters.md,156,imprint-088,adapted,"slots: bottom, right, rightmost"
+Characters.md,157,imprint-089,adapted,"slots: left, middle, top"
+Characters.md,157,imprint-090,adapted,"slots: right, rightmost"
+Characters.md,158,imprint-091,adapted,"slots: left, middle, top"
+Characters.md,158,imprint-092,adapted,"slots: bottom, right"
+Characters.md,164,imprint-093,adapted,"slots: left, middle, top"
+Characters.md,164,imprint-094,adapted,slots: bottom
+Characters.md,165,imprint-095,adapted,"slots: left, middle, top"
+Characters.md,165,imprint-096,adapted,"slots: bottom, right, rightmost"
+Characters.md,166,imprint-097,adapted,"slots: left, middle, top"
+Characters.md,166,imprint-098,adapted,"slots: bottom, right"
+Characters.md,167,imprint-099,adapted,"slots: middle, top, bottom"
+Characters.md,168,imprint-100,adapted,"slots: left, middle, top"
+Characters.md,168,imprint-101,adapted,slots: bottom
+Characters.md,169,imprint-102,adapted,"slots: left, middle, top"
+Characters.md,169,imprint-103,adapted,"slots: bottom, right, rightmost"
+Characters.md,170,imprint-104,adapted,"slots: left, middle, top"
+Characters.md,170,imprint-105,adapted,"slots: bottom, right"
+Characters.md,171,imprint-106,adapted,"slots: left, middle, top"
+Characters.md,171,imprint-107,adapted,"slots: bottom, right, rightmost"
+Characters.md,177,imprint-108,adapted,"slots: left, middle, top"
+Characters.md,177,imprint-109,adapted,slots: bottom
+Characters.md,178,imprint-110,adapted,"slots: left, middle, right"
+Characters.md,178,imprint-111,adapted,slots: rightmost
+Characters.md,179,imprint-112,adapted,"slots: left, middle"
+Characters.md,180,imprint-113,adapted,"slots: left, middle, top"
+Characters.md,180,imprint-114,adapted,"slots: bottom, right, rightmost"
+Characters.md,181,imprint-115,adapted,"slots: left, middle, top"
+Characters.md,181,imprint-116,adapted,"slots: bottom, right"
+Characters.md,182,imprint-117,adapted,"slots: left, middle, top"
+Characters.md,182,imprint-118,adapted,slots: bottom
+Characters.md,183,imprint-119,adapted,"slots: left, middle, top"
+Characters.md,183,imprint-120,adapted,"slots: bottom, right, rightmost"
+Characters.md,193,imprint-121,adapted,"slots: left, middle"
+Characters.md,194,imprint-122,adapted,slots: left
+Characters.md,195,imprint-123,adapted,"slots: middle, right, rightmost"
+Characters.md,196,imprint-124,adapted,slots: right
+Characters.md,197,imprint-125,adapted,"slots: left, middle, right"
+Characters.md,203,imprint-126,adapted,"slots: left, middle, top"
+Characters.md,203,imprint-127,adapted,slots: bottom
+Characters.md,204,imprint-128,adapted,"slots: left, middle, right"
+Characters.md,204,imprint-129,adapted,slots: rightmost
+Characters.md,205,imprint-130,adapted,slots: middle
+Characters.md,206,,excluded,"blank, unset, or combat healing faces"
+Characters.md,207,imprint-131,adapted,"slots: left, middle"
+Characters.md,208,imprint-132,adapted,slots: middle
+Characters.md,209,imprint-133,adapted,"slots: top, bottom"
+Characters.md,210,imprint-134,adapted,"slots: left, middle"
+Characters.md,216,imprint-135,adapted,slots: left
+Characters.md,217,imprint-136,adapted,slots: rightmost
+Characters.md,218,,excluded,"blank, unset, or combat healing faces"
+Characters.md,219,imprint-137,adapted,"slots: top, bottom"
+Characters.md,220,imprint-138,adapted,"slots: left, bottom"
+Characters.md,221,imprint-139,adapted,"slots: top, bottom, right"
+Characters.md,222,,excluded,"blank, unset, or combat healing faces"
+Characters.md,223,imprint-140,adapted,"slots: top, bottom, right"
+Characters.md,233,imprint-141,adapted,"slots: left, middle, top"
+Characters.md,233,imprint-127,shared,slots: bottom
+Characters.md,234,imprint-142,adapted,"slots: middle, top, bottom"
+Characters.md,234,imprint-143,adapted,slots: right
+Characters.md,235,imprint-144,adapted,"slots: left, middle, top"
+Characters.md,235,imprint-145,adapted,"slots: bottom, right, rightmost"
+Characters.md,236,imprint-146,adapted,"slots: left, middle, right"
+Characters.md,237,imprint-147,adapted,"slots: left, middle, top"
+Characters.md,237,imprint-148,adapted,"slots: bottom, right"
+Characters.md,238,imprint-149,adapted,"slots: left, middle, right"
+Characters.md,238,imprint-150,adapted,slots: rightmost
+Characters.md,244,imprint-151,adapted,"slots: left, middle, top"
+Characters.md,244,imprint-152,adapted,"slots: bottom, right"
+Characters.md,245,imprint-153,adapted,"slots: left, middle, right"
+Characters.md,246,imprint-154,adapted,"slots: left, middle, top"
+Characters.md,246,imprint-155,adapted,"slots: bottom, right, rightmost"
+Characters.md,247,imprint-156,adapted,"slots: left, middle, top"
+Characters.md,247,imprint-157,adapted,"slots: bottom, right"
+Characters.md,248,imprint-158,adapted,"slots: left, middle, top"
+Characters.md,248,imprint-159,adapted,"slots: bottom, right"
+Characters.md,249,imprint-160,adapted,"slots: left, middle, top"
+Characters.md,249,imprint-161,adapted,"slots: bottom, right"
+Characters.md,250,imprint-162,adapted,"slots: left, middle, top"
+Characters.md,250,imprint-163,adapted,"slots: bottom, right"
+Characters.md,251,imprint-164,adapted,"slots: left, middle, right"
+Characters.md,257,imprint-165,adapted,"slots: middle, top, bottom"
+Characters.md,257,imprint-166,adapted,slots: right
+Characters.md,258,imprint-167,adapted,"slots: left, middle, top"
+Characters.md,258,imprint-163,shared,"slots: bottom, right"
+Characters.md,259,imprint-168,adapted,"slots: left, middle, top"
+Characters.md,259,imprint-169,adapted,slots: bottom
+Characters.md,260,imprint-170,adapted,"slots: left, middle, top"
+Characters.md,260,imprint-171,adapted,"slots: bottom, right"
+Characters.md,261,imprint-172,adapted,"slots: left, top, bottom"
+Characters.md,262,imprint-173,adapted,"slots: left, middle, top"
+Characters.md,262,imprint-174,adapted,"slots: bottom, right"
+Characters.md,263,imprint-175,adapted,"slots: left, middle, top"
+Characters.md,263,imprint-176,adapted,"slots: bottom, right"
+Characters.md,264,imprint-177,adapted,"slots: left, middle, top"
+Characters.md,264,imprint-178,adapted,"slots: bottom, right, rightmost"
+Characters.md,274,imprint-179,adapted,"slots: left, middle, top"
+Characters.md,274,imprint-180,adapted,"slots: bottom, right"
+Characters.md,275,imprint-181,adapted,"slots: left, middle, right"
+Characters.md,276,imprint-182,adapted,"slots: left, middle, right"
+Characters.md,277,imprint-183,adapted,"slots: left, top, bottom"
+Characters.md,277,imprint-184,adapted,slots: right
+Characters.md,278,,excluded,"blank, unset, or combat healing faces"
+Characters.md,279,imprint-185,adapted,"slots: left, middle, top"
+Characters.md,285,imprint-186,adapted,"slots: left, middle, bottom"
+Characters.md,285,imprint-187,adapted,"slots: right, rightmost"
+Characters.md,286,imprint-188,adapted,"slots: top, bottom"
+Characters.md,287,imprint-189,adapted,"slots: left, middle, top"
+Characters.md,287,imprint-190,adapted,slots: bottom
+Characters.md,288,,excluded,"blank, unset, or combat healing faces"
+Characters.md,289,,excluded,"blank, unset, or combat healing faces"
+Characters.md,290,imprint-191,adapted,"slots: left, middle, right"
+Characters.md,291,imprint-192,adapted,"slots: left, middle, top"
+Characters.md,291,imprint-193,adapted,"slots: bottom, right, rightmost"
+Characters.md,292,imprint-194,adapted,"slots: left, middle, top"
+Characters.md,292,imprint-195,adapted,"slots: bottom, right"
+Characters.md,298,imprint-196,adapted,"slots: left, middle, top"
+Characters.md,298,imprint-197,adapted,"slots: bottom, right, rightmost"
+Characters.md,299,imprint-198,adapted,"slots: left, middle"
+Characters.md,300,imprint-199,adapted,"slots: middle, top, bottom"
+Characters.md,301,imprint-200,adapted,"slots: left, middle, top"
+Characters.md,301,imprint-086,shared,slots: bottom
+Characters.md,302,imprint-201,adapted,"slots: left, middle, top"
+Characters.md,302,imprint-202,adapted,slots: bottom
+Characters.md,303,imprint-203,adapted,"slots: left, middle, top"
+Characters.md,303,imprint-204,adapted,"slots: right, rightmost"
+Characters.md,304,imprint-205,adapted,"slots: top, bottom"
 Items.md,46,,excluded,curse
 Items.md,47,,excluded,curse
 Items.md,48,,excluded,curse
@@ -154,20 +240,20 @@ Items.md,69,,excluded,curse
 Items.md,70,,excluded,curse
 Items.md,71,,excluded,curse
 Items.md,79,gear-001,adapted,position and effect tuning
-Items.md,80,gear-002,adapted,position and effect tuning
+Items.md,80,,excluded,combat healing or healing-dependent
 Items.md,81,gear-003,adapted,keyword on existing faces
 Items.md,82,gear-004,adapted,charge spell
 Items.md,83,gear-005,adapted,reads a blank roll
-Items.md,84,gear-006,adapted,bounded maximum HP
+Items.md,84,,excluded,combat healing or healing-dependent
 Items.md,85,gear-007,adapted,face movement
 Items.md,86,gear-008,adapted,keyword on existing faces
 Items.md,87,,excluded,joke or no effect
-Items.md,88,gear-009,adapted,blank-roll trigger
+Items.md,88,,excluded,combat healing or healing-dependent
 Items.md,89,gear-010,adapted,capacity and position
 Items.md,90,gear-011,adapted,keyword on existing faces
 Items.md,91,gear-012,adapted,charge spell
 Items.md,92,gear-013,adapted,charge spell
-Items.md,93,gear-014,adapted,charge spell
+Items.md,93,,excluded,combat healing or healing-dependent
 Items.md,94,gear-015,adapted,charge spell
 Items.md,95,gear-016,adapted,charge spell
 Items.md,96,gear-017,adapted,simplifies an existing face
@@ -177,7 +263,7 @@ Items.md,99,gear-019,adapted,charge spell
 Items.md,100,gear-020,adapted,conditional face upgrade
 Items.md,101,gear-021,adapted,bounded gear borrowing
 Items.md,102,gear-022,adapted,keyword on existing faces
-Items.md,103,gear-023,adapted,keyword on existing faces
+Items.md,103,,excluded,combat healing or healing-dependent
 Items.md,104,gear-024,adapted,boosts matching existing faces
 Items.md,105,gear-025,adapted,position and effect tuning
 Items.md,106,,excluded,joke or no effect
@@ -194,10 +280,10 @@ Items.md,116,gear-033,adapted,boosts matching existing faces
 Items.md,117,gear-034,adapted,boosts matching existing faces
 Items.md,118,gear-035,adapted,reallocates an existing pip
 Items.md,119,gear-036,adapted,conditional face upgrade
-Items.md,120,gear-037,adapted,keyword on existing faces
+Items.md,120,,excluded,combat healing or healing-dependent
 Items.md,121,,excluded,joke or no effect
 Items.md,122,gear-038,adapted,position and effect tuning
-Items.md,123,gear-039,adapted,keyword on existing faces
+Items.md,123,,excluded,combat healing or healing-dependent
 Items.md,124,,excluded,joke or no effect
 Items.md,125,,excluded,joke or no effect
 Items.md,126,gear-040,adapted,bounded maximum HP
@@ -216,7 +302,7 @@ Items.md,138,gear-051,adapted,conditional face upgrade
 Items.md,139,gear-052,adapted,cleans up an existing face
 Items.md,140,gear-053,adapted,position and effect tuning
 Items.md,141,gear-054,adapted,charge spell
-Items.md,142,gear-055,adapted,keyword on existing faces
+Items.md,142,,excluded,combat healing or healing-dependent
 Items.md,143,gear-056,adapted,bounded gear borrowing
 Items.md,144,gear-057,adapted,boosts matching existing faces
 Items.md,145,,excluded,joke or no effect
@@ -242,10 +328,10 @@ Items.md,171,,excluded,potion
 Items.md,172,gear-073,adapted,face movement
 Items.md,173,gear-074,adapted,boosts matching existing faces
 Items.md,174,gear-075,adapted,bounded maximum HP
-Items.md,175,gear-076,adapted,boosts matching existing faces
-Items.md,176,gear-077,adapted,blank-roll trigger
+Items.md,175,,excluded,combat healing or healing-dependent
+Items.md,176,,excluded,combat healing or healing-dependent
 Items.md,177,gear-078,adapted,boosts matching existing faces
-Items.md,178,gear-079,adapted,blank-roll trigger
+Items.md,178,,excluded,combat healing or healing-dependent
 Items.md,179,gear-080,adapted,bounded maximum HP
 Items.md,180,gear-081,adapted,bounded combat trigger
 Items.md,181,gear-082,adapted,boosts matching existing faces
@@ -253,15 +339,15 @@ Items.md,182,gear-083,adapted,boosts matching existing faces
 Items.md,183,gear-084,adapted,bounded maximum HP
 Items.md,184,gear-085,adapted,face movement
 Items.md,185,,excluded,potion
-Items.md,186,gear-086,adapted,boosts matching existing faces
+Items.md,186,,excluded,combat healing or healing-dependent
 Items.md,187,gear-087,adapted,bounded gear borrowing
 Items.md,188,gear-088,adapted,bounded maximum HP
 Items.md,189,gear-089,adapted,blank-roll trigger
-Items.md,190,gear-090,adapted,boosts matching existing faces
+Items.md,190,,excluded,combat healing or healing-dependent
 Items.md,191,gear-091,adapted,face movement
 Items.md,192,gear-092,adapted,position and effect tuning
-Items.md,193,gear-093,adapted,boosts matching existing faces
-Items.md,194,gear-094,adapted,charge spell
+Items.md,193,,excluded,combat healing or healing-dependent
+Items.md,194,,excluded,combat healing or healing-dependent
 Items.md,195,gear-095,adapted,position and effect tuning
 Items.md,196,gear-096,adapted,bounded maximum HP
 Items.md,197,gear-097,adapted,boosts matching existing faces
@@ -270,38 +356,38 @@ Items.md,199,gear-099,adapted,bounded maximum HP
 Items.md,200,gear-100,adapted,conditional face upgrade
 Items.md,201,gear-101,adapted,simplifies an existing face
 Items.md,202,gear-102,adapted,position and effect tuning
-Items.md,203,gear-103,adapted,boosts matching existing faces
+Items.md,203,,excluded,combat healing or healing-dependent
 Items.md,204,gear-104,adapted,blank-roll trigger
 Items.md,205,gear-105,adapted,keyword on existing faces
-Items.md,206,gear-106,adapted,keyword on existing faces
+Items.md,206,,excluded,combat healing or healing-dependent
 Items.md,207,gear-107,adapted,boosts matching existing faces
 Items.md,208,gear-108,adapted,keyword on existing faces
 Items.md,209,gear-109,adapted,keyword on existing faces
 Items.md,210,gear-110,adapted,keyword on existing faces
 Items.md,211,gear-111,adapted,position and effect tuning
-Items.md,212,gear-112,adapted,charge spell
+Items.md,212,,excluded,combat healing or healing-dependent
 Items.md,213,gear-113,adapted,position and effect tuning
 Items.md,214,gear-114,adapted,keyword on existing faces
 Items.md,215,gear-115,adapted,boosts matching existing faces
 Items.md,216,gear-116,adapted,boosts matching existing faces
 Items.md,217,gear-117,adapted,face movement
 Items.md,218,gear-118,adapted,bounded maximum HP
-Items.md,219,gear-119,adapted,bounded combat trigger
+Items.md,219,,excluded,combat healing or healing-dependent
 Items.md,220,gear-120,adapted,boosts matching existing faces
 Items.md,221,gear-121,adapted,position and effect tuning
-Items.md,222,gear-122,adapted,bounded combat trigger
+Items.md,222,,excluded,combat healing or healing-dependent
 Items.md,223,gear-123,adapted,blank-roll trigger
 Items.md,224,gear-124,adapted,boosts matching existing faces
 Items.md,225,gear-125,adapted,position and effect tuning
 Items.md,226,gear-126,adapted,blank-roll trigger
-Items.md,227,gear-127,adapted,boosts matching existing faces
+Items.md,227,,excluded,combat healing or healing-dependent
 Items.md,228,gear-128,adapted,boosts matching existing faces
 Items.md,229,gear-129,adapted,boosts matching existing faces
 Items.md,230,gear-130,adapted,boosts matching existing faces
 Items.md,231,gear-131,adapted,face movement
 Items.md,232,gear-132,adapted,live face copy
 Items.md,233,gear-133,adapted,bounded combat trigger
-Items.md,234,gear-134,adapted,boosts matching existing faces
+Items.md,234,,excluded,combat healing or healing-dependent
 Items.md,235,gear-135,adapted,bounded maximum HP
 Items.md,236,gear-136,adapted,boosts matching existing faces
 Items.md,237,gear-137,adapted,boosts matching existing faces
@@ -309,10 +395,10 @@ Items.md,238,gear-138,adapted,blank-roll trigger
 Items.md,239,gear-139,adapted,boosts matching existing faces
 Items.md,240,gear-140,adapted,conditional face upgrade
 Items.md,241,gear-141,adapted,live face copy
-Items.md,242,gear-142,adapted,charge spell
+Items.md,242,,excluded,combat healing or healing-dependent
 Items.md,243,gear-143,adapted,position and effect tuning
 Items.md,244,gear-144,adapted,position and effect tuning
-Items.md,245,gear-145,adapted,boosts matching existing faces
+Items.md,245,,excluded,combat healing or healing-dependent
 Items.md,246,gear-146,adapted,position and effect tuning
 Items.md,247,gear-147,adapted,bounded maximum HP
 Items.md,248,gear-148,adapted,position and effect tuning
@@ -332,8 +418,8 @@ Items.md,261,gear-161,adapted,position and effect tuning
 Items.md,262,gear-162,adapted,keyword on existing faces
 Items.md,263,gear-163,adapted,bounded maximum HP
 Items.md,264,gear-164,adapted,keyword on existing faces
-Items.md,265,gear-165,adapted,boosts matching existing faces
-Items.md,266,gear-166,adapted,charge spell
+Items.md,265,,excluded,combat healing or healing-dependent
+Items.md,266,,excluded,combat healing or healing-dependent
 Items.md,267,gear-167,adapted,position and effect tuning
 Items.md,268,gear-168,adapted,conditional face upgrade
 Items.md,269,gear-169,adapted,face movement
@@ -347,27 +433,27 @@ Items.md,276,gear-176,adapted,position and effect tuning
 Items.md,277,gear-177,adapted,position and effect tuning
 Items.md,278,gear-178,adapted,conditional face upgrade
 Items.md,279,gear-179,adapted,keyword on existing faces
-Items.md,280,gear-180,adapted,position and effect tuning
+Items.md,280,,excluded,combat healing or healing-dependent
 Items.md,281,gear-181,adapted,keyword on existing faces
 Items.md,282,gear-182,adapted,live face copy
 Items.md,283,gear-183,adapted,boosts matching existing faces
 Items.md,284,gear-184,adapted,boosts matching existing faces
 Items.md,285,gear-185,adapted,conditional face upgrade
-Items.md,286,gear-186,adapted,boosts matching existing faces
+Items.md,286,,excluded,combat healing or healing-dependent
 Items.md,287,gear-187,adapted,boosts matching existing faces
 Items.md,288,gear-188,adapted,boosts matching existing faces
-Items.md,289,gear-189,adapted,charge spell
+Items.md,289,,excluded,combat healing or healing-dependent
 Items.md,290,gear-190,adapted,keyword on existing faces
 Items.md,291,gear-191,adapted,keyword on existing faces
 Items.md,292,gear-192,adapted,keyword on existing faces
 Items.md,293,gear-193,adapted,boosts matching existing faces
-Items.md,294,gear-194,adapted,keyword on existing faces
+Items.md,294,,excluded,combat healing or healing-dependent
 Items.md,295,gear-195,adapted,conditional face upgrade
 Items.md,296,gear-196,adapted,boosts matching existing faces
 Items.md,297,gear-197,adapted,blank-roll trigger
 Items.md,298,gear-198,adapted,bounded combat trigger
 Items.md,299,gear-199,adapted,boosts matching existing faces
-Items.md,300,gear-200,adapted,position and effect tuning
+Items.md,300,,excluded,combat healing or healing-dependent
 Items.md,301,gear-201,adapted,three-piece loadout synergy
 Items.md,302,gear-202,adapted,charge spell
 Items.md,303,gear-203,adapted,boosts matching existing faces
@@ -379,7 +465,7 @@ Items.md,308,gear-208,adapted,charge spell
 Items.md,309,gear-209,adapted,bounded maximum HP
 Items.md,310,gear-210,adapted,charge spell
 Items.md,311,gear-211,adapted,charge spell
-Items.md,312,gear-212,adapted,bounded combat trigger
+Items.md,312,,excluded,combat healing or healing-dependent
 Items.md,313,gear-213,adapted,bounded combat trigger
 Items.md,314,gear-214,adapted,position and effect tuning
 Items.md,315,gear-215,adapted,conditional face upgrade
@@ -394,7 +480,7 @@ Items.md,323,gear-223,adapted,cleans up an existing face
 Items.md,324,gear-224,adapted,boosts matching existing faces
 Items.md,325,gear-225,adapted,boosts matching existing faces
 Items.md,326,gear-226,adapted,keyword on existing faces
-Items.md,327,gear-227,adapted,keyword on existing faces
+Items.md,327,,excluded,combat healing or healing-dependent
 Items.md,328,gear-228,adapted,keyword on existing faces
 Items.md,329,gear-229,adapted,boosts matching existing faces
 Items.md,330,gear-230,adapted,boosts matching existing faces
@@ -405,21 +491,21 @@ Items.md,334,gear-234,adapted,position and effect tuning
 Items.md,335,gear-235,adapted,position and effect tuning
 Items.md,336,gear-236,adapted,bounded combat trigger
 Items.md,337,gear-237,adapted,boosts matching existing faces
-Items.md,338,gear-238,adapted,boosts matching existing faces
-Items.md,339,gear-239,adapted,keyword on existing faces
+Items.md,338,,excluded,combat healing or healing-dependent
+Items.md,339,,excluded,combat healing or healing-dependent
 Items.md,340,gear-240,adapted,boosts matching existing faces
 Items.md,341,gear-241,adapted,live face copy
 Items.md,342,gear-242,adapted,conditional face upgrade
 Items.md,343,gear-243,adapted,bounded maximum HP
 Items.md,344,gear-244,adapted,conditional face upgrade
-Items.md,345,gear-245,adapted,keyword on existing faces
+Items.md,345,,excluded,combat healing or healing-dependent
 Items.md,346,gear-246,adapted,position and effect tuning
 Items.md,347,gear-247,adapted,position and effect tuning
 Items.md,348,gear-248,adapted,boosts matching existing faces
 Items.md,349,gear-249,adapted,boosts matching existing faces
 Items.md,350,gear-250,adapted,keyword on existing faces
 Items.md,351,gear-251,adapted,boosts matching existing faces
-Items.md,352,gear-252,adapted,boosts matching existing faces
+Items.md,352,,excluded,combat healing or healing-dependent
 Items.md,353,gear-253,adapted,blank-roll trigger
 Items.md,354,gear-254,adapted,boosts matching existing faces
 Items.md,355,gear-255,adapted,keyword on existing faces
@@ -427,10 +513,10 @@ Items.md,356,gear-256,adapted,bounded maximum HP
 Items.md,357,gear-257,adapted,position and effect tuning
 Items.md,358,gear-258,adapted,keyword on existing faces
 Items.md,359,gear-259,adapted,position and effect tuning
-Items.md,360,gear-260,adapted,rewards spellcasting
+Items.md,360,,excluded,combat healing or healing-dependent
 Items.md,361,gear-261,adapted,keyword on existing faces
 Items.md,362,gear-262,adapted,position and effect tuning
-Items.md,363,gear-263,adapted,bounded maximum HP
+Items.md,363,,excluded,combat healing or healing-dependent
 Items.md,364,gear-264,adapted,bounded maximum HP
 Items.md,365,gear-265,adapted,bounded gear borrowing
 Items.md,366,gear-266,adapted,conditional face upgrade
@@ -452,20 +538,20 @@ Items.md,388,gear-281,adapted,keyword on existing faces
 Items.md,389,gear-282,adapted,keyword on existing faces
 Items.md,390,gear-283,adapted,live face copy
 Items.md,391,gear-284,adapted,boosts matching existing faces
-Items.md,392,gear-285,adapted,keyword on existing faces
+Items.md,392,,excluded,combat healing or healing-dependent
 Items.md,393,gear-286,adapted,position and effect tuning
 Items.md,394,gear-287,adapted,keyword on existing faces
 Items.md,395,gear-288,adapted,keyword on existing faces
-Items.md,396,gear-289,adapted,keyword on existing faces
+Items.md,396,,excluded,combat healing or healing-dependent
 Items.md,397,gear-290,adapted,bounded combat trigger
 Items.md,398,gear-291,adapted,bounded combat trigger
 Items.md,399,gear-292,adapted,position and effect tuning
-Items.md,400,gear-293,adapted,keyword on existing faces
+Items.md,400,,excluded,combat healing or healing-dependent
 Items.md,401,gear-294,adapted,keyword on existing faces
 Items.md,402,gear-295,adapted,keyword on existing faces
 Items.md,403,gear-296,adapted,boosts matching existing faces
 Items.md,404,gear-297,adapted,position and effect tuning
-Items.md,405,gear-298,adapted,boosts matching existing faces
+Items.md,405,,excluded,combat healing or healing-dependent
 Items.md,406,gear-299,adapted,bounded combat trigger
 Items.md,407,gear-300,adapted,position and effect tuning
 Items.md,408,gear-301,adapted,blank-roll trigger
@@ -474,14 +560,14 @@ Items.md,410,gear-303,adapted,conditional face upgrade
 Items.md,411,gear-304,adapted,reallocates an existing pip
 Items.md,412,gear-305,adapted,boosts matching existing faces
 Items.md,413,gear-306,adapted,boosts matching existing faces
-Items.md,414,gear-307,adapted,keyword on existing faces
+Items.md,414,,excluded,combat healing or healing-dependent
 Items.md,415,gear-308,adapted,position and effect tuning
 Items.md,416,gear-309,adapted,reallocates an existing pip
 Items.md,417,gear-310,adapted,keyword on existing faces
 Items.md,418,gear-311,adapted,keyword on existing faces
 Items.md,419,gear-312,adapted,position and effect tuning
 Items.md,420,gear-313,adapted,keyword on existing faces
-Items.md,421,gear-314,adapted,boosts matching existing faces
+Items.md,421,,excluded,combat healing or healing-dependent
 Items.md,422,gear-315,adapted,keyword on existing faces
 Items.md,423,gear-316,adapted,bounded combat trigger
 Items.md,424,gear-317,adapted,keyword on existing faces
@@ -494,7 +580,7 @@ Items.md,430,gear-323,adapted,position and effect tuning
 Items.md,431,gear-324,adapted,boosts matching existing faces
 Items.md,432,gear-325,adapted,boosts matching existing faces
 Items.md,433,gear-326,adapted,keyword on existing faces
-Items.md,434,gear-327,adapted,position and effect tuning
+Items.md,434,,excluded,combat healing or healing-dependent
 Items.md,435,gear-328,adapted,position and effect tuning
 Items.md,436,gear-329,adapted,live face copy
 Items.md,437,gear-330,adapted,conditional face upgrade
@@ -503,7 +589,7 @@ Items.md,439,gear-332,adapted,boosts matching existing faces
 Items.md,440,gear-333,adapted,keyword on existing faces
 Items.md,441,gear-334,adapted,boosts matching existing faces
 Items.md,442,gear-335,adapted,keyword on existing faces
-Items.md,443,gear-336,adapted,position and effect tuning
+Items.md,443,,excluded,combat healing or healing-dependent
 Items.md,444,gear-337,adapted,charge spell
 Items.md,445,gear-338,adapted,conditional face upgrade
 Items.md,446,gear-339,adapted,keyword on existing faces
@@ -515,7 +601,7 @@ Items.md,451,gear-344,adapted,keyword on existing faces
 Items.md,452,gear-345,adapted,charge spell
 Items.md,453,gear-346,adapted,position and effect tuning
 Items.md,454,gear-347,adapted,rewards spellcasting
-Items.md,455,gear-348,adapted,position and effect tuning
+Items.md,455,,excluded,combat healing or healing-dependent
 Items.md,456,gear-349,adapted,keyword on existing faces
 Items.md,457,gear-350,adapted,position and effect tuning
 Items.md,458,gear-351,adapted,live face copy
@@ -529,7 +615,7 @@ Items.md,465,gear-358,adapted,position and effect tuning
 Items.md,466,gear-359,adapted,position and effect tuning
 Items.md,467,gear-360,adapted,keyword on existing faces
 Items.md,468,gear-361,adapted,boosts matching existing faces
-Items.md,469,gear-362,adapted,bounded combat trigger
+Items.md,469,,excluded,combat healing or healing-dependent
 Items.md,470,gear-363,adapted,position and effect tuning
 Items.md,471,gear-364,adapted,position and effect tuning
 Items.md,472,gear-365,adapted,keyword on existing faces
@@ -544,7 +630,7 @@ Items.md,480,gear-373,adapted,bounded gear borrowing
 Items.md,481,gear-374,adapted,keyword on existing faces
 Items.md,482,gear-375,adapted,keyword on existing faces
 Items.md,483,gear-376,adapted,position and effect tuning
-Items.md,484,gear-377,adapted,boosts matching existing faces
+Items.md,484,,excluded,combat healing or healing-dependent
 Items.md,485,gear-378,adapted,boosts matching existing faces
 Items.md,486,gear-379,adapted,position and effect tuning
 Items.md,487,gear-380,adapted,position and effect tuning
@@ -554,10 +640,10 @@ Items.md,490,gear-383,adapted,position and effect tuning
 Items.md,491,gear-384,adapted,keyword on existing faces
 Items.md,499,gear-385,adapted,charge spell
 Items.md,500,gear-386,adapted,face movement
-Items.md,501,gear-387,adapted,rewards spellcasting
+Items.md,501,,excluded,combat healing or healing-dependent
 Items.md,502,gear-388,adapted,position and effect tuning
 Items.md,503,gear-389,adapted,keyword on existing faces
-Items.md,504,gear-390,adapted,blank-roll trigger
+Items.md,504,,excluded,combat healing or healing-dependent
 Items.md,505,gear-391,adapted,position and effect tuning
 Items.md,506,,excluded,potion
 Items.md,507,gear-392,adapted,position and effect tuning
@@ -569,7 +655,7 @@ Items.md,512,gear-397,adapted,position and effect tuning
 Items.md,513,gear-398,adapted,bounded gear borrowing
 Items.md,514,gear-399,adapted,keyword on existing faces
 Items.md,515,gear-400,adapted,position and effect tuning
-Items.md,516,gear-401,adapted,keyword on existing faces
+Items.md,516,,excluded,combat healing or healing-dependent
 Items.md,517,gear-402,adapted,keyword on existing faces
 Items.md,518,gear-403,adapted,keyword on existing faces
 Items.md,519,gear-404,adapted,position and effect tuning
@@ -585,7 +671,7 @@ Items.md,528,gear-413,adapted,bounded maximum HP
 Items.md,529,gear-414,adapted,keyword on existing faces
 Items.md,530,gear-415,adapted,charge spell
 Items.md,531,gear-416,adapted,keyword on existing faces
-Items.md,532,gear-417,adapted,boosts matching existing faces
+Items.md,532,,excluded,combat healing or healing-dependent
 Items.md,533,gear-418,adapted,keyword on existing faces
 Items.md,534,gear-419,adapted,boosts matching existing faces
 Items.md,535,gear-420,adapted,bounded gear borrowing
@@ -594,6 +680,6 @@ Items.md,537,gear-422,adapted,bounded combat trigger
 Items.md,538,gear-423,adapted,position and effect tuning
 Items.md,539,gear-424,adapted,keyword on existing faces
 Items.md,540,gear-425,adapted,position and effect tuning
-Items.md,541,gear-426,adapted,keyword on existing faces
+Items.md,541,,excluded,combat healing or healing-dependent
 Items.md,542,gear-427,adapted,position and effect tuning
 Items.md,543,gear-428,adapted,position and effect tuning

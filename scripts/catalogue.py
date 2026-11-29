@@ -56,7 +56,7 @@ def stable(value):
 
 def name_for(index, kind):
     if kind == 'imprint':
-        return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + ['Stamp', 'Etching', 'Brand'][index // len(ADJECTIVES)]
+        return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + ['Stamp', 'Etching', 'Brand', 'Sigil', 'Engraving', 'Inscription'][index // len(ADJECTIVES)]
     return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + NOUNS[index // len(ADJECTIVES)]
 
 def face(kind, pips=0, tags=()):
@@ -77,28 +77,71 @@ def keywords(text):
 def source_slots(text):
     return list(dict.fromkeys(SLOT_WORDS[word] for word in re.findall(r'\b(?:left|mid|middle|top|bot|bottom|rightmost|right)\b', text)))
 
+HEALING_KINDS = {'heal', 'revive'}
+HEALING_TAGS = {'selfHeal', 'guardHeal', 'leech'}
+HEALING_WORDS = re.compile(r'\b(?:heal\w*|selfheal\w*|regen\w*|leech\w*|reborn|reviv\w*|resurrect\w*|resuscitat\w*|lifesteal)\b')
+SLOT_NAMES = ['left','middle','top','bottom','right','rightmost']
+
+
+def healing_text(text):
+    return bool(HEALING_WORDS.search(text.lower()) or re.search(r'\b(?:gain|restore|recover) \d+ health\b',text.lower()))
+
+
+def healing_effect(effect):
+    if effect.get('kind') in HEALING_KINDS or effect.get('tag') in HEALING_TAGS or effect.get('remove') in HEALING_TAGS or effect.get('when') == 'heal':
+        return True
+    for effect_face in (effect.get('face',{}),effect.get('spell',{}).get('face',{}),effect.get('spell',{}).get('alt',{})):
+        if effect_face.get('kind') in HEALING_KINDS or HEALING_TAGS.intersection(effect_face.get('tags',[])):
+            return True
+    return False
+
+
 def imprint_face(text):
-    text = text.lower().replace('shield', 'block')
-    if not text or text in ('-', 'blank') or 'blank (' in text:
-        return None
-    kind = find_kind(text.split('{')[0], 'boost')
-    keys = keywords(' '.join(re.findall(r'\{([^}]+)\}', text)))
+    text = text.lower()
+    if not text or text in ('-', 'blank') or text.startswith('blank ('):
+        return 'blank', None, None, []
+    base_text = text.split('{')[0].replace('shield','block')
+    raw_keys = sorted(set(re.findall(r'[a-z]+', ' '.join(re.findall(r'\{([^}]+)\}',text)))))
+    amounts = re.findall(r'(?<!\w)(-?\d+)\b', base_text)
+    base = int(amounts[0]) if amounts else None
+    kind = find_kind(base_text,'boost')
+    keys = keywords(' '.join(raw_keys))
     if ' to all ' in text or 'group' in text:
         keys.append('group')
-    if 'slash' in text and 'block' in text or 'heal' in text and 'block' in text:
-        keys.append('guardHeal' if kind == 'heal' else 'selfBlock')
-    amounts = re.findall(r'\b(\d+)\b', text.split('{')[0])
-    base = int(amounts[0]) if amounts else 2
-    pips = min(4, max(2, (base + 4) // 2))
-    if {'cantrip', 'group', 'cleave', 'echo', 'selfBlock'} & set(keys):
-        pips = min(pips, 2)
-    if kind in ('charge', 'reroll', 'refresh', 'dodge', 'redirect', 'cleanse'):
-        pips = min(pips, 2) if kind in ('charge', 'cleanse') else 1
-    if kind in ('mark', 'poison', 'weak', 'boost'):
-        pips = min(pips, 2)
-    if not keys and '{' in text:
-        keys = ['fresh']  # Keep a conditional payoff for unsupported source keywords.
-    return face(kind, pips, keys[:2])
+    if ('damage' in base_text or 'slash' in base_text) and 'block' in base_text:
+        keys.append('selfBlock')
+    if kind in HEALING_KINDS or healing_text(text) or HEALING_TAGS.intersection(keys):
+        return 'healing', None, base, raw_keys
+    keys = sorted(set(keys))
+    if raw_keys and not keys:
+        keys = ['fresh']
+    return 'adapted', face(kind,base if base is not None else 1,keys),base,raw_keys
+
+
+def normalize_faces(slots):
+    """Scale each mechanical family monotonically so distinct source pips survive."""
+    families = {}
+    for slot in slots:
+        adapted = slot.get('face')
+        if adapted is not None:
+            key = (adapted['kind'],tuple(adapted.get('tags',[])))
+            families.setdefault(key,[]).append(adapted)
+    for (kind, tags), group in families.items():
+        values = sorted({entry['pips'] for entry in group})
+        grows = {'charged','armored','growth','spite'}
+        starts_at = 0 if values[0] == 0 and (set(tags) & grows or len(values)>1) else 1
+        modest = kind in ('charge','mark','poison','weak','boost') or bool({'cantrip','group','cleave','echo'}.intersection(tags))
+        cap = max(2 if modest else 4, starts_at+len(values)-1)
+        last = starts_at-1
+        normalized = {}
+        for i, value in enumerate(values):
+            scaled = (value + 1)//2 if modest and value>1 else value if value<=3 else (value+3)//2
+            remaining = len(values)-i-1
+            last = min(cap-remaining,max(last+1,scaled))
+            normalized[value]=last
+        for entry in group:
+            entry['pips']=normalized[entry['pips']]
+
 
 SPELLS = {
     'oof': (2,'hit',4), 'betray': (2,'hit',4,'reckless'), 'waste': (1,'boost',2,'once'),
@@ -213,7 +256,8 @@ def gear_effect(name, text, tier):
     return [dict(op='face',slots=slots[:2] or [slot,(slot+3)%6],pip=1,**action_selector)], 'position and effect tuning'
 
 def build(reference):
-    imprints, equipment, audit = [], [], []
+    imprints, equipment, audit, coverage, retired = [], [], [], [], []
+    recipes = {}
     for line_number, line in enumerate((reference / 'Characters.md').read_text(encoding='utf-8-sig').splitlines(),1):
         if line.startswith('## Extras'):
             break
@@ -223,22 +267,43 @@ def build(reference):
         if len(row) < 9 or row[0] == '**Total**' or not re.fullmatch(r'\d+',row[1]):
             continue
         label = row[0].strip('*')
-        index = len(imprints)
-        seed = stable(label)
-        parsed = [(slot, parsed) for slot,text in enumerate(row[2:8]) if (parsed := imprint_face(text))]
-        wanted = 1 + seed % 3
-        scored = sorted(parsed, key=lambda pair: (-len(pair[1].get('tags', [])), (seed + pair[0]*37) % 13))
-        if not scored:
-            scored = [(0, face('block',3,'guardHigh')), (4,face('dodge',1))]
-        chosen = scored[:wanted]
-        shift = 1 + seed % 5
-        if len(chosen) == 1 and seed % 5 == 0:
-            chosen.append(((chosen[0][0]+2)%6,face('block',2,'fresh')))
-        edits = [dict(slot=(slot+shift)%6,face=entry) for slot,entry in chosen]
-        rarity = 'rare' if seed % 12 < 2 else 'uncommon' if seed % 12 < 6 else 'common'
-        item_id = f'imprint-{index+1:03d}'
-        imprints.append(dict(id=item_id,name=name_for(index,'imprint'),rarity=rarity,edits=edits))
-        audit.append(['Characters.md',line_number,item_id,'adapted', 'partial set: '+', '.join(edit['face']['kind'] for edit in edits)])
+        slot_records = []
+        for slot, text in enumerate(row[2:8]):
+            decision, adapted, raw_pips, raw_keywords = imprint_face(text)
+            record = dict(slot=slot,position=SLOT_NAMES[slot],sourcePips=raw_pips,sourceKeywords=raw_keywords,decision=decision)
+            if adapted:
+                record['face']=adapted
+                record['sourceKind']=adapted['kind']
+            if decision == 'healing':
+                retired.append(dict(source='Characters.md',line=line_number,hero=label,slot=SLOT_NAMES[slot],
+                    pips=raw_pips,keywords=raw_keywords,kind=find_kind(text.lower()),reason='combat healing'))
+            slot_records.append(record)
+        normalize_faces(slot_records)
+        candidates = [record for record in slot_records if record['decision']=='adapted']
+        for start in range(0,len(candidates),3):
+            subset = candidates[start:start+3]
+            edits = [dict(slot=record['slot'],face=record['face']) for record in subset]
+            key = json.dumps(edits,sort_keys=True)
+            recipe = recipes.get(key)
+            if recipe is None:
+                index = len(imprints)
+                chance = stable(key)%12
+                rarity = 'rare' if chance<2 else 'uncommon' if chance<6 else 'common'
+                recipe = dict(id=f'imprint-{index+1:03d}',name=name_for(index,'imprint'),rarity=rarity,edits=edits)
+                recipes[key] = recipe
+                imprints.append(recipe)
+                decision = 'adapted'
+            else:
+                decision = 'shared'
+            for record in subset:
+                record['decision']=decision
+                record['imprint']=recipe['id']
+            audit.append(['Characters.md',line_number,recipe['id'],decision,
+                'slots: '+', '.join(record['position'] for record in subset)])
+        if not candidates:
+            audit.append(['Characters.md',line_number,'','excluded','blank, unset, or combat healing faces'])
+        coverage.append(dict(hero=label,line=line_number,slots=slot_records))
+    gear_count = 0
     for line_number,line in enumerate((reference / 'Items.md').read_text(encoding='utf-8-sig').splitlines(),1):
         if not line.startswith('| '):
             continue
@@ -256,19 +321,38 @@ def build(reference):
         for entry in effects:
             if entry.get('slots',[]) is None:
                 del entry['slots']
-        index = len(equipment)
+        index = gear_count
+        gear_count += 1
         item_id = f'gear-{index+1:03d}'
-        equipment.append(dict(id=item_id,name=name_for(index,'gear'),effects=effects))
+        item = dict(id=item_id,name=name_for(index,'gear'),effects=effects)
+        if healing_text(effect) or any(healing_effect(entry) for entry in effects):
+            retired.append(dict(source='Items.md',line=line_number,item=name,reason='combat healing or healing-dependent',
+                legacy=item))
+            audit.append(['Items.md',line_number,'','excluded','combat healing or healing-dependent'])
+            continue
+        equipment.append(item)
         audit.append(['Items.md',line_number,item_id,'adapted',rule])
-    assert len(imprints) == 128, len(imprints)
+    monsters = (reference / 'Analysis.md').read_text(encoding='utf-8-sig').splitlines()
+    start = next(i for i,line in enumerate(monsters) if line.startswith('### A.2 Monsters'))
+    finish = next(i for i,line in enumerate(monsters) if line.startswith('### A.3 Side'))
+    for index in range(start,finish):
+        fields = cols(monsters[index])
+        if not monsters[index].startswith('| ') or len(fields)<7:
+            continue
+        for slot,raw in enumerate(fields[5].split(', ')):
+            template, _, pips = raw.partition(':')
+            if 'heal' in template.lower() or template=='brew_group':
+                retired.append(dict(source='Analysis.md',line=index+1,monster=fields[0],slot=slot+1,
+                    template=template,pips=int(pips) if pips.isdigit() else None,reason='combat healing'))
+    assert len(coverage) == 128, len(coverage)
     assert sum(row[0]=='Items.md' for row in audit) == 470, Counter(row[0] for row in audit)
-    return imprints,equipment,audit
+    return imprints,equipment,audit,coverage,retired
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('reference', type=Path, help='Local directory containing Items.md and Characters.md')
     args = parser.parse_args()
-    imprints,equipment,audit = build(args.reference)
+    imprints,equipment,audit,coverage,retired = build(args.reference)
     for name,records in [('imprints',imprints),('equipment',equipment)]:
         data = '\n'.join('  '+json.dumps(record, ensure_ascii=True) for record in records)
         (ROOT/'src'/f'{name}.json').write_text('[\n'+',\n'.join(data.splitlines())+'\n]\n',encoding='utf-8')
@@ -276,4 +360,6 @@ if __name__ == '__main__':
         writer = csv.writer(output)
         writer.writerow(['reference','line','prototype_id','decision','adaptation'])
         writer.writerows(audit)
+    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired)]:
+        (ROOT/'catalogue'/filename).write_text(json.dumps(records,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
     print(f'{len(imprints)} imprints, {len(equipment)} equipment definitions, {sum(r[3]=="excluded" for r in audit)} exclusions')

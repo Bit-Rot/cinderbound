@@ -1,17 +1,17 @@
 import { tags } from './types.ts';
-import type { Face, GearEffect, Intent, Kind, Tag } from './types.ts';
+import type { Face, GearEffect, Kind, Tag } from './types.ts';
 export const icon: Record<Kind, string> = {
-  hit:'⚔',block:'⬟',heal:'✚',charge:'✦',mark:'◎',poison:'◆',weak:'▽',boost:'✸',
-  refresh:'↻',cleanse:'✧',redirect:'↪',dodge:'◒',reroll:'⟳',revive:'✙',blank:'·',
+  hit:'⚔',block:'⬟',charge:'✦',mark:'◎',poison:'◆',weak:'▽',boost:'✸',
+  refresh:'↻',cleanse:'✧',redirect:'↪',dodge:'◒',reroll:'⟳',blank:'·',
 };
 export const kindName: Record<Kind, string> = {
-  hit:'Damage',block:'Block',heal:'Heal',charge:'Charge',mark:'Mark',poison:'Poison',weak:'Weak',boost:'Boost',
-  refresh:'Refresh',cleanse:'Cleanse',redirect:'Intercept',dodge:'Dodge',reroll:'Extra roll',revive:'Rally',blank:'Blank',
+  hit:'Damage',block:'Block',charge:'Charge',mark:'Mark',poison:'Poison',weak:'Weak',boost:'Boost',
+  refresh:'Refresh',cleanse:'Cleanse',redirect:'Intercept',dodge:'Dodge',reroll:'Extra roll',blank:'Blank',
 };
 const tagLabels = [
-  'Auto','Self block','Self heal','Adjacent','All targets','Growth','Decay','Opening','Finish','Full HP','Low HP',
+  'Auto','Self block','Adjacent','All targets','Growth','Decay','Opening','Finish','Full HP','Low HP',
   'Sequence','Match','Charged','Armored','Recoil','Exert','Once per fight','Echo','Execute','Poison','Weak','Mark',
-  'Charge','Cleanse','Pierce','Leech','Counter','Delayed','Heal ward','Highest HP','Lowest HP','Stagger','First action',
+  'Charge','Cleanse','Pierce','Counter','Delayed','Highest HP','Lowest HP','Stagger','First action',
   'Sticky','Carry block','Spite','Rescue','Self block',
 ];
 export const tagName = Object.fromEntries(tags.map((tag, i) => [tag, tagLabels[i]])) as Record<Tag,string>;
@@ -25,13 +25,10 @@ export function faceText(face: Face): string {
   return kindName[face.kind] + (value ? ' ' + value : '') + (face.tags?.length ? ' · ' + face.tags.map(tag => tagName[tag]).join(' · ') : '');
 }
 
-export const slotNames = ['Left','Middle','Top','Bottom','Right','Far right'];
-export const intentName: Record<Intent['action'], string> = {
-  hit:'Attack',group:'Party attack',guard:'Block',poison:'Poison',windup:'Wind-up',summon:'Summon',
-};
+export const slotNames = ['Left','Middle','Top','Bottom','Right','Rightmost'];
 const moments = {
   start:'Battle start',turn:'Turn start',roll:'On roll',damage:'On damage taken',block:'On block',
-  kill:'On kill',down:'On knockout',cast:'On cast',blank:'On blank',end:'Turn end',heal:'On heal',
+  kill:'On kill',down:'On knockout',cast:'On cast',blank:'On blank',end:'Turn end',
 };
 const slots = (list?: number[]) => list?.length ? list.map(i => slotNames[i]).join(', ') : 'All faces';
 

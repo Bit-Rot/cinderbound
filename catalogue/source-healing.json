@@ -1,0 +1,2503 @@
+[
+  {
+    "source": "Characters.md",
+    "line": 116,
+    "hero": "Dabble",
+    "slot": "left",
+    "pips": 5,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 123,
+    "hero": "Dabbler",
+    "slot": "bottom",
+    "pips": 4,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 141,
+    "hero": "Venom",
+    "slot": "middle",
+    "pips": 3,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 143,
+    "hero": "Dabblest",
+    "slot": "rightmost",
+    "pips": 5,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 157,
+    "hero": "Alloy",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 167,
+    "hero": "Cleric",
+    "slot": "left",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 177,
+    "hero": "Keeper",
+    "slot": "right",
+    "pips": null,
+    "keywords": [
+      "selfheal",
+      "selfshield"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 178,
+    "hero": "Paladin",
+    "slot": "top",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 178,
+    "hero": "Paladin",
+    "slot": "bottom",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 179,
+    "hero": "Prince",
+    "slot": "top",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 179,
+    "hero": "Prince",
+    "slot": "bottom",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 182,
+    "hero": "Valkyrie",
+    "slot": "right",
+    "pips": 2,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 182,
+    "hero": "Valkyrie",
+    "slot": "rightmost",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 193,
+    "hero": "Healer",
+    "slot": "top",
+    "pips": 4,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 193,
+    "hero": "Healer",
+    "slot": "bottom",
+    "pips": 4,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 193,
+    "hero": "Healer",
+    "slot": "right",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 193,
+    "hero": "Healer",
+    "slot": "rightmost",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 194,
+    "hero": "Gardener",
+    "slot": "middle",
+    "pips": 1,
+    "keywords": [
+      "groooooowth"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 194,
+    "hero": "Gardener",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 194,
+    "hero": "Gardener",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 194,
+    "hero": "Gardener",
+    "slot": "right",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 195,
+    "hero": "Acolyte",
+    "slot": "left",
+    "pips": 3,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 195,
+    "hero": "Acolyte",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 195,
+    "hero": "Acolyte",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 196,
+    "hero": "Mystic",
+    "slot": "left",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 196,
+    "hero": "Mystic",
+    "slot": "middle",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 196,
+    "hero": "Mystic",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 196,
+    "hero": "Mystic",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 197,
+    "hero": "Splint",
+    "slot": "top",
+    "pips": 5,
+    "keywords": [
+      "singleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 197,
+    "hero": "Splint",
+    "slot": "bottom",
+    "pips": 5,
+    "keywords": [
+      "singleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 203,
+    "hero": "Druid",
+    "slot": "right",
+    "pips": 2,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 204,
+    "hero": "Herbalist",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "regen"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 204,
+    "hero": "Herbalist",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "regen"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 205,
+    "hero": "Medic",
+    "slot": "left",
+    "pips": 2,
+    "keywords": [
+      "regen"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 205,
+    "hero": "Medic",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [
+      "cleave"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 205,
+    "hero": "Medic",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [
+      "cleave"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "left",
+    "pips": 4,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "middle",
+    "pips": 4,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "right",
+    "pips": 1,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 206,
+    "hero": "Priestess",
+    "slot": "rightmost",
+    "pips": 1,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 207,
+    "hero": "Vampire",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 207,
+    "hero": "Vampire",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 207,
+    "hero": "Vampire",
+    "slot": "right",
+    "pips": 5,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 208,
+    "hero": "Enchanter",
+    "slot": "left",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 208,
+    "hero": "Enchanter",
+    "slot": "top",
+    "pips": null,
+    "keywords": [
+      "selfheal",
+      "selfshield"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 208,
+    "hero": "Enchanter",
+    "slot": "bottom",
+    "pips": null,
+    "keywords": [
+      "selfheal",
+      "selfshield"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 208,
+    "hero": "Enchanter",
+    "slot": "right",
+    "pips": null,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 208,
+    "hero": "Enchanter",
+    "slot": "rightmost",
+    "pips": null,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 209,
+    "hero": "Disciple",
+    "slot": "left",
+    "pips": 2,
+    "keywords": [
+      "doubleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 209,
+    "hero": "Disciple",
+    "slot": "middle",
+    "pips": 2,
+    "keywords": [
+      "doubleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 209,
+    "hero": "Disciple",
+    "slot": "right",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 210,
+    "hero": "Fey",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 210,
+    "hero": "Fey",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 210,
+    "hero": "Fey",
+    "slot": "right",
+    "pips": 1,
+    "keywords": [
+      "boost"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 210,
+    "hero": "Fey",
+    "slot": "rightmost",
+    "pips": 1,
+    "keywords": [
+      "boost"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 216,
+    "hero": "Doctor",
+    "slot": "middle",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 216,
+    "hero": "Doctor",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [
+      "regen"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 216,
+    "hero": "Doctor",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [
+      "regen"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 216,
+    "hero": "Doctor",
+    "slot": "right",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 217,
+    "hero": "Forsaken",
+    "slot": "left",
+    "pips": 3,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 217,
+    "hero": "Forsaken",
+    "slot": "middle",
+    "pips": 3,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 217,
+    "hero": "Forsaken",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 217,
+    "hero": "Forsaken",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 217,
+    "hero": "Forsaken",
+    "slot": "right",
+    "pips": 3,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 218,
+    "hero": "Prophet",
+    "slot": "left",
+    "pips": 3,
+    "keywords": [
+      "rescue"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 218,
+    "hero": "Prophet",
+    "slot": "middle",
+    "pips": 5,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 218,
+    "hero": "Prophet",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 218,
+    "hero": "Prophet",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 218,
+    "hero": "Prophet",
+    "slot": "right",
+    "pips": 5,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 219,
+    "hero": "Shaman",
+    "slot": "left",
+    "pips": 5,
+    "keywords": [
+      "vitality"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 219,
+    "hero": "Shaman",
+    "slot": "middle",
+    "pips": 10,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 219,
+    "hero": "Shaman",
+    "slot": "right",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 220,
+    "hero": "Witch",
+    "slot": "middle",
+    "pips": 5,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 220,
+    "hero": "Witch",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "boost"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 220,
+    "hero": "Witch",
+    "slot": "right",
+    "pips": 3,
+    "keywords": [
+      "cleave"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 221,
+    "hero": "Wraith",
+    "slot": "left",
+    "pips": 4,
+    "keywords": [
+      "selfheal"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 221,
+    "hero": "Wraith",
+    "slot": "middle",
+    "pips": null,
+    "keywords": [
+      "selfheal",
+      "selfshield"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "left",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "middle",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "top",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "bottom",
+    "pips": 3,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "right",
+    "pips": 3,
+    "keywords": [
+      "doubleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 222,
+    "hero": "Surgeon",
+    "slot": "rightmost",
+    "pips": 3,
+    "keywords": [
+      "doubleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 223,
+    "hero": "Fate",
+    "slot": "left",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 223,
+    "hero": "Fate",
+    "slot": "middle",
+    "pips": 2,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 234,
+    "hero": "Prodigy",
+    "slot": "left",
+    "pips": null,
+    "keywords": [
+      "managain"
+    ],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 238,
+    "hero": "Cultist",
+    "slot": "top",
+    "pips": 1,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 238,
+    "hero": "Cultist",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 249,
+    "hero": "Myco",
+    "slot": "rightmost",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 251,
+    "hero": "Fiend",
+    "slot": "top",
+    "pips": 2,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 251,
+    "hero": "Fiend",
+    "slot": "bottom",
+    "pips": 2,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 257,
+    "hero": "Artificer",
+    "slot": "left",
+    "pips": 3,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 257,
+    "hero": "Artificer",
+    "slot": "rightmost",
+    "pips": 10,
+    "keywords": [
+      "singleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 261,
+    "hero": "Warlock",
+    "slot": "middle",
+    "pips": 3,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 277,
+    "hero": "Primrose",
+    "slot": "middle",
+    "pips": 1,
+    "keywords": [
+      "groooooowth"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "left",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "middle",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "top",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "bottom",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "right",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 278,
+    "hero": "Spade",
+    "slot": "rightmost",
+    "pips": null,
+    "keywords": [],
+    "kind": "revive",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 279,
+    "hero": "Pockets",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "singleuse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 279,
+    "hero": "Pockets",
+    "slot": "right",
+    "pips": 1,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 285,
+    "hero": "Presence",
+    "slot": "top",
+    "pips": null,
+    "keywords": [
+      "selfheal",
+      "selfshield"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 286,
+    "hero": "Spine",
+    "slot": "left",
+    "pips": 4,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 286,
+    "hero": "Spine",
+    "slot": "middle",
+    "pips": 4,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 300,
+    "hero": "Vessel",
+    "slot": "left",
+    "pips": 5,
+    "keywords": [
+      "cleanse"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 301,
+    "hero": "Jumble",
+    "slot": "right",
+    "pips": 1,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 301,
+    "hero": "Jumble",
+    "slot": "rightmost",
+    "pips": 1,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 302,
+    "hero": "Dice",
+    "slot": "right",
+    "pips": 6,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 302,
+    "hero": "Dice",
+    "slot": "rightmost",
+    "pips": 6,
+    "keywords": [],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 303,
+    "hero": "Robot",
+    "slot": "bottom",
+    "pips": 1,
+    "keywords": [
+      "boost",
+      "inflictpain"
+    ],
+    "kind": "heal",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 304,
+    "hero": "Twin",
+    "slot": "left",
+    "pips": 1,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Characters.md",
+    "line": 304,
+    "hero": "Twin",
+    "slot": "middle",
+    "pips": 1,
+    "keywords": [
+      "selfheal",
+      "singleuse"
+    ],
+    "kind": "hit",
+    "reason": "combat healing"
+  },
+  {
+    "source": "Items.md",
+    "line": 80,
+    "item": "Old Root",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-002",
+      "name": "Brazen Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 84,
+    "item": "Cholesterol",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-006",
+      "name": "Copper Bell",
+      "effects": [
+        {
+          "op": "hp",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 88,
+    "item": "Yearn",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-009",
+      "name": "Ember Bell",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 93,
+    "item": "Learn Aid",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-014",
+      "name": "Knotted Bell",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 1,
+              "tags": [
+                "group"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 103,
+    "item": "Snake Oil",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-023",
+      "name": "Quiet Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4
+          ],
+          "tag": "opening"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 120,
+    "item": "Cracked Phylactery",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-037",
+      "name": "Stillstone Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 123,
+    "item": "Big Fish",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-039",
+      "name": "Tarnished Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            2
+          ],
+          "tag": "guardHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 142,
+    "item": "Shroud",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-055",
+      "name": "Ember Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1
+          ],
+          "tag": "onRescue"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 175,
+    "item": "Healing Wand",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-076",
+      "name": "Shining Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            5
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 176,
+    "item": "Castor Root",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-077",
+      "name": "Silver Clasp",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 178,
+    "item": "Reagents",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-079",
+      "name": "Smoked Clasp",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "selfHeal"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 186,
+    "item": "Change of Heart",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-086",
+      "name": "Thorn Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "pip": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 190,
+    "item": "Big Heart",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-090",
+      "name": "Verdant Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 193,
+    "item": "Infused Herbs",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-093",
+      "name": "Ashen Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            3
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 194,
+    "item": "Learn Poultice",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-094",
+      "name": "Brazen Cog",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 1,
+            "face": {
+              "kind": "heal",
+              "pips": 2
+            },
+            "once": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 203,
+    "item": "Trowel",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-103",
+      "name": "Glimmering Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "revive",
+          "slots": [
+            1
+          ],
+          "pip": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 206,
+    "item": "Whey",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-106",
+      "name": "Knotted Cog",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "guardHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 212,
+    "item": "Learn Wings",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-112",
+      "name": "Opal Cog",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 2,
+              "tags": [
+                "cleave"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 219,
+    "item": "Spinach",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-119",
+      "name": "Salt Cog",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "start",
+          "face": {
+            "kind": "heal",
+            "pips": 2
+          },
+          "limit": "fight"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 222,
+    "item": "Garnet",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-122",
+      "name": "Shining Cog",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "heal",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 227,
+    "item": "Blessed Water",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-127",
+      "name": "Snow Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "guardHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 234,
+    "item": "First aid Kit",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-134",
+      "name": "Umber Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            3
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 242,
+    "item": "Learn remedy",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-142",
+      "name": "Chiming Crown",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 1,
+            "face": {
+              "kind": "heal",
+              "pips": 1,
+              "tags": [
+                "cleanse"
+              ]
+            },
+            "once": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 245,
+    "item": "Rejuvenation Wand",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-145",
+      "name": "Deep Crown",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            2,
+            3
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 265,
+    "item": "Pure Heart Pendant",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-165",
+      "name": "Salt Crown",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 266,
+    "item": "Learn sprout",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-166",
+      "name": "Scorched Crown",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 3,
+              "tags": [
+                "guardHeal"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 280,
+    "item": "Unholy Strength",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-180",
+      "name": "Umber Crown",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 286,
+    "item": "Ritual Dagger",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-186",
+      "name": "Brazen Flake",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "revive",
+          "slots": [
+            5
+          ],
+          "pip": 1,
+          "tag": "reckless"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 289,
+    "item": "Learn heat",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-189",
+      "name": "Clouded Flake",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 3,
+            "face": {
+              "kind": "heal",
+              "pips": 2,
+              "tags": [
+                "group",
+                "cleanse"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 294,
+    "item": "Fangs",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-194",
+      "name": "Gilded Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 300,
+    "item": "Corruption",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-200",
+      "name": "Lunar Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1,
+            4
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 312,
+    "item": "Life Bolt",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-212",
+      "name": "Scorched Flake",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 327,
+    "item": "Troll Nose",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-227",
+      "name": "Veiled Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            5
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 338,
+    "item": "Soup",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-238",
+      "name": "Dusky Flint",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "block",
+          "pip": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 339,
+    "item": "Tiara",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-239",
+      "name": "Ember Flint",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 345,
+    "item": "Lens",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-245",
+      "name": "Lantern Flint",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            2
+          ],
+          "tag": "follow"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 352,
+    "item": "Demon Horn",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-252",
+      "name": "Pearl Flint",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            5
+          ],
+          "pip": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 360,
+    "item": "Simplicity",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-260",
+      "name": "Shining Flint",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "block",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 363,
+    "item": "Ruby",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-263",
+      "name": "Smoked Flint",
+      "effects": [
+        {
+          "op": "hp",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 392,
+    "item": "Wedding Rings",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-285",
+      "name": "Ember Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4
+          ],
+          "tag": "pair"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 396,
+    "item": "Karma",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-289",
+      "name": "Iron Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 400,
+    "item": "Blood Amulet",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-293",
+      "name": "Misted Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 405,
+    "item": "InfiniHeal",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-298",
+      "name": "Pearl Hook",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            4,
+            5
+          ],
+          "pip": 1,
+          "tag": "group"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 414,
+    "item": "Troll Blood",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-307",
+      "name": "Silver Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 421,
+    "item": "Eucalyptus",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-314",
+      "name": "Storm Hook",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            4
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 434,
+    "item": "Dragon Pipe",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-327",
+      "name": "Clouded Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 443,
+    "item": "Botany",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-336",
+      "name": "Knotted Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3,
+            0
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 455,
+    "item": "Tusk",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-348",
+      "name": "Sable Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3,
+            0
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 469,
+    "item": "Ironblood Pendant",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-362",
+      "name": "Thorn Lens",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "heal",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 484,
+    "item": "Chaos Wand",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-377",
+      "name": "Ember Mantle",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "hit",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 501,
+    "item": "Antlers",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-387",
+      "name": "Moss Mantle",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "block",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 504,
+    "item": "Heart of Light",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-390",
+      "name": "Pearl Mantle",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "cleanse"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 516,
+    "item": "Ruby Shards",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-401",
+      "name": "Smoked Mantle",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            5
+          ],
+          "tag": "cleave"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 532,
+    "item": "Diamond Ring",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-417",
+      "name": "Cauterized Needle",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "hit",
+          "pip": 1,
+          "tag": "charge"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Items.md",
+    "line": 541,
+    "item": "Taboo",
+    "reason": "combat healing or healing-dependent",
+    "legacy": {
+      "id": "gear-426",
+      "name": "Hollow Needle",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "echo"
+        }
+      ]
+    }
+  },
+  {
+    "source": "Analysis.md",
+    "line": 663,
+    "monster": "Wisp",
+    "slot": 1,
+    "template": "selfHealVitality",
+    "pips": 3,
+    "reason": "combat healing"
+  },
+  {
+    "source": "Analysis.md",
+    "line": 691,
+    "monster": "Wizz",
+    "slot": 2,
+    "template": "brew_group",
+    "pips": 3,
+    "reason": "combat healing"
+  },
+  {
+    "source": "Analysis.md",
+    "line": 723,
+    "monster": "Inevitable",
+    "slot": 1,
+    "template": "chompSelfHeal",
+    "pips": 6,
+    "reason": "combat healing"
+  },
+  {
+    "source": "Analysis.md",
+    "line": 723,
+    "monster": "Inevitable",
+    "slot": 2,
+    "template": "chompSelfHeal",
+    "pips": 6,
+    "reason": "combat healing"
+  }
+]

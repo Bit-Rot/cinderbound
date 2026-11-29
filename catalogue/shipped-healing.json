@@ -1,0 +1,1439 @@
+{
+  "imprints": [
+    {
+      "id": "imprint-028",
+      "name": "Scorched Stamp",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-043",
+      "name": "Veiled Stamp",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "charge",
+            "pips": 2
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "heal",
+            "pips": 4
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "block",
+            "pips": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-059",
+      "name": "Iron Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "guardHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-060",
+      "name": "Knotted Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "guardHeal"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "guardHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-065",
+      "name": "Moss Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 4
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-066",
+      "name": "Opal Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        },
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-067",
+      "name": "Oxblood Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "cleanse"
+            ]
+          }
+        },
+        {
+          "slot": 0,
+          "face": {
+            "kind": "block",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-068",
+      "name": "Pearl Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge",
+              "guardHeal"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-069",
+      "name": "Quiet Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 4,
+            "tags": [
+              "once"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "charge",
+            "pips": 2,
+            "tags": [
+              "once"
+            ]
+          }
+        },
+        {
+          "slot": 3,
+          "face": {
+            "kind": "charge",
+            "pips": 2,
+            "tags": [
+              "once"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-072",
+      "name": "Sable Etching",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "cleave"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-073",
+      "name": "Salt Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "group"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-074",
+      "name": "Scorched Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 3,
+          "face": {
+            "kind": "heal",
+            "pips": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-075",
+      "name": "Shard Etching",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 4,
+          "face": {
+            "kind": "boost",
+            "pips": 2,
+            "tags": [
+              "selfHeal",
+              "selfBlock"
+            ]
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge",
+              "guardHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-076",
+      "name": "Shining Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "echo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-077",
+      "name": "Silver Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        },
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-078",
+      "name": "Slate Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "poison",
+              "group"
+            ]
+          }
+        },
+        {
+          "slot": 3,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-079",
+      "name": "Smoked Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "charge",
+            "pips": 2,
+            "tags": [
+              "reckless"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "group"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-080",
+      "name": "Smoky Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 4,
+            "tags": [
+              "guardHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-081",
+      "name": "Snow Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "block",
+            "pips": 3,
+            "tags": [
+              "growth"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-082",
+      "name": "Softsplit Etching",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "cleave"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "weak"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-084",
+      "name": "Storm Etching",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "guardHeal"
+            ]
+          }
+        },
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-085",
+      "name": "Tarnished Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge",
+              "guardHeal"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "heal",
+            "pips": 3,
+            "tags": [
+              "charge",
+              "guardHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-112",
+      "name": "Opal Brand",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "revive",
+            "pips": 3
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "revive",
+            "pips": 3
+          }
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "id": "gear-002",
+      "name": "Brazen Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-006",
+      "name": "Copper Bell",
+      "effects": [
+        {
+          "op": "hp",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "gear-009",
+      "name": "Ember Bell",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "charge"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-014",
+      "name": "Knotted Bell",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 1,
+              "tags": [
+                "group"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-023",
+      "name": "Quiet Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4
+          ],
+          "tag": "opening"
+        }
+      ]
+    },
+    {
+      "id": "gear-037",
+      "name": "Stillstone Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-039",
+      "name": "Tarnished Bell",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            2
+          ],
+          "tag": "guardHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-055",
+      "name": "Ember Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1
+          ],
+          "tag": "onRescue"
+        }
+      ]
+    },
+    {
+      "id": "gear-076",
+      "name": "Shining Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            5
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    },
+    {
+      "id": "gear-077",
+      "name": "Silver Clasp",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-079",
+      "name": "Smoked Clasp",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "selfHeal"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-086",
+      "name": "Thorn Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "pip": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-090",
+      "name": "Verdant Clasp",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-093",
+      "name": "Ashen Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            3
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    },
+    {
+      "id": "gear-094",
+      "name": "Brazen Cog",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 1,
+            "face": {
+              "kind": "heal",
+              "pips": 2
+            },
+            "once": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-103",
+      "name": "Glimmering Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "revive",
+          "slots": [
+            1
+          ],
+          "pip": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-106",
+      "name": "Knotted Cog",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "guardHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-112",
+      "name": "Opal Cog",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 2,
+              "tags": [
+                "cleave"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-119",
+      "name": "Salt Cog",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "start",
+          "face": {
+            "kind": "heal",
+            "pips": 2
+          },
+          "limit": "fight"
+        }
+      ]
+    },
+    {
+      "id": "gear-122",
+      "name": "Shining Cog",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "heal",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-127",
+      "name": "Snow Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "guardHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-134",
+      "name": "Umber Cog",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            3
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    },
+    {
+      "id": "gear-142",
+      "name": "Chiming Crown",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 1,
+            "face": {
+              "kind": "heal",
+              "pips": 1,
+              "tags": [
+                "cleanse"
+              ]
+            },
+            "once": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-145",
+      "name": "Deep Crown",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            2,
+            3
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    },
+    {
+      "id": "gear-165",
+      "name": "Salt Crown",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    },
+    {
+      "id": "gear-166",
+      "name": "Scorched Crown",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 2,
+            "face": {
+              "kind": "heal",
+              "pips": 3,
+              "tags": [
+                "guardHeal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-180",
+      "name": "Umber Crown",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-186",
+      "name": "Brazen Flake",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "revive",
+          "slots": [
+            5
+          ],
+          "pip": 1,
+          "tag": "reckless"
+        }
+      ]
+    },
+    {
+      "id": "gear-189",
+      "name": "Clouded Flake",
+      "effects": [
+        {
+          "op": "spell",
+          "spell": {
+            "cost": 3,
+            "face": {
+              "kind": "heal",
+              "pips": 2,
+              "tags": [
+                "group",
+                "cleanse"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gear-194",
+      "name": "Gilded Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-200",
+      "name": "Lunar Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1,
+            4
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-212",
+      "name": "Scorched Flake",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-227",
+      "name": "Veiled Flake",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            5
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-238",
+      "name": "Dusky Flint",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "block",
+          "pip": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-239",
+      "name": "Ember Flint",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-245",
+      "name": "Lantern Flint",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            2
+          ],
+          "tag": "follow"
+        }
+      ]
+    },
+    {
+      "id": "gear-252",
+      "name": "Pearl Flint",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            5
+          ],
+          "pip": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-260",
+      "name": "Shining Flint",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "block",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-263",
+      "name": "Smoked Flint",
+      "effects": [
+        {
+          "op": "hp",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "gear-285",
+      "name": "Ember Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4
+          ],
+          "tag": "pair"
+        }
+      ]
+    },
+    {
+      "id": "gear-289",
+      "name": "Iron Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-293",
+      "name": "Misted Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0,
+            1
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-298",
+      "name": "Pearl Hook",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            4,
+            5
+          ],
+          "pip": 1,
+          "tag": "group"
+        }
+      ]
+    },
+    {
+      "id": "gear-307",
+      "name": "Silver Hook",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3
+          ],
+          "tag": "selfHeal"
+        }
+      ]
+    },
+    {
+      "id": "gear-314",
+      "name": "Storm Hook",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "heal",
+          "slots": [
+            4
+          ],
+          "pip": 1,
+          "tag": "cleanse"
+        }
+      ]
+    },
+    {
+      "id": "gear-327",
+      "name": "Clouded Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            4,
+            1
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-336",
+      "name": "Knotted Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3,
+            0
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-348",
+      "name": "Sable Lens",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            3,
+            0
+          ],
+          "pip": 1,
+          "kind": "heal"
+        }
+      ]
+    },
+    {
+      "id": "gear-362",
+      "name": "Thorn Lens",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "heal",
+          "face": {
+            "kind": "heal",
+            "pips": 1
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-377",
+      "name": "Ember Mantle",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "hit",
+          "slots": [
+            1
+          ],
+          "pip": 1,
+          "tag": "once"
+        }
+      ]
+    },
+    {
+      "id": "gear-387",
+      "name": "Moss Mantle",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "cast",
+          "face": {
+            "kind": "block",
+            "pips": 2
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-390",
+      "name": "Pearl Mantle",
+      "effects": [
+        {
+          "op": "trigger",
+          "when": "blank",
+          "face": {
+            "kind": "heal",
+            "pips": 2,
+            "tags": [
+              "cleanse"
+            ]
+          },
+          "limit": "turn"
+        }
+      ]
+    },
+    {
+      "id": "gear-401",
+      "name": "Smoked Mantle",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            5
+          ],
+          "tag": "cleave"
+        }
+      ]
+    },
+    {
+      "id": "gear-417",
+      "name": "Cauterized Needle",
+      "effects": [
+        {
+          "op": "face",
+          "kind": "hit",
+          "pip": 1,
+          "tag": "charge"
+        }
+      ]
+    },
+    {
+      "id": "gear-426",
+      "name": "Hollow Needle",
+      "effects": [
+        {
+          "op": "face",
+          "slots": [
+            0
+          ],
+          "tag": "echo"
+        }
+      ]
+    }
+  ],
+  "starters": [
+    {
+      "hero": "Orin",
+      "slot": "right",
+      "face": {
+        "kind": "heal",
+        "pips": 2
+      }
+    },
+    {
+      "hero": "Sable",
+      "slot": "right",
+      "face": {
+        "kind": "heal",
+        "pips": 2
+      }
+    }
+  ]
+}
