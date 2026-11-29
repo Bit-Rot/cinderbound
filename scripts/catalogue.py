@@ -87,13 +87,15 @@ def healing_text(text):
     return bool(HEALING_WORDS.search(text.lower()) or re.search(r'\b(?:gain|restore|recover) \d+ health\b',text.lower()))
 
 
+def healing_face(face):
+    return face.get('kind') in HEALING_KINDS or bool(HEALING_TAGS.intersection(face.get('tags',[])))
+
+
 def healing_effect(effect):
-    if effect.get('kind') in HEALING_KINDS or effect.get('tag') in HEALING_TAGS or effect.get('remove') in HEALING_TAGS or effect.get('when') == 'heal':
+    if healing_face(effect) or effect.get('tag') in HEALING_TAGS or effect.get('remove') in HEALING_TAGS or effect.get('when') == 'heal':
         return True
-    for effect_face in (effect.get('face',{}),effect.get('spell',{}).get('face',{}),effect.get('spell',{}).get('alt',{})):
-        if effect_face.get('kind') in HEALING_KINDS or HEALING_TAGS.intersection(effect_face.get('tags',[])):
-            return True
-    return False
+    spell = effect.get('spell',{})
+    return any(healing_face(entry) for entry in (effect.get('face',{}),spell.get('face',{}),spell.get('alt',{})))
 
 
 def imprint_face(text):

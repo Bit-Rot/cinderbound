@@ -239,7 +239,9 @@ test('all six source slots are accounted for and meaningful pip ordering is reta
   assert.ok(cover.find(record=>record.hero==='Leader')?.slots.some(slot=>slot.face?.kind==='refresh'));
   const shipped=JSON.parse(readFileSync(new URL('../catalogue/shipped-healing.json',import.meta.url),'utf8'));
   assert.equal(shipped.starters.length,2);
-  assert.ok(shipped.imprints.length>0);
+  assert.equal(shipped.imprints.length,31);
+  assert.ok(shipped.imprints.some((item:{edits:{face:{tags?:string[]}}[]})=>
+    item.edits.some(edit=>edit.face.tags?.includes('selfHeal'))));
   assert.ok(shipped.equipment.every(({id}:{id:string})=>!itemById[id]));
 });
 

@@ -43,6 +43,34 @@
       ]
     },
     {
+      "id": "imprint-058",
+      "name": "Hollow Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 5,
+          "face": {
+            "kind": "boost",
+            "pips": 2,
+            "tags": [
+              "selfHeal",
+              "selfBlock"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "block",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "imprint-059",
       "name": "Iron Etching",
       "rarity": "uncommon",
@@ -531,6 +559,44 @@
       ]
     },
     {
+      "id": "imprint-083",
+      "name": "Stillstone Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "boost",
+            "pips": 2,
+            "tags": [
+              "selfHeal",
+              "selfBlock"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 4,
+            "tags": [
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "dodge",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "imprint-084",
       "name": "Storm Etching",
       "rarity": "rare",
@@ -587,6 +653,81 @@
       ]
     },
     {
+      "id": "imprint-091",
+      "name": "Waking Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-099",
+      "name": "Deep Brand",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "charge",
+            "pips": 2,
+            "tags": [
+              "reckless"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-104",
+      "name": "Hollow Brand",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "imprint-112",
       "name": "Opal Brand",
       "rarity": "common",
@@ -603,6 +744,81 @@
           "face": {
             "kind": "revive",
             "pips": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-113",
+      "name": "Oxblood Brand",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-114",
+      "name": "Pearl Brand",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "boost",
+            "pips": 2,
+            "tags": [
+              "selfHeal",
+              "selfBlock"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "block",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imprint-128",
+      "name": "Softsplit Brand",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "once",
+              "selfHeal"
+            ]
           }
         }
       ]
