@@ -4,7 +4,8 @@ import { bossInfo } from './enemies.ts';
 import { el } from './dom.ts';
 import { diceFaces, health, maximum } from './equipment.ts';
 import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
-import { availableFace, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
+import { availableFace, combatDie, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
+import { mountIntentArrows } from './intent-arrows.ts';
 import { effectText, faceText, slotNames } from './labels.ts';
 import {
   act, applyImprint, buy, camp, canEquip, canUndo, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
@@ -29,6 +30,7 @@ function load(): Run | null {
 let run = load();
 let menu = true;
 let animated = false;
+let stopIntentArrows: (()=>void) | undefined;
 let selected: { source:number; spell?:string; alt?:boolean; face:Face } | null = null;
 let selectedIntent = -1;
 const enemyRollKey = (state:Run) => state.act+'/'+state.room+'/'+state.fight?.turn;
@@ -244,7 +246,7 @@ function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
   ].filter(Boolean).map(effect=>' · '+effect).join('');
 }
 
-function combatUI(fight: Fight) {
+function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
   const state=run!;
   const ctx=fightContext(state);
   const plan=planned(fight,ctx);
@@ -304,7 +306,8 @@ function combatUI(fight: Fight) {
   rack.setAttribute('aria-label','Dice tray');
   plan.team.forEach((hero,i)=>{
     const member=state.heroes[i];
-    const face=ctx.dice[i][fight.rolled[i] ?? -1];
+    const dieFaces=combatDie(plan,ctx,i);
+    const face=dieFaces[fight.rolled[i] ?? -1];
     const held=fight.locked[i];
     const loose=rolling && !!face && !held && hero.hp>0;
     const ready=!!availableFace(plan,ctx,i);
@@ -340,7 +343,7 @@ function combatUI(fight: Fight) {
     });
     if (!canPick) die.setAttribute('aria-disabled','true');
     skin(die,member.color);
-    inspectDie(die,{name:member.name,faces:ctx.dice[i],rolled:fight.rolled[i]});
+    inspectDie(die,{name:member.name,faces:dieFaces,rolled:fight.rolled[i]});
     if (face) die.append(faceBadge(face));
     if (loose) {
       die.style.gridArea='die-'+i;
@@ -365,15 +368,17 @@ function combatUI(fight: Fight) {
     for (const [alt,face] of [[false,spell.face],[true,spell.alt]] as const) {
       if (!face) continue;
       const chosen=selected?.spell===spell.id && !!selected.alt===alt;
-      const unavailable=rolling || spell.cost>plan.charge || plan.team[spell.hero].hp<=0 || plan.spells.includes(spell.id) || plan.spent.includes('spell/'+spell.id);
+      const exhausted=plan.spent.includes('spell/'+spell.id);
+      const shownFace:Face=exhausted?{kind:'blank',pips:0}:face;
+      const unavailable=rolling || spell.cost>plan.charge || plan.team[spell.hero].hp<=0 || plan.spells.includes(spell.id) || exhausted;
       const spellButton=button('',()=>{
         aim(chosen ? null : {source:spell.hero,face,spell:spell.id,alt},plan);
       },{
         cls:'spell',pressed:chosen,
-        label:spell.name+' · '+faceText(face)+' · '+spell.cost+' Charge',id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
+        label:spell.name+' · '+(exhausted?'Exhausted':faceText(face)+' · '+spell.cost+' Charge'),id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
       });
-      describeFace(spellButton,face);
-      spellButton.append(faceBadge(face,true),el('span','spell-name',spell.name),el('span','spell-cost',String(spell.cost)));
+      describeFace(spellButton,shownFace);
+      spellButton.append(faceBadge(shownFace,true),el('span','spell-name',spell.name),...(!exhausted?[el('span','spell-cost',String(spell.cost))]:[]));
       spells.append(spellButton);
     }
   }
@@ -385,7 +390,8 @@ function combatUI(fight: Fight) {
   const tray=el('section','combat-center',
     el('div','round',el('span','',fight.rank==='boss'?'Boss':fight.rank==='elite'?'Elite':'Battle'),el('strong','','Turn '+fight.turn)),
     rack,el('div','detail',detail));
-  return el('section','combat-board '+(rolling?'rolling':'assigning'),party,tray,enemies,el('div','turnbar',primary,spells,advance));
+  const board=el('section','combat-board '+(rolling?'rolling':'assigning'),party,tray,enemies,el('div','turnbar',primary,spells,advance));
+  return {board,intents};
 }
 
 function chooseFace(source:number, plan:Fight, ctx:ReturnType<typeof fightContext>) {
@@ -670,8 +676,10 @@ function gearUI() {
   const enabled=canEquip(state);
   const candidate=structuredClone(state);
   const hasPreview=gearFrom!==null&&gearTo!==undefined&&moveGear(candidate,gearFrom,gearTo);
-  const dice=diceFaces(hasPreview?candidate.heroes:state.heroes);
-  const original=diceFaces(state.heroes);
+  const ctx=state.phase==='fight' && state.fight ? fightContext(state) : null;
+  const draft=ctx ? planned(state.fight!,ctx) : null;
+  const original=ctx && draft ? state.heroes.map((_,i)=>combatDie(draft,ctx,i)) : diceFaces(state.heroes);
+  const dice=hasPreview?diceFaces(candidate.heroes):original;
   const panelBody=el('div','gear-panel');
   panelBody.append(el('div','gear-roster',...state.heroes.map((hero,idx)=>{
     const row=el('section','gear-hero',el('strong','',symbol(hero.icon),hero.name),
@@ -733,6 +741,8 @@ function modal() {
   return shade;
 }
 function render() {
+  stopIntentArrows?.();
+  stopIntentArrows=undefined;
   const focus=(document.activeElement as HTMLElement|null)?.dataset.focus;
   clearImprintDrag();
   faceInspector.close();
@@ -745,25 +755,27 @@ function render() {
     const heroes=startingParty();
     scene.update({act:0,heroes,foes:[],dice:titleDice(heroes),rolled:false,selected:-1,target:-1,dead:[]});
   } else {
+    const battle=state.phase==='fight'?state.fight:null;
+    const combat=battle?combatUI(battle):null;
     let main:HTMLElement;
     switch(state.phase){
       case 'map':main=mapUI();break;
-      case 'fight':main=combatUI(state.fight!);break;
+      case 'fight':main=combat!.board;break;
       case 'reward':main=rewardUI();break;
       case 'shop':main=shopUI();break;
       case 'camp':main=campUI();break;
       case 'event':main=eventUI();break;
       default:main=outcomeUI();break;
     }
-    const battle=state.phase==='fight'?state.fight:null;
-    if (battle) {
+    if (combat) {
       const frame=el('div','battle-frame',stage,top(),main);
       ui.replaceChildren(frame,...(panel?[modal()]:[]));
+      stopIntentArrows=mountIntentArrows(combat.board,combat.intents,selectedIntent);
     } else {
       app.prepend(stage);
       ui.replaceChildren(top(),main,...(panel?[modal()]:[]));
     }
-    const dice=diceFaces(state.heroes);
+    const ctx=battle ? fightContext(state) : null;
     const anchors=new Map(Array.from(main.querySelectorAll<HTMLElement>('.tray-die'),node=>[
       node.dataset.focus, node.querySelector<HTMLElement>('.face-face')!,
     ]));
@@ -772,14 +784,14 @@ function render() {
       target:selectedIntent,dead:battle?.team.map(hero=>hero.hp<=0)??[],
       dice:battle?state.heroes.flatMap((hero,i)=>{
         const anchor=anchors.get('die-'+i);
-        return anchor ? [{faces:dice[i],color:hero.color,rolled:battle.rolled[i],anchor}] : [];
+        return anchor ? [{faces:combatDie(battle,ctx!,i),color:hero.color,rolled:battle.rolled[i],anchor}] : [];
       }):[],
     });
   }
   animated=false;
   if (focus) {
     const replacement=Array.from(ui.querySelectorAll<HTMLButtonElement>('[data-focus]')).find(node=>node.dataset.focus===focus);
-    const fallback=focus==='use-dice' ? 'end-turn' : ['end-turn','undo'].includes(focus) ? 'roll' : 'use-dice';
+    const fallback=focus==='use-dice'||focus==='roll'&&run?.fight?.stage==='act' ? 'end-turn' : ['end-turn','undo'].includes(focus) ? 'roll' : 'use-dice';
     const canAdvance=focus.startsWith('die-')||['roll','use-dice','end-turn','undo'].includes(focus);
     const next=canAdvance ? ui.querySelector<HTMLButtonElement>('[data-focus="'+fallback+'"]:enabled') : null;
     (replacement && !replacement.disabled ? replacement : next)?.focus({preventScroll:true});

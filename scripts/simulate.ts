@@ -1,9 +1,9 @@
 import { imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
-import { availableFace, enemyPhase, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
+import { availableFace, combatDie, enemyPhase, forecastEnemyTurn, legalTargets, planned, queueMove } from '../src/fight.ts';
 import {
   act, applyImprint, buy, camp, choices, chooseEvent, commit, currentRoom, fightContext,
-  holdDie, imprintPreview, moveGear, newRun, rollDice, setActions, skip, travel, treat, undo,
+  holdDie, imprintPreview, moveGear, newRun, rollDice, setActions, skip, travel, treat,
 } from '../src/run.ts';
 import type { Face, Fight, Move, Run } from '../src/types.ts';
 
@@ -42,9 +42,7 @@ function moves(run: Run) {
   return options;
 }
 
-function sequenceBonus(run: Run, move: Move): number {
-  const ctx=fightContext(run);
-  const fight=planned(run.fight!,ctx);
+function sequenceBonus(ctx:ReturnType<typeof fightContext>,fight:Fight,move:Move): number {
   const spell=ctx.spells.find(item=>item.id===move.spell);
   const face=spell?(move.alt?spell.alt:spell.face):ctx.dice[move.source][fight.rolled[move.source]];
   if (!face) return 0;
@@ -63,7 +61,7 @@ function simulateTurn(run:Run) {
     const incoming=forecastEnemyTurn(fight,ctx).intents.reduce((sum,intent)=>sum+intent.value*intent.targets.length,0);
     let blocks=0;
     for(let hero=0;hero<5;hero++){
-      const face=ctx.dice[hero][fight.rolled[hero]];
+      const face=combatDie(fight,ctx,hero)[fight.rolled[hero]];
       if(!face||fight.locked[hero]){
         if(face?.kind==='block')blocks+=face.pips;
         continue;
@@ -83,13 +81,14 @@ function simulateTurn(run:Run) {
     let selected:Move|null=null;
     let best=baseline-.02;
     for(const move of moves(run)){
-      if(!act(run,move))continue;
-      const result=value(enemyPhase(fight,ctx))+sequenceBonus(run,move);
-      undo(run);
+      const draft=queueMove({...fight,queue:[...fight.queue]},ctx,move);
+      if(!draft)continue;
+      const result=value(forecastEnemyTurn(draft,ctx).outcome)+sequenceBonus(ctx,draft,move);
       if(result>best){best=result;selected=move;}
     }
     if(!selected) break;
     act(run,selected);
+    if(run.phase!=='fight')return;
   }
   commit(run);
 }

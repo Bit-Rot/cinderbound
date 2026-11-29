@@ -6,7 +6,7 @@ import type { Face, Kind, Tag } from './types.ts';
 export const effects: Record<Kind, { image: string; text: string }> = {
   hit: { image: 'sword', text: 'Deal damage to an enemy. Block absorbs damage before HP is lost.' },
   block: { image: 'shield', text: 'Give an ally Block against incoming damage.' },
-  charge: { image: 'lightning', text: 'Gain Charge to cast spells. You can hold up to 3 Charge.' },
+  charge: { image: 'lightning', text: 'Gain Charge to cast spells. Up to 3 unspent Charge carries over between turns.' },
   mark: { image: 'target', text: 'Add this much damage to the next hit against the enemy.' },
   poison: { image: 'drop', text: 'Poison deals its current value as damage before the afflicted side’s next turn. It bypasses Block and then decreases by 1.' },
   weak: { image: 'broken_sword', text: 'Reduce the target’s attack damage by this amount. Weak decreases by 1 each round.' },
@@ -36,7 +36,7 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   armored: { image: 'armor', text: 'Gains pips equal to the user’s Block, up to 2.' },
   reckless: { image: 'bomb', text: 'The user takes 1 damage that bypasses Block.' },
   exert: { image: 'sleep', text: 'The user skips their next roll.' },
-  once: { image: 'key', text: 'This die face can be played once per battle.' },
+  once: { image: 'key', text: 'This face becomes blank after use for the rest of the fight.' },
   echo: { image: 'tune', text: 'Repeat the base effect on the surviving target at half the printed pips, rounded down to at least 1. Once per user each turn.' },
   execute: { image: 'skull', text: 'A damage face deals lethal base damage if the target has no more HP than its pips plus 1. On a kill, hit the next enemy for 1 once per user each turn.' },
   poison: { image: 'drop', text: 'Also apply Poison to enemies, up to 2 based on the resolved pips.' },

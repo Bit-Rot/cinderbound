@@ -10,6 +10,17 @@ export const isHostile = (face: Face) => hostile.has(face.kind);
 export const isSelf = (face: Face) => self.has(face.kind);
 const has = (face: Face, tag: NonNullable<Face['tags']>[number]) => face.tags?.includes(tag) ?? false;
 const living = (unit: Unit) => unit.hp > 0;
+export const battleEnded = (fight: Fight) => !fight.team.some(living) || !fight.foes.some(living);
+
+const exhaustKey = (source: number, slot: number) => 'once/' + source + '/' + slot;
+function combatFace(fight: Fight, ctx: Context, source: number, slot: number): Face | undefined {
+  const face=ctx.dice[source]?.[slot];
+  return face && fight.spent.includes(exhaustKey(source,slot)) ? f('blank') : face;
+}
+
+export function combatDie(fight: Fight, ctx: Context, source: number): Face[] {
+  return ctx.dice[source].map((_,slot)=>combatFace(fight,ctx,source,slot)!);
+}
 const boundedLog = (fight: Fight, message: string) => {
   fight.log.push(message);
   if (fight.log.length > 12) fight.log.shift();
@@ -39,7 +50,7 @@ export function startFight(ctx: Context, rank: Rank, content: number, floor: num
   };
 
   beginTurn(fight, ctx);
-  ctx.heroes.forEach((_, i) => trigger(fight, ctx, i, 'start'));
+  ctx.heroes.forEach((_, i) => { if (!battleEnded(fight)) trigger(fight, ctx, i, 'start'); });
   return fight;
 }
 
@@ -82,7 +93,7 @@ function beginTurn(fight: Fight, ctx: Context): void {
   fight.queue = [];
   fight.triggers = fight.triggers.filter(id => id.startsWith('fight/'));
   fight.team.forEach((hero, i) => {
-    hero.guard = (ctx.dice[i].some(face => has(face, 'guardHigh')) ? Math.min(2, hero.guard) : 0);
+    hero.guard = (combatDie(fight,ctx,i).some(face => has(face, 'guardHigh')) ? Math.min(2, hero.guard) : 0);
     hero.dodge = false;
     hero.redirect = false;
     hero.skipped = fight.exert[i];
@@ -92,7 +103,7 @@ function beginTurn(fight: Fight, ctx: Context): void {
     rollEnemy(fight, ctx, enemy, i);
     enemy.boost = 0;
   });
-  ctx.heroes.forEach((_, i) => trigger(fight, ctx, i, 'turn'));
+  ctx.heroes.forEach((_, i) => { if (!battleEnded(fight)) trigger(fight, ctx, i, 'turn'); });
 }
 
 export function roll(fight: Fight, ctx: Context): boolean {
@@ -101,22 +112,28 @@ export function roll(fight: Fight, ctx: Context): boolean {
   if (!initial && (!fight.rerolls || !fight.team.some((hero, i) => living(hero) && !hero.skipped && !fight.locked[i]))) return false;
   if (!initial) fight.rerolls--;
   const count = initial ? 'first' : String(fight.rerolls);
-  fight.team.forEach((hero, index) => {
-    if (!living(hero) || hero.skipped || fight.locked[index]) return;
+  for (const [index,hero] of fight.team.entries()) {
+    if (battleEnded(fight)) break;
+    if (!living(hero) || hero.skipped || fight.locked[index]) continue;
     const draw = rng(ctx.seed + '/roll/' + ctx.act + '/' + ctx.room + '/' + fight.turn + '/' + count + '/' + index);
-    fight.rolled[index] = draw(6);
-    const face = ctx.dice[index][fight.rolled[index]];
+    const slot = draw(6);
+    fight.rolled[index] = slot;
+    const face = combatFace(fight,ctx,index,slot)!;
     if (has(face, 'lock')) fight.locked[index] = true;
     trigger(fight, ctx, index, 'roll');
+    if (battleEnded(fight)) break;
     if (face.kind === 'blank') trigger(fight, ctx, index, 'blank');
-    if (has(face, 'cantrip') && !fight.spent.includes('cantrip/' + fight.turn + '/' + index)) {
+    if (battleEnded(fight)) break;
+    const cantripKey = 'cantrip/' + fight.turn + '/' + index;
+    if (has(face, 'cantrip') && !fight.spent.includes(cantripKey) && living(fight.team[index])) {
       const target = legalTargets(fight, face, index)[0];
       if (target !== undefined) {
-        fight.spent.push('cantrip/' + fight.turn + '/' + index);
+        fight.spent.push(cantripKey);
+        if (has(face,'once')) fight.spent.push(exhaustKey(index,slot));
         playFace(fight, ctx, face, index, target);
       }
     }
-  });
+  }
   return true;
 }
 
@@ -257,12 +274,11 @@ function playFace(fight: Fight, ctx: Context, face: Face, source: number, index:
   }
 }
 
-const onceKey = (source: number, slot: number) => 'once/' + source + '/' + slot;
 export function availableFace(fight: Fight, ctx: Context, source: number): Face | undefined {
   const slot = fight.rolled[source];
   if (slot < 0 || !fight.team[source] || fight.team[source].skipped || !living(fight.team[source]) || fight.used[source] > 0) return;
-  const face = ctx.dice[source]?.[slot];
-  if (!face || face.kind === 'blank' || has(face,'cantrip') || fight.spent.includes(onceKey(source,slot))) return;
+  const face = combatFace(fight,ctx,source,slot);
+  if (!face || face.kind === 'blank' || has(face,'cantrip')) return;
   return face;
 }
 
@@ -280,7 +296,7 @@ function applyMove(fight: Fight, ctx: Context, move: Move): boolean {
     if (spell.once) fight.spent.push('spell/' + spell.id);
   } else {
     fight.used[source]++;
-    if (has(face,'once')) fight.spent.push(onceKey(source,fight.rolled[source]));
+    if (has(face,'once')) fight.spent.push(exhaustKey(source,fight.rolled[source]));
   }
   playFace(fight,ctx,face,source,target);
   if (spell) trigger(fight,ctx,source,'cast');
@@ -292,16 +308,20 @@ function applyMove(fight: Fight, ctx: Context, move: Move): boolean {
 
 export function planned(fight: Fight, ctx: Context): Fight {
   const preview = structuredClone(fight);
-  for (const move of fight.queue) applyMove(preview,ctx,move);
+  for (const move of fight.queue) {
+    if (battleEnded(preview)) break;
+    applyMove(preview,ctx,move);
+  }
   preview.queue = [];
   return preview;
 }
 
-export function queueMove(fight: Fight, ctx: Context, move: Move): boolean {
-  if (fight.stage !== 'act') return false;
-  if (!applyMove(planned(fight,ctx),ctx,move)) return false;
+export function queueMove(fight: Fight, ctx: Context, move: Move): Fight | undefined {
+  if (fight.stage !== 'act') return;
+  const draft=planned(fight,ctx);
+  if (battleEnded(draft) || !applyMove(draft,ctx,move)) return;
   fight.queue.push(move);
-  return true;
+  return draft;
 }
 
 export function forecastEnemyTurn(draft: Fight, ctx: Context): { outcome:Fight; intents:EnemyIntent[] } {
@@ -348,7 +368,9 @@ export function forecastEnemyTurn(draft: Fight, ctx: Context): { outcome:Fight; 
     enemy.skipped=false;
     enemy.weak=Math.max(0,enemy.weak-1);
   });
+  if (battleEnded(outcome)) return {outcome,intents};
   outcome.team.forEach((hero, index) => {
+    if (battleEnded(outcome)) return;
     if (hero.poison && living(hero)) {
       hitHero(outcome,ctx,index,hero.poison,true,true);
       hero.poison--;

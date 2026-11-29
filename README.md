@@ -22,7 +22,7 @@ The game engine is deterministic. Map, intent, roll, and reward draws use separa
 
 ## Rules
 
-Each living enemy first rolls one of six equally likely faces. Its rolled face and intent appear beside its HP. Inspect the die to see all six faces. The party then rolls one die per standing hero. Lock useful faces, reroll unlocked dice twice, then choose the order and targets. The health preview includes surviving enemy intents. Undo reverses the last assignment before the enemy turn. Mark adds damage to the next hit. Block is spent first, poison bypasses block, and a held face with Auto resolves when rolled.
+Each living enemy first rolls one of six equally likely faces. Its rolled face and intent appear beside its HP. Intent arrows connect the enemy to the dice its attack targets. Inspect the die to see all six faces. The party then rolls one die per standing hero. Lock useful faces, then reroll unlocked dice up to twice. The last reroll opens assignment automatically. The health preview includes surviving enemy intents. Undo reverses the last assignment while the fight is active. Defeating the last enemy resolves the battle immediately. An Exhaust face becomes blank for the rest of the battle after use. Up to 3 unspent Charge carries over between turns. Mark adds damage to the next hit. Block is spent first, poison bypasses block, and a held face with Auto resolves when rolled.
 
 HP carries between rooms. HP recovery happens between fights through camps, merchant treatment, and events. The first two bosses fully heal the party. Equipment that adds maximum HP changes capacity without erasing wounds.
 

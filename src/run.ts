@@ -1,6 +1,6 @@
 import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
 import { health, maximum } from './equipment.ts';
-import { context, enemyPhase, nextTurn, prepare, queueMove, roll, startFight } from './fight.ts';
+import { battleEnded, combatDie, context, enemyPhase, nextTurn, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
 import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
@@ -63,6 +63,7 @@ export function travel(run: Run, id: string): boolean {
   } else {
     run.phase = 'fight';
     run.fight = startFight(fightContext(run), room.type, room.content, room.floor);
+    assess(run,run.fight);
   }
   return true;
 }
@@ -120,13 +121,13 @@ function assess(run: Run, battle: NonNullable<Run['fight']>): boolean {
 
 export function rollDice(run: Run): boolean {
   if (run.phase !== 'fight' || !run.fight || !roll(run.fight,fightContext(run))) return false;
-  assess(run,run.fight);
+  if (!assess(run,run.fight) && run.fight.rerolls===0) prepare(run.fight);
   return true;
 }
 export function holdDie(run: Run, index: number): boolean {
   const fight = run.fight;
   if (run.phase !== 'fight' || !fight || fight.stage !== 'roll' || (fight.rolled[index] ?? -1) < 0 || fight.team[index].hp <= 0) return false;
-  const face = fightContext(run).dice[index][fight.rolled[index]];
+  const face = combatDie(fight,fightContext(run),index)[fight.rolled[index]];
   if (face.tags?.includes('lock')) return false;
   fight.locked[index] = !fight.locked[index];
   return true;
@@ -135,7 +136,14 @@ export function setActions(run: Run): boolean {
   return run.phase === 'fight' && !!run.fight && prepare(run.fight);
 }
 export function act(run: Run, move: Move): boolean {
-  return run.phase === 'fight' && !!run.fight && queueMove(run.fight,fightContext(run),move);
+  if (run.phase !== 'fight' || !run.fight) return false;
+  const draft=queueMove(run.fight,fightContext(run),move);
+  if (!draft) return false;
+  if (battleEnded(draft)) {
+    run.fight=draft;
+    assess(run,draft);
+  }
+  return true;
 }
 export function canUndo(fight: NonNullable<Run['fight']>): boolean {
   return fight.stage === 'act' && (fight.queue.length > 0 || (fight.rerolls > 0 && fight.rolled.some(slot => slot >= 0)));

@@ -362,3 +362,61 @@ test('camp upgrades remain usable at the narrow phone width',async({page,isMobil
   await face.click();
   await expect(page.locator('.map-graph')).toBeVisible();
 });
+
+test('UI arrows follow the threatened die through redirection, undo and victory',async({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const fixture=newRun('arrows');
+  fixture.heroes[2].faces[0]=f('redirect',1);
+  travel(fixture,choices(fixture)[0]);
+  rollDice(fixture);
+  fixture.fight!.rolled[0]=0;
+  fixture.fight!.rolled[2]=0;
+  fixture.fight!.foes[0].targets=[0];
+  fixture.fight!.foes[0].hp=4;
+  setActions(fixture);
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  const arrow=page.locator('.intent-arrows');
+  await expect(arrow).toHaveAttribute('data-links','0:0');
+  expect(await arrow.evaluate(canvas=>{
+    const layer=canvas as HTMLCanvasElement;
+    return layer.getContext('2d')!.getImageData(0,0,layer.width,layer.height).data.some((value,i)=>i%4===3 && value>0);
+  })).toBeTruthy();
+  await page.locator('[data-focus="die-2"]').click();
+  await page.locator('[data-focus="hero-2"]').click();
+  await expect(arrow).toHaveAttribute('data-links','0:2');
+  await expect(page.locator('.enemy .target-name')).toHaveText('Neris');
+  await page.screenshot({path:'out/'+info.project.name+'-intent-arrow.png'});
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expect(arrow).toHaveAttribute('data-links','0:0');
+  await page.locator('[data-focus="die-0"]').click();
+  await page.locator('[data-focus="enemy-0"]').click();
+  await expect(page.getByRole('heading',{name:'Spoils'})).toBeVisible();
+  await expect(arrow).toHaveCount(0);
+});
+
+test('the last reroll switches to assigning and an exhausted face becomes blank',async({page})=>{
+  const fixture=newRun('exhaust-ui');
+  fixture.heroes[0].faces.fill(f('hit',1,'once'));
+  travel(fixture,choices(fixture)[0]);
+  rollDice(fixture);
+  fixture.fight!.rerolls=1;
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  await page.getByRole('button',{name:'Reroll · 1'}).click();
+  await expect(page.getByRole('button',{name:'End turn'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Done rolling'})).toHaveCount(0);
+  const die=page.locator('[data-focus="die-0"]');
+  await expect(die).toHaveAccessibleName(/Damage 1 · Exhaust/);
+  await die.click();
+  await page.locator('.enemy.legal').first().click();
+  await expect(die).toHaveAccessibleName(/Blank/);
+  await die.press('i');
+  const inspector=page.getByRole('dialog',{name:'Iona die faces'});
+  await expect(inspector.locator('.rolled-face')).toHaveAccessibleName(/Blank/);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expect(die).toHaveAccessibleName(/Damage 1 · Exhaust/);
+});

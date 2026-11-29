@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
-import { availableFace, enemyPhase, enemyTargets, forecastEnemyTurn, planned } from '../src/fight.ts';
+import { availableFace, combatDie, enemyPhase, enemyTargets, forecastEnemyTurn, planned } from '../src/fight.ts';
 import { encounter } from '../src/enemies.ts';
 import { generateMap } from '../src/map.ts';
 import { rng } from '../src/random.ts';
@@ -311,4 +311,98 @@ test('enemy forecast tracks redirection, status stacks, stagger and poison knock
   assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'staggered');
   enemy.poison=enemy.hp;
   assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'down');
+});
+
+test('the last reroll goes straight to assigning dice',()=>{
+  const run=newRun('last-reroll');
+  travel(run,run.map.starts[0]);
+  const fight=run.fight!;
+  assert.ok(rollDice(run));
+  assert.equal(fight.rerolls,2);
+  assert.ok(rollDice(run));
+  assert.equal(fight.stage,'roll');
+  assert.ok(rollDice(run));
+  assert.equal(fight.rerolls,0);
+  assert.equal(fight.stage,'act');
+  assert.ok(!rollDice(run));
+  assert.ok(!undo(run));
+});
+
+test('lethal moves resolve the room immediately without a pending enemy turn',()=>{
+  const run=newRun('finisher');
+  travel(run,run.map.starts[0]);
+  run.heroes[0].faces[0]=f('block',3,'reckless');
+  rollDice(run);
+  setActions(run);
+  const fight=run.fight!;
+  fight.foes[0].hp=3;
+  fight.foes[0].targets=[0];
+  fight.rolled[0]=0;
+  fight.rolled[1]=2;
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(run.phase,'fight');
+  assert.ok(act(run,{source:1,target:0}));
+  assert.equal(run.phase,'reward');
+  assert.equal(run.fight,null);
+  assert.equal(run.heroes[0].wounds,1);
+  assert.equal(run.gold,15);
+  assert.ok(!commit(run));
+});
+
+test('a lethal automatic roll ends the fight before later dice resolve',()=>{
+  const run=newRun('cantrip-finisher');
+  run.heroes[0].faces.fill(f('hit',3,'cantrip'));
+  travel(run,run.map.starts[0]);
+  const fight=run.fight!;
+  fight.foes[0].hp=3;
+  assert.ok(rollDice(run));
+  assert.equal(run.phase,'reward');
+  assert.notEqual(fight.rolled[0],-1);
+  assert.equal(fight.rolled[1],-1);
+});
+
+test('exhausted die slots preview as blank, undo cleanly, and stay blank in later turns and saves',()=>{
+  const run=newRun('exhaust-face');
+  run.heroes[0].faces[0]=f('hit',1,'once');
+  travel(run,run.map.starts[0]);
+  rollDice(run);
+  setActions(run);
+  const fight=run.fight!;
+  const ctx=fightContext(run);
+  fight.rolled[0]=0;
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(combatDie(planned(fight,ctx),ctx,0)[0].kind,'blank');
+  assert.ok(undo(run));
+  assert.equal(combatDie(planned(fight,ctx),ctx,0)[0].kind,'hit');
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(commit(run));
+  const restored=loadRun(JSON.stringify(run))!;
+  assert.equal(combatDie(restored.fight!,ctx,0)[0].kind,'blank');
+  assert.equal(restored.heroes[0].faces[0].kind,'hit');
+});
+
+test('automatic exhaust faces become blank in the same roll phase',()=>{
+  const run=newRun('exhaust-auto');
+  run.heroes[0].faces.fill(f('hit',1,'cantrip','once'));
+  travel(run,run.map.starts[0]);
+  assert.ok(rollDice(run));
+  const fight=run.fight!;
+  const faces=combatDie(fight,fightContext(run),0);
+  assert.equal(faces[fight.rolled[0]].kind,'blank');
+  assert.equal(faces.filter(face=>face.kind==='blank').length,1);
+});
+
+test('unspent charge carries over and delayed charge respects the shared cap',()=>{
+  const run=newRun('charge-bank');
+  travel(run,run.map.starts[0]);
+  rollDice(run);
+  setActions(run);
+  run.fight!.charge=2;
+  assert.ok(commit(run));
+  assert.equal(run.fight?.charge,2);
+  rollDice(run);
+  setActions(run);
+  run.fight!.reserved=2;
+  assert.ok(commit(run));
+  assert.equal(run.fight?.charge,3);
 });

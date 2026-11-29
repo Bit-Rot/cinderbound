@@ -10,7 +10,7 @@ export const kindName: Record<Kind, string> = {
 };
 const tagLabels = [
   'Auto','Self block','Adjacent','All targets','Growth','Decay','Opening','Finish','Full HP','Low HP',
-  'Sequence','Match','Charged','Armored','Recoil','Exert','Once per fight','Echo','Execute','Poison','Weak','Mark',
+  'Sequence','Match','Charged','Armored','Recoil','Exert','Exhaust','Echo','Execute','Poison','Weak','Mark',
   'Charge','Cleanse','Pierce','Counter','Delayed','Highest HP','Lowest HP','Stagger','First action',
   'Sticky','Carry block','Spite','Rescue','Self block',
 ];
@@ -46,6 +46,6 @@ export function effectText(effect: GearEffect): string {
     case 'copy': return (effect.typesOnly ? 'Copy face type' : 'Copy face') + ' · ' + (effect.neighbor === -1 ? 'Above · ' : effect.neighbor === 1 ? 'Below · ' : '') + slotNames[effect.from] + ' → ' + slotNames[effect.to];
     case 'borrow': return 'Borrow first eligible effect · ' + (effect.neighbor === -1 ? 'Hero above' : 'Hero below');
     case 'trigger': return moments[effect.when] + ' · ' + faceText(effect.face) + ' · Once per ' + effect.limit;
-    case 'spell': return 'Spell · ' + faceText(effect.spell.face) + (effect.spell.alt ? ' / ' + faceText(effect.spell.alt) : '') + ' · ' + effect.spell.cost + ' Charge' + (effect.spell.once ? ' · Once per battle' : '');
+    case 'spell': return 'Spell · ' + faceText(effect.spell.face) + (effect.spell.alt ? ' / ' + faceText(effect.spell.alt) : '') + ' · ' + effect.spell.cost + ' Charge' + (effect.spell.once ? ' · Exhaust' : '');
   }
 }
