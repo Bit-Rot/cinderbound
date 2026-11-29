@@ -294,7 +294,7 @@ function combatUI(fight: Fight) {
     });
     enemyDie.dataset.rolledSlot=String(foe.rolled);
     enemyDie.append(faceBadge(face??{kind:'blank',pips:0},true));
-    inspectDie(enemyDie,{name:foe.name,faces:foe.dice,rolled:foe.rolled});
+    inspectDie(enemyDie,{name:foe.name,faces:foe.dice,rolled:foe.rolled,enemy:true});
     enemies.append(el('div','enemy-row',enemyDie,node));
   });
 

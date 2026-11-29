@@ -198,6 +198,7 @@ test('enemy dice show the rolled slot and open without consuming the selected ac
   await expect(inspector).toBeVisible();
   await expect(inspector.locator('.inspect-face')).toHaveCount(6);
   await expect(inspector.locator('.rolled-face')).toHaveAttribute('data-slot',rolled);
+  await expect(inspector.getByText(/Damage the targeted heroes/)).toBeVisible();
   await inspector.getByRole('button',{name:'Close die faces'}).click();
   await expect(inspector).toHaveCount(0);
   await expect(target).toBeVisible();

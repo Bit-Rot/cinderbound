@@ -1,12 +1,12 @@
 import { el } from './dom.ts';
 import { artworkUrl, effects, faceArtwork, keywords } from './face-art.ts';
 import { facePips, faceText, kindName, slotNames, tagName } from './labels.ts';
-import type { Face } from './types.ts';
+import type { Face, Tag } from './types.ts';
 
 export const netOrder = [2, 0, 1, 4, 5, 3];
 type DieInspection = {
   name: string; faces: readonly (Face | undefined)[]; rolled?: number;
-  title?: string; edits?: readonly number[]; hover?: boolean;
+  title?: string; edits?: readonly number[]; hover?: boolean; enemy?: boolean;
 };
 const dice = new WeakMap<HTMLElement, DieInspection>();
 const faces = new WeakMap<HTMLElement, Face>();
@@ -49,14 +49,22 @@ export function describeFace(node: HTMLElement, face: Face) {
   faces.set(node,face);
 }
 
-function description(face: Face) {
+const enemyKeywordText: Partial<Record<Tag,string>> = {
+  selfBlock:'The enemy gains Block equal to the resolved pips.',
+  poison:'Apply Poison to each targeted hero equal to the resolved pips.',
+  weak:'Apply Weak to each targeted hero equal to the resolved pips.',
+};
+
+function description(face: Face, enemy = false) {
   const value = facePips(face);
   return [
     el('strong','face-description-title',kindName[face.kind] + (value ? ' ' + value : '')),
-    el('p','face-description-base',effects[face.kind].text),
+    el('p','face-description-base',enemy && face.kind==='hit'
+      ? 'Damage the targeted heroes. Block absorbs damage before HP is lost.'
+      : effects[face.kind].text),
     ...[...new Set(face.tags)].map(tag => el('div','face-keyword-description',
       image(keywords[tag].image,'keyword-image'),
-      el('div','',el('strong','',tagName[tag]),el('p','',keywords[tag].text)))),
+      el('div','',el('strong','',tagName[tag]),el('p','',enemy ? enemyKeywordText[tag] ?? keywords[tag].text : keywords[tag].text)))),
   ];
 }
 
@@ -251,7 +259,7 @@ export class FaceInspector {
       active = slot;
       for (const entry of chart.querySelectorAll('button')) entry.setAttribute('aria-pressed',String(Number(entry.dataset.slot)===slot));
       const face = die.faces[slot];
-      detail.replaceChildren(...(face ? description(face) : [
+      detail.replaceChildren(...(face ? description(face,die.enemy) : [
         el('strong','face-description-title','Unchanged face'),
         el('p','face-description-base','This imprint leaves the die’s existing face in this slot.'),
       ]));
