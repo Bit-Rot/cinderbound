@@ -24,7 +24,7 @@ The game engine is deterministic. Map, intent, roll, and reward draws use separa
 
 Each living enemy first rolls one of six equally likely faces. Its rolled face and intent appear beside its HP. Intent arrows connect the enemy to the dice its attack targets. Inspect the die to see all six faces. The party then rolls one die per standing hero. Lock useful faces, then reroll unlocked dice up to twice. The last reroll opens assignment automatically. The health preview includes surviving enemy intents. Undo reverses the last assignment while the fight is active. Defeating the last enemy resolves the battle immediately. A Single Use side becomes blank for the rest of the battle after use. Up to 3 unspent mana carries over between turns. Vulnerable adds damage to each hit that turn. Poison stacks and bypasses Block. Cantrip activates each time the face is rolled and the die remains usable for manual assignment. Ranged reaches enemies in the back row.
 
-New runs use the six verified level-one faces from each starter’s assigned source kit. Iona uses Fighter, Vale uses Lost, Neris uses Defender, Orin uses Student, and Sable uses Mage. The starter generator rejects kits with excluded effects, Weaken, Vulnerable, or a face above three printed pips. [Starter mappings](catalogue/starter-lineup.json)
+Starter dice use the six verified level-one faces and source kit names for Fighter, Lost, Defender, Student, and Mage. The starter generator rejects kits with excluded effects, Weaken, Vulnerable, or a face above three printed pips. [Starter mappings](catalogue/starter-lineup.json)
 
 HP carries between rooms. HP recovery happens between fights through camps, merchant treatment, and events. The first two bosses fully heal the party. Equipment that adds maximum HP changes capacity without erasing wounds.
 
@@ -32,7 +32,7 @@ Imprints write up to two fixed slots on a chosen die. Common imprints use Right 
 
 ## Catalogue
 
-The game has 175 imprint templates, each with four levels. Battles, elites, shops, and the Etcher offer level 2 in Act I, level 3 in Act II, and level 4 in Act III. Level 1 is available in the data. Each version keeps its template's actions, targeting, keywords, and written slots. Fixed effects such as Stun can be identical at several levels.
+The game has 175 imprint templates, each with four levels. Battles, elites, shops, and the Etcher offer level 2 in Act I, level 3 in Act II, and level 4 in Act III. Level 1 is available in the data. Each imprint shows its source kit and level in its name. When several kits share a template, the name uses its first verified source. Each version keeps its template's actions, targeting, keywords, and written slots. Fixed effects such as Stun can be identical at several levels.
 
 The [source mapping](catalogue/imprint-mapping.md) traces 208 exact source imprints to the original character kits. [Character coverage](catalogue/imprint-coverage.json) accounts for all 768 source slots, and [archived pairs](catalogue/retired-imprint-chunks.json) record excluded, blank-only, and padding cases.
 

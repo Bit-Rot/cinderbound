@@ -1,10 +1,11 @@
 import imprints from './levelled-imprints.json' with { type: 'json' };
 import items from './equipment.json' with { type: 'json' };
-import { imprintId, imprintLevels, type Imprint, type ImprintCatalogue, type Item } from './types.ts';
+import { imprintId, imprintLevels, imprintName, type Imprint, type ImprintCatalogue, type Item } from './types.ts';
 
 const { templates, aliases } = imprints as unknown as ImprintCatalogue;
 export const IMPRINTS: Imprint[] = templates.flatMap(template => imprintLevels.map((level, index) => ({
-  id: imprintId(template.id, level), templateId: template.id, name: template.name, rarity: template.rarity, level,
+  id: imprintId(template.id, level), templateId: template.id, sourceKit: template.sourceKit,
+  name: imprintName(template.sourceKit, level), rarity: template.rarity, level,
   edits: template.edits.map(({ slot, face }, i) => ({ slot, face: { ...face, pips: template.pips[index][i] } })),
 })));
 export const imprintAliases: Record<string, string> = aliases;

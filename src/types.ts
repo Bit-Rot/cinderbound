@@ -19,10 +19,11 @@ export type Rank = 'normal' | 'elite' | 'boss';
 export const imprintLevels = [1, 2, 3, 4] as const;
 export type ImprintLevel = typeof imprintLevels[number];
 export const imprintId = (templateId: string, level: ImprintLevel) => templateId + '-l' + level;
+export const imprintName = (sourceKit: string, level: ImprintLevel) => sourceKit + ' · Lv. ' + level;
 export type SourceImprint = { id: string; name: string; rarity: Rarity; edits: { slot: number; face: Face }[] };
-export type Imprint = SourceImprint & { templateId: string; level: ImprintLevel };
+export type Imprint = SourceImprint & { sourceKit: string; templateId: string; level: ImprintLevel };
 export type ImprintTemplate = {
-  id: string; name: string; rarity: Rarity; edits: { slot: number; face: Omit<Face, 'pips'> }[];
+  id: string; sourceKit: string; rarity: Rarity; edits: { slot: number; face: Omit<Face, 'pips'> }[];
   pips: [number[], number[], number[], number[]];
 };
 export type ImprintCatalogue = { templates: ImprintTemplate[]; aliases: Record<string, string> };

@@ -1,6 +1,5 @@
 [
   {
-    "name": "Iona",
     "role": "Vanguard",
     "icon": "⚔",
     "color": "#f28b66",
@@ -34,7 +33,6 @@
     ]
   },
   {
-    "name": "Vale",
     "role": "Scout",
     "icon": "◈",
     "color": "#e9bf70",
@@ -81,7 +79,6 @@
     ]
   },
   {
-    "name": "Neris",
     "role": "Warden",
     "icon": "⬡",
     "color": "#8ed0c4",
@@ -115,7 +112,6 @@
     ]
   },
   {
-    "name": "Orin",
     "role": "Artificer",
     "icon": "✷",
     "color": "#a5b7e5",
@@ -155,7 +151,6 @@
     ]
   },
   {
-    "name": "Sable",
     "role": "Channeler",
     "icon": "✦",
     "color": "#c0a0dc",

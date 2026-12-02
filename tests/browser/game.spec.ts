@@ -50,6 +50,7 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   await page.getByRole('button',{name:'Room 1 · Battle'}).first().click();
   await expect(page.getByText('Turn 1',{exact:true})).toBeVisible();
   const party=await page.evaluate(key=>(JSON.parse(localStorage.getItem(key)!) as Run).heroes,saveKey);
+  expect(party.map(hero=>hero.name)).toEqual(starterDice.map(starter=>starter.sourceKit));
   expect(party.map(hero=>hero.faces)).toEqual(starterDice.map(starter=>starter.faces));
   const enemy=page.locator('.enemy').first();
   await enemy.click();
@@ -104,7 +105,7 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   const die=page.locator('[data-focus="die-0"]');
-  const chart=page.getByRole('dialog',{name:'Iona die faces'});
+  const chart=page.getByRole('dialog',{name:'Fighter die faces'});
   await expect(page.getByLabel('Spells and mana').getByText('Mana 0')).toBeVisible();
   await expect(page.getByRole('button',{name:'Kindle · Damage 2 · 2 Mana'})).toBeVisible();
   if (isMobile) await longPress(page,browserName,die,chart);
@@ -247,6 +248,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   await expect(page.getByRole('heading',{name:'Elite spoils'})).toBeVisible();
   const offer=page.locator('.offer').first();
   const target=page.locator('.target-card').first();
+  await expect(offer.locator('strong')).toHaveText('Tainted · Lv. 2');
   const offerChart=page.getByRole('dialog',{name:imprint.name+' imprint faces'});
   if (isMobile) await longPress(page,browserName,offer.locator('.face-net'),offerChart);
   else {
@@ -260,7 +262,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   await expect(offer).toHaveAttribute('aria-pressed','false');
   await offerChart.getByRole('button',{name:'Close die faces'}).click();
   await offer.click();
-  const dieChart=page.getByRole('dialog',{name:'Iona die faces'});
+  const dieChart=page.getByRole('dialog',{name:'Fighter die faces'});
   if (isMobile) await longPress(page,browserName,target.locator('.face-net'),dieChart);
   else await target.press('i');
   await expect(dieChart.getByRole('button',{name:'Left · Damage 3'})).toBeVisible();
@@ -269,7 +271,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   await target.click();
   await expect(page.locator('.change-row')).toHaveCount(2);
   await expect(page.locator('.before').first()).toContainText('+1');
-  const resultingChart=page.getByRole('dialog',{name:'Iona after imprint faces'});
+  const resultingChart=page.getByRole('dialog',{name:'Fighter after imprint faces'});
   const result=page.locator('.review-net');
   if (isMobile) await longPress(page,browserName,result,resultingChart);
   else await result.press('i');
@@ -423,7 +425,7 @@ test('shop treatment and equipment can be purchased',async({page})=>{
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await page.getByRole('button',{name:'Treat · 20'}).click();
-  await page.getByRole('button',{name:'Iona · +4 HP'}).click();
+  await page.getByRole('button',{name:'Fighter · +4 HP'}).click();
   await page.getByRole('button',{name:'Buy · 55'}).click();
   await expect(page.locator('.topbar .coin')).toHaveText('◈25');
   await page.getByRole('button',{name:'Leave'}).click();
@@ -487,7 +489,7 @@ test('UI arrows follow the threatened die through redirection, undo and victory'
   await page.locator('[data-focus="die-2"]').click();
   await page.locator('[data-focus="hero-2"]').click();
   await expect(arrow).toHaveAttribute('data-links','0:2');
-  await expect(page.locator('.enemy .target-name')).toHaveText('Neris');
+  await expect(page.locator('.enemy .target-name')).toHaveText('Defender');
   await page.screenshot({path:'out/'+info.project.name+'-intent-arrow.png'});
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   await expect(arrow).toHaveAttribute('data-links','0:0');
@@ -515,7 +517,7 @@ test('the last reroll switches to assigning and an exhausted face becomes blank'
   await page.locator('.enemy.legal').first().click();
   await expect(die).toHaveAccessibleName(/Blank/);
   await die.press('i');
-  const inspector=page.getByRole('dialog',{name:'Iona die faces'});
+  const inspector=page.getByRole('dialog',{name:'Fighter die faces'});
   await expect(inspector.locator('.rolled-face')).toHaveAccessibleName(/Blank/);
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Undo',exact:true}).click();

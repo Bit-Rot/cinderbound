@@ -614,7 +614,7 @@ test('starter dice match six verified level-one source slots without Weak or Vul
   for (const [index, starter] of starterLineup.entries()) {
     const kit=coverage.find(hero=>hero.hero===starter.sourceKit)!;
     const hero=run.heroes[index];
-    assert.equal(hero.name,starter.name);
+    assert.equal(hero.name,starter.sourceKit);
     assert.equal(kit.tier,1);
     assert.deepEqual(kit.balanceExclusions,[]);
     assert.equal(hero.faces.length,6);
@@ -625,8 +625,11 @@ test('starter dice match six verified level-one source slots without Weak or Vul
         .every(effect=>effect!=='weak'&&effect!=='mark'));
     }
   }
+  run.heroes[0].name='Iona';
   run.heroes[0].faces[0]=f('hit',4);
-  assert.equal(loadRun(JSON.stringify(run))?.heroes[0].faces[0].pips,4);
+  const resumed=loadRun(JSON.stringify(run))!.heroes[0];
+  assert.equal(resumed.name,'Fighter');
+  assert.equal(resumed.faces[0].pips,4);
   assert.equal(newRun('fresh-kits').heroes[0].faces[0].pips,2);
 });
 

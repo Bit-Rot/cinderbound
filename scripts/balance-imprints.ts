@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import coverageData from '../catalogue/imprint-coverage.json' with { type: 'json' };
 import sourceData from '../src/imprints.json' with { type: 'json' };
 import starterLineup from '../catalogue/starter-lineup.json' with { type: 'json' };
-import { imprintId, imprintLevels, type Face, type ImprintCatalogue, type ImprintTemplate, type SourceImprint } from '../src/types.ts';
+import { imprintId, imprintLevels, imprintName, type Face, type ImprintCatalogue, type ImprintTemplate, type SourceImprint } from '../src/types.ts';
 import { faceValue, pairTolerance, pipBounds, scorePrecision } from './imprint-value.ts';
 
 const source = sourceData as SourceImprint[];
@@ -115,12 +115,14 @@ function choosePips(options: PipChoice[][], budget: number, shares: number[]) {
   return best;
 }
 
-const starters = starterDice.map(hero => ({ name: hero.name, values: hero.faces.map(face => faceValue(face)) }));
+const starters = starterDice.map(hero => ({ name: hero.sourceKit, values: hero.faces.map(face => faceValue(face)) }));
 const catalogue: ImprintCatalogue = { templates: [], aliases: {} };
 const variants = [];
 for (const bucket of buckets.values()) {
   // The exact catalogue has a stable order independent of balance settings.
   const [base] = bucket;
+  const [sourceKit] = chunksBySource.get(base.id)!;
+  assert.ok(sourceKit, 'Missing naming source for ' + base.id);
   const edits = stripPips(base);
   const shares = sourceShares(bucket);
   const options = base.edits.map(({ face }, index) => {
@@ -144,7 +146,7 @@ for (const bucket of buckets.values()) {
     const repeated = index > 0 && pips.every((pip, i) => pip === previous[i]);
     previous = pips;
     return {
-      id: imprintId(base.id, level), level, pips, target, value, gap, repeated,
+      id: imprintId(base.id, level), name: imprintName(sourceKit, level), level, pips, target, value, gap, repeated,
       slotValues: best.map(choice => choice.value),
       outsideTolerance: Math.abs(gap) > pairTolerance,
       starterDeltas: Object.fromEntries(starters.map(({ name, values }) =>
@@ -152,11 +154,11 @@ for (const bucket of buckets.values()) {
     };
   });
   const [one, two, three, four] = reports;
-  catalogue.templates.push({ id: base.id, name: base.name, rarity: base.rarity, edits,
+  catalogue.templates.push({ id: base.id, sourceKit, rarity: base.rarity, edits,
     pips: [one.pips, two.pips, three.pips, four.pips] });
   for (const imprint of bucket) catalogue.aliases[imprint.id] = base.id;
   variants.push({
-    template: base.id, name: base.name, rarity: base.rarity, slots: edits.map(({ slot }) => slot),
+    template: base.id, sourceKit, rarity: base.rarity, slots: edits.map(({ slot }) => slot),
     sources: bucket.map(({ id }) => ({ id, kits: chunksBySource.get(id) })),
     sourceShares: shares, pipBounds: options.map(slot => [slot[0].pips, slot.at(-1)!.pips]),
     fixedSlots: edits.flatMap(({ slot }, i) => options[i].length === 1 ? [slot] : []),

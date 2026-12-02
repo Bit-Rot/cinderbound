@@ -55,7 +55,11 @@ test('all raw imprints resolve to a deduplicated family with four monotone versi
   assert.equal(byLevel('imprint-tainted-rare',2).edits[0].face.kind,'blank');
   assert.ok(report.templates.some(template=>template.slots.length===1));
   for (const template of report.templates) {
+    const [kit] = template.sources[0].kits;
+    assert.equal(template.sourceKit,kit);
     for (const row of template.levels) {
+      assert.equal(imprintById[row.id].sourceKit,kit);
+      assert.equal(imprintById[row.id].name,kit+' · Lv. '+row.level);
       const slotBudgets=report.targets[row.level-1].slots;
       assert.ok(Math.abs(row.target-template.slots.reduce((total,slot)=>total+slotBudgets[slot],0))<1e-5);
     }

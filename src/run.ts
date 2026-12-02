@@ -4,6 +4,7 @@ import { health, maximum } from './equipment.ts';
 import { battleEnded, canEndTurn, combatDie, context, enemyPhase, hasEnemies, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
+import { starterNameById } from './starting-party.ts';
 import { imprintId, imprintLevels, type Hero, type ImprintLevel, type Move, type Rank, type Rarity, type Room, type Run } from './types.ts';
 
 export const saveKey = 'cinderbound/v2';
@@ -56,6 +57,7 @@ export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
     if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
+    for (const hero of value.heroes) hero.name = starterNameById.get(hero.id) ?? hero.name;
     assignEncounters(value.map.rooms,value.seed,value.act);
     const fight=value.phase==='fight' ? value.fight : null;
     if (fight) {
