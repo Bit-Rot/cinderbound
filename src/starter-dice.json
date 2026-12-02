@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Iona",
+    "role": "Vanguard",
+    "icon": "⚔",
+    "color": "#f28b66",
+    "max": 17,
+    "sourceKit": "Fighter",
+    "faces": [
+      {
+        "kind": "hit",
+        "pips": 2
+      },
+      {
+        "kind": "hit",
+        "pips": 2
+      },
+      {
+        "kind": "hit",
+        "pips": 1
+      },
+      {
+        "kind": "hit",
+        "pips": 1
+      },
+      {
+        "kind": "block",
+        "pips": 1
+      },
+      {
+        "kind": "block",
+        "pips": 1
+      }
+    ]
+  },
+  {
+    "name": "Vale",
+    "role": "Scout",
+    "icon": "◈",
+    "color": "#e9bf70",
+    "max": 14,
+    "sourceKit": "Lost",
+    "faces": [
+      {
+        "kind": "hit",
+        "pips": 1,
+        "tags": [
+          "poison",
+          "ranged"
+        ]
+      },
+      {
+        "kind": "hit",
+        "pips": 2,
+        "tags": [
+          "finish"
+        ]
+      },
+      {
+        "kind": "hit",
+        "pips": 1,
+        "tags": [
+          "finish"
+        ]
+      },
+      {
+        "kind": "hit",
+        "pips": 1,
+        "tags": [
+          "finish"
+        ]
+      },
+      {
+        "kind": "dodge",
+        "pips": 0
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      }
+    ]
+  },
+  {
+    "name": "Neris",
+    "role": "Warden",
+    "icon": "⬡",
+    "color": "#8ed0c4",
+    "max": 19,
+    "sourceKit": "Defender",
+    "faces": [
+      {
+        "kind": "block",
+        "pips": 3
+      },
+      {
+        "kind": "block",
+        "pips": 2
+      },
+      {
+        "kind": "hit",
+        "pips": 1
+      },
+      {
+        "kind": "hit",
+        "pips": 1
+      },
+      {
+        "kind": "block",
+        "pips": 1
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      }
+    ]
+  },
+  {
+    "name": "Orin",
+    "role": "Artificer",
+    "icon": "✷",
+    "color": "#a5b7e5",
+    "max": 15,
+    "sourceKit": "Student",
+    "faces": [
+      {
+        "kind": "refresh",
+        "pips": 0
+      },
+      {
+        "kind": "block",
+        "pips": 1,
+        "tags": [
+          "charge"
+        ]
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      },
+      {
+        "kind": "block",
+        "pips": 1,
+        "tags": [
+          "charge"
+        ]
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      }
+    ]
+  },
+  {
+    "name": "Sable",
+    "role": "Channeler",
+    "icon": "✦",
+    "color": "#c0a0dc",
+    "max": 14,
+    "sourceKit": "Mage",
+    "faces": [
+      {
+        "kind": "charge",
+        "pips": 2
+      },
+      {
+        "kind": "charge",
+        "pips": 2
+      },
+      {
+        "kind": "charge",
+        "pips": 1
+      },
+      {
+        "kind": "charge",
+        "pips": 1
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      },
+      {
+        "kind": "blank",
+        "pips": 0
+      }
+    ]
+  }
+]

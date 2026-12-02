@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import coverageData from '../catalogue/imprint-coverage.json' with { type: 'json' };
 import sourceData from '../src/imprints.json' with { type: 'json' };
-import { startingParty } from '../src/starting-party.ts';
-import { imprintId, imprintLevels, type ImprintCatalogue, type ImprintTemplate, type SourceImprint } from '../src/types.ts';
+import starterLineup from '../catalogue/starter-lineup.json' with { type: 'json' };
+import { imprintId, imprintLevels, type Face, type ImprintCatalogue, type ImprintTemplate, type SourceImprint } from '../src/types.ts';
 import { faceValue, pairTolerance, pipBounds, scorePrecision } from './imprint-value.ts';
 
 const source = sourceData as SourceImprint[];
@@ -17,18 +17,33 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 const average = (values: number[]) => scorePrecision(sum(values) / values.length);
 const slots = [0, 1, 2, 3, 4, 5];
 
-function kitSlotValue(kit: Kit, slot: Kit['slots'][number]) {
-  if (slot.action === 'blank' && !slot.imprint) return 0;
+function kitSlotFace(kit: Kit, slot: Kit['slots'][number]): Face {
+  if (slot.action === 'blank' && !slot.imprint) return { kind: 'blank', pips: 0 };
   const face = slot.imprint && sourceById.get(slot.imprint)?.edits.find(edit => edit.slot === slot.slot)?.face;
   assert.ok(face, 'Missing source face for ' + kit.hero + ', slot ' + slot.slot);
-  return faceValue(face, kit.hero + ', slot ' + slot.slot);
+  return face;
 }
+
+const starterDice = starterLineup.map(starter => {
+  const kit = coverage.find(kit => kit.hero === starter.sourceKit);
+  assert.ok(kit?.tier === 1 && !kit.balanceExclusions.length, 'Ineligible starter kit: ' + starter.sourceKit);
+  assert.deepEqual(kit.slots.map(slot => slot.slot), slots);
+  const faces = kit.slots.map(slot => {
+    const face = kitSlotFace(kit, slot);
+    assert.ok(face.pips <= 3, 'Starter face exceeds three pips: ' + kit.hero + ', slot ' + slot.slot);
+    for (const effect of [face.kind, ...(face.tags ?? []), ...(face.grants ?? []), ...(face.effects ?? [])]) {
+      assert.ok(effect !== 'weak' && effect !== 'mark', 'Starter face uses ' + effect + ': ' + kit.hero + ', slot ' + slot.slot);
+    }
+    return face;
+  });
+  return { ...starter, faces };
+});
 
 const sourceTiers = ([1, 2, 3] as const).map(tier => {
   const all = coverage.filter(kit => kit.tier === tier);
   const allowed = all.filter(kit => !kit.balanceExclusions.length);
   assert.ok(allowed.length, 'No eligible source kits at tier ' + tier);
-  const values = allowed.map(kit => kit.slots.map(slot => kitSlotValue(kit, slot)));
+  const values = allowed.map(kit => kit.slots.map(slot => faceValue(kitSlotFace(kit, slot), kit.hero + ', slot ' + slot.slot)));
   const slotAverages = slots.map(slot => average(values.map(kit => kit[slot])));
   return {
     tier, kitCount: all.length, eligibleCount: allowed.length, dieAverage: average(values.map(sum)), slotAverages,
@@ -100,7 +115,7 @@ function choosePips(options: PipChoice[][], budget: number, shares: number[]) {
   return best;
 }
 
-const starters = startingParty().map(hero => ({ name: hero.name, values: hero.faces.map(face => faceValue(face)) }));
+const starters = starterDice.map(hero => ({ name: hero.name, values: hero.faces.map(face => faceValue(face)) }));
 const catalogue: ImprintCatalogue = { templates: [], aliases: {} };
 const variants = [];
 for (const bucket of buckets.values()) {
@@ -170,6 +185,7 @@ function rows<T>(entries: T[]) {
 }
 
 const output = [
+  ['../src/starter-dice.json', JSON.stringify(starterDice, null, 2) + '\n'],
   ['../src/levelled-imprints.json',
     '{\n  "templates": ' + rows(catalogue.templates) + ',\n  "aliases": ' + JSON.stringify(catalogue.aliases, null, 2)
       .replaceAll('\n', '\n  ') + '\n}\n'],

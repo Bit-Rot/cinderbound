@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import starterLineup from '../catalogue/starter-lineup.json' with { type: 'json' };
 import exactSource from '../src/imprints.json' with { type: 'json' };
 import { IMPRINTS, ITEMS, f, imprintAliases, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
@@ -225,7 +226,7 @@ type SourceSlot = {
   imprint?:string; sourcePips:number|null; action:string; targeting:string; sourceKeywords:string[]; grants:string[];
 };
 const coverage = JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as
-  {hero:string; sourceFile:string; sourceLine:number; slots:SourceSlot[]}[];
+  {hero:string; tier:number; balanceExclusions:unknown[]; sourceFile:string; sourceLine:number; slots:SourceSlot[]}[];
 const sourceToKind = {
   damage:'hit',shield:'block',mana:'charge',blank:'blank',recharge:'refresh',redirect:'taunt',
   kill:'kill',reroll:'reroll',dodge:'dodge',undying:'undying',stun:'stun',grant:'grant',keyword:'keyword',
@@ -393,6 +394,7 @@ test('lethal moves resolve the room immediately without a pending enemy turn',()
   const run=newRun('finisher');
   travel(run,run.map.starts[0]);
   run.heroes[0].faces[0]=f('block',3,'reckless');
+  run.heroes[1].faces[1]=f('hit',3);
   rollDice(run);
   setActions(run);
   const fight=run.fight!;
@@ -591,6 +593,7 @@ test('unspent charge carries over and delayed charge respects the shared cap',()
 
 test('existing saves resume after a final reroll or a queued finisher',()=>{
   const run=newRun('legacy-turn');
+  run.heroes[0].faces[0]=f('hit',4);
   travel(run,run.map.starts[0]);
   rollDice(run);
   const fight=run.fight!;
@@ -605,12 +608,26 @@ test('existing saves resume after a final reroll or a queued finisher',()=>{
   assert.equal(loaded?.gold,15);
 });
 
-test('starter dice keep their existing printed pips',()=>{
-  const party=newRun('slot-budget').heroes;
-  assert.deepEqual(party.map(hero=>hero.faces.map(face=>face.pips)),[
-    [4,3,2,2,1,0], [4,3,2,2,1,0], [4,3,1,2,1,0], [4,2,2,2,1,0], [2,1,1,2,1,0],
-  ]);
-  assert.ok(party.every(hero=>hero.faces[5].kind==='blank'));
+test('starter dice match six verified level-one source slots without Weak or Vulnerable',()=>{
+  const run=newRun('starter-kits');
+  assert.equal(run.heroes.length,starterLineup.length);
+  for (const [index, starter] of starterLineup.entries()) {
+    const kit=coverage.find(hero=>hero.hero===starter.sourceKit)!;
+    const hero=run.heroes[index];
+    assert.equal(hero.name,starter.name);
+    assert.equal(kit.tier,1);
+    assert.deepEqual(kit.balanceExclusions,[]);
+    assert.equal(hero.faces.length,6);
+    assert.deepEqual(hero.faces,kit.slots.map(slot=>slot.imprint ? faceFor(kit.hero,slot.slot) : f('blank')));
+    for (const face of hero.faces) {
+      assert.ok(face.pips<=3);
+      assert.ok([face.kind,...(face.tags??[]),...(face.grants??[]),...(face.effects??[])]
+        .every(effect=>effect!=='weak'&&effect!=='mark'));
+    }
+  }
+  run.heroes[0].faces[0]=f('hit',4);
+  assert.equal(loadRun(JSON.stringify(run))?.heroes[0].faces[0].pips,4);
+  assert.equal(newRun('fresh-kits').heroes[0].faces[0].pips,2);
 });
 
 test('authored zero pips survive application and loading and use their conditional values',()=>{

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { f, imprintAliases, imprintById, IMPRINTS, ITEMS } from '../../src/content.ts';
+import starterDice from '../../src/starter-dice.json' with { type: 'json' };
 import { enemyRoster } from '../../src/enemies.ts';
 import { startFight } from '../../src/fight.ts';
 import { choices, fightContext, newRun, prices, rollDice, saveKey, setActions, travel } from '../../src/run.ts';
@@ -48,6 +49,8 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   await page.getByRole('button',{name:'New run'}).click();
   await page.getByRole('button',{name:'Room 1 · Battle'}).first().click();
   await expect(page.getByText('Turn 1',{exact:true})).toBeVisible();
+  const party=await page.evaluate(key=>(JSON.parse(localStorage.getItem(key)!) as Run).heroes,saveKey);
+  expect(party.map(hero=>hero.faces)).toEqual(starterDice.map(starter=>starter.faces));
   const enemy=page.locator('.enemy').first();
   await enemy.click();
   await expect(enemy).toHaveClass(/selected/);
@@ -260,7 +263,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   const dieChart=page.getByRole('dialog',{name:'Iona die faces'});
   if (isMobile) await longPress(page,browserName,target.locator('.face-net'),dieChart);
   else await target.press('i');
-  await expect(dieChart.getByRole('button',{name:'Left · Damage 5'})).toBeVisible();
+  await expect(dieChart.getByRole('button',{name:'Left · Damage 3'})).toBeVisible();
   await expect(page.locator('.change-row')).toHaveCount(0);
   await dieChart.getByRole('button',{name:'Close die faces'}).click();
   await target.click();
@@ -465,7 +468,7 @@ test('UI arrows follow the threatened die through redirection, undo and victory'
   fixture.fight!.rolled[0]=0;
   fixture.fight!.rolled[2]=0;
   fixture.fight!.foes[0].targets=[0];
-  fixture.fight!.foes[0].hp=4;
+  fixture.fight!.foes[0].hp=2;
   setActions(fixture);
   await saved(page,fixture);
   await page.goto(path);
