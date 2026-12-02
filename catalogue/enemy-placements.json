@@ -1,0 +1,988 @@
+[
+  {
+    "id": "foe-01",
+    "name": "Grave Rattle",
+    "source": "Bones",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "1-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-01",
+      "foe-28"
+    ]
+  },
+  {
+    "id": "foe-02",
+    "name": "Driftwood",
+    "source": "Log",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "14-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-14",
+      "foe-38",
+      "foe-02"
+    ]
+  },
+  {
+    "id": "foe-03",
+    "name": "Ash Bow",
+    "source": "Archer",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "8-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-10",
+      "foe-03"
+    ]
+  },
+  {
+    "id": "foe-04",
+    "name": "Holloweye",
+    "source": "Sniper",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "9-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-54",
+      "foe-04",
+      "foe-14"
+    ]
+  },
+  {
+    "id": "foe-05",
+    "name": "Dusk Wraith",
+    "source": "Shade",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "11-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-16",
+      "foe-05"
+    ]
+  },
+  {
+    "id": "foe-06",
+    "name": "Coal Nibbler",
+    "source": "Rat",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "1-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-06"
+    ]
+  },
+  {
+    "id": "foe-07",
+    "name": "Lantern Spark",
+    "source": "Wisp",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "6-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-07",
+      "foe-22"
+    ]
+  },
+  {
+    "id": "foe-08",
+    "name": "Pitch Droplet",
+    "source": "Slimelet",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "2-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-08",
+      "foe-08"
+    ]
+  },
+  {
+    "id": "foe-09",
+    "name": "Flint Stinger",
+    "source": "Imp",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "2-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-09",
+      "foe-43"
+    ]
+  },
+  {
+    "id": "foe-10",
+    "name": "Thread Crawler",
+    "source": "Spider",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "8-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-10",
+      "foe-03"
+    ]
+  },
+  {
+    "id": "foe-11",
+    "name": "Wax Dart",
+    "source": "Bee",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "6-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-33",
+      "foe-11",
+      "foe-52"
+    ]
+  },
+  {
+    "id": "foe-12",
+    "name": "Ossuary",
+    "source": "Grave",
+    "seed": "coverage-1",
+    "act": 2,
+    "room": "1-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-12",
+      "foe-04"
+    ]
+  },
+  {
+    "id": "foe-13",
+    "name": "False Glimmer",
+    "source": "Illusion",
+    "seed": "coverage-2",
+    "act": 2,
+    "room": "4-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-13",
+      "foe-13"
+    ]
+  },
+  {
+    "id": "foe-14",
+    "name": "Lockbox",
+    "source": "Chest",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "13-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-05",
+      "foe-14",
+      "foe-11"
+    ]
+  },
+  {
+    "id": "foe-15",
+    "name": "Briar Hook",
+    "source": "Thorn",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "6-2",
+    "rank": "elite",
+    "lineup": [
+      "foe-27",
+      "foe-15"
+    ]
+  },
+  {
+    "id": "foe-16",
+    "name": "Soot Grifter",
+    "source": "Goblin",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "2-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-16",
+      "foe-16"
+    ]
+  },
+  {
+    "id": "foe-17",
+    "name": "Iron Hyena",
+    "source": "Gnoll",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "8-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-24",
+      "foe-17",
+      "foe-29"
+    ]
+  },
+  {
+    "id": "foe-18",
+    "name": "Mire Husk",
+    "source": "Zombie",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "2-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-18",
+      "foe-22"
+    ]
+  },
+  {
+    "id": "foe-19",
+    "name": "False Husk",
+    "source": "Z0mbie",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "4-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-34",
+      "foe-19"
+    ]
+  },
+  {
+    "id": "foe-20",
+    "name": "Glass Hound",
+    "source": "Wolf",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "1-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-20"
+    ]
+  },
+  {
+    "id": "foe-21",
+    "name": "Veiled Hound",
+    "source": "Grandma",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "9-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-24",
+      "foe-21"
+    ]
+  },
+  {
+    "id": "foe-22",
+    "name": "Copper Coil",
+    "source": "Snake",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "2-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-18",
+      "foe-22"
+    ]
+  },
+  {
+    "id": "foe-23",
+    "name": "Prism Sentinel",
+    "source": "Quartz",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "2-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-28",
+      "foe-23"
+    ]
+  },
+  {
+    "id": "foe-24",
+    "name": "Sixfold",
+    "source": "Sudul",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "4-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-44",
+      "foe-24",
+      "foe-33"
+    ]
+  },
+  {
+    "id": "foe-25",
+    "name": "Ash Zealot",
+    "source": "Fanatic",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "1-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-35",
+      "foe-25"
+    ]
+  },
+  {
+    "id": "foe-26",
+    "name": "Cinder Saber",
+    "source": "Saber",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "4-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-26",
+      "foe-37"
+    ]
+  },
+  {
+    "id": "foe-27",
+    "name": "Gate Lookout",
+    "source": "Militia",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "6-2",
+    "rank": "elite",
+    "lineup": [
+      "foe-27",
+      "foe-15"
+    ]
+  },
+  {
+    "id": "foe-28",
+    "name": "Blight Courier",
+    "source": "Carrier",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "1-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-01",
+      "foe-28"
+    ]
+  },
+  {
+    "id": "foe-29",
+    "name": "Road Marauder",
+    "source": "Bandit",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "10-2",
+    "rank": "elite",
+    "lineup": [
+      "foe-42",
+      "foe-24",
+      "foe-29"
+    ]
+  },
+  {
+    "id": "foe-30",
+    "name": "Powder Cask",
+    "source": "Barrel",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "12-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-27",
+      "foe-30",
+      "foe-32"
+    ]
+  },
+  {
+    "id": "foe-31",
+    "name": "Clinker Guard",
+    "source": "Golem",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "11-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-32",
+      "foe-31"
+    ]
+  },
+  {
+    "id": "foe-32",
+    "name": "Mana Well",
+    "source": "Fountain",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "11-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-32",
+      "foe-31"
+    ]
+  },
+  {
+    "id": "foe-33",
+    "name": "Ash Marshal",
+    "source": "Warchief",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "4-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-44",
+      "foe-24",
+      "foe-33"
+    ]
+  },
+  {
+    "id": "foe-34",
+    "name": "Dusk Cantor",
+    "source": "Blind",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "4-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-34",
+      "foe-70",
+      "foe-70"
+    ]
+  },
+  {
+    "id": "foe-35",
+    "name": "Ember Chirurgeon",
+    "source": "Wizz",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "1-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-35",
+      "foe-25"
+    ]
+  },
+  {
+    "id": "foe-36",
+    "name": "Pitch Mound",
+    "source": "Slimer",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "8-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-36",
+      "foe-15",
+      "foe-38"
+    ]
+  },
+  {
+    "id": "foe-37",
+    "name": "Moon Jackal",
+    "source": "Alpha",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "4-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-26",
+      "foe-37"
+    ]
+  },
+  {
+    "id": "foe-38",
+    "name": "Kiln Ogre",
+    "source": "Ogre",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "8-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-36",
+      "foe-15",
+      "foe-38"
+    ]
+  },
+  {
+    "id": "foe-39",
+    "name": "Furnace Jinx",
+    "source": "Demon",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "9-2",
+    "rank": "elite",
+    "lineup": [
+      "foe-39",
+      "foe-22",
+      "foe-33",
+      "foe-04"
+    ]
+  },
+  {
+    "id": "foe-40",
+    "name": "Forked Maw",
+    "source": "Chomp",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "3-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-28",
+      "foe-40"
+    ]
+  },
+  {
+    "id": "foe-41",
+    "name": "Vault Echo",
+    "source": "Ghost",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "5-1",
+    "rank": "elite",
+    "lineup": [
+      "foe-36",
+      "foe-25",
+      "foe-41"
+    ]
+  },
+  {
+    "id": "foe-42",
+    "name": "Iron Tusk",
+    "source": "Boar",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "1-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-42"
+    ]
+  },
+  {
+    "id": "foe-43",
+    "name": "Splinter Husk",
+    "source": "Spiker",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "2-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-09",
+      "foe-43"
+    ]
+  },
+  {
+    "id": "foe-44",
+    "name": "Shard Bastion",
+    "source": "Slate",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "4-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-44",
+      "foe-24",
+      "foe-33"
+    ]
+  },
+  {
+    "id": "foe-45",
+    "name": "Mossback",
+    "source": "Troll",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-45",
+      "foe-06"
+    ]
+  },
+  {
+    "id": "foe-46",
+    "name": "Glasswing",
+    "source": "Caw",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "5-2",
+    "rank": "elite",
+    "lineup": [
+      "foe-46",
+      "foe-15",
+      "foe-50"
+    ]
+  },
+  {
+    "id": "foe-47",
+    "name": "Verdigris Hex",
+    "source": "Magrat",
+    "seed": "coverage-9",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-47",
+      "foe-48",
+      "foe-49",
+      "foe-11"
+    ]
+  },
+  {
+    "id": "foe-48",
+    "name": "Copper Hex",
+    "source": "Gytha",
+    "seed": "coverage-9",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-47",
+      "foe-48",
+      "foe-49",
+      "foe-11"
+    ]
+  },
+  {
+    "id": "foe-49",
+    "name": "Soot Hex",
+    "source": "Agnes",
+    "seed": "coverage-9",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-47",
+      "foe-48",
+      "foe-49",
+      "foe-11"
+    ]
+  },
+  {
+    "id": "foe-50",
+    "name": "Gaze Adder",
+    "source": "Basilisk",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "1-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-31",
+      "foe-50"
+    ]
+  },
+  {
+    "id": "foe-51",
+    "name": "Fivefold Maw",
+    "source": "Hydra",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "12-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-51",
+      "foe-17"
+    ]
+  },
+  {
+    "id": "foe-52",
+    "name": "Kiln Eye",
+    "source": "Cyclops",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "6-1",
+    "rank": "normal",
+    "lineup": [
+      "foe-33",
+      "foe-11",
+      "foe-52"
+    ]
+  },
+  {
+    "id": "foe-53",
+    "name": "Briar Regent",
+    "source": "Bramble",
+    "seed": "coverage-3",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-53"
+    ]
+  },
+  {
+    "id": "foe-54",
+    "name": "Hollow Wail",
+    "source": "Banshee",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "9-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-54",
+      "foe-04",
+      "foe-14"
+    ]
+  },
+  {
+    "id": "foe-55",
+    "name": "Pitch Matriarch",
+    "source": "Slime Queen",
+    "seed": "coverage-12",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-55",
+      "foe-03"
+    ]
+  },
+  {
+    "id": "foe-56",
+    "name": "Ossuary Regent",
+    "source": "Lich",
+    "seed": "coverage-1",
+    "act": 2,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-56",
+      "foe-09"
+    ]
+  },
+  {
+    "id": "foe-57",
+    "name": "Mossback Elder",
+    "source": "Troll King",
+    "seed": "coverage-1",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-57",
+      "foe-44",
+      "foe-69"
+    ]
+  },
+  {
+    "id": "foe-58",
+    "name": "Obsidian Bastion",
+    "source": "Basalt",
+    "seed": "coverage-21",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-58",
+      "foe-04"
+    ]
+  },
+  {
+    "id": "foe-59",
+    "name": "Silk Regent",
+    "source": "Tarantus",
+    "seed": "coverage-3",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-59",
+      "foe-04"
+    ]
+  },
+  {
+    "id": "foe-60",
+    "name": "Blight Crown",
+    "source": "Rotten",
+    "seed": "coverage-0",
+    "act": 2,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-60",
+      "foe-09"
+    ]
+  },
+  {
+    "id": "foe-61",
+    "name": "Mirror Fiend",
+    "source": "Hexia",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-61",
+      "foe-09",
+      "foe-04"
+    ]
+  },
+  {
+    "id": "foe-62",
+    "name": "Crown Drake",
+    "source": "Dragon",
+    "seed": "coverage-17",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-62",
+      "foe-46",
+      "foe-69"
+    ]
+  },
+  {
+    "id": "foe-63",
+    "name": "Mana Leech",
+    "source": "Baron",
+    "seed": "coverage-2",
+    "act": 2,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-63",
+      "foe-01"
+    ]
+  },
+  {
+    "id": "foe-64",
+    "name": "Gilded Vault",
+    "source": "Sarcophagus",
+    "seed": "coverage-1",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-64",
+      "foe-15"
+    ]
+  },
+  {
+    "id": "foe-65",
+    "name": "Iron Carillon",
+    "source": "Bell",
+    "seed": "coverage-2",
+    "act": 1,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-65",
+      "foe-06"
+    ]
+  },
+  {
+    "id": "foe-66",
+    "name": "Red Masque",
+    "source": "Madness",
+    "seed": "coverage-9",
+    "act": 2,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-66",
+      "foe-05"
+    ]
+  },
+  {
+    "id": "foe-67",
+    "name": "Dusk Clock",
+    "source": "Inevitable",
+    "seed": "coverage-20",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-67",
+      "foe-69"
+    ]
+  },
+  {
+    "id": "foe-68",
+    "name": "Ash Sovereign",
+    "source": "The Hand",
+    "seed": "coverage-6",
+    "act": 3,
+    "room": "boss",
+    "rank": "boss",
+    "lineup": [
+      "foe-68",
+      "foe-69"
+    ]
+  },
+  {
+    "id": "foe-69",
+    "name": "Glasswing Shell",
+    "source": "Caw Egg",
+    "seed": "coverage-0",
+    "act": 3,
+    "room": "6-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-69",
+      "foe-69"
+    ]
+  },
+  {
+    "id": "foe-70",
+    "name": "Briar Kernel",
+    "source": "Seed",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "4-2",
+    "rank": "normal",
+    "lineup": [
+      "foe-34",
+      "foe-70",
+      "foe-70"
+    ]
+  },
+  {
+    "id": "foe-71",
+    "name": "Drake Shell",
+    "source": "Dragon Egg",
+    "seed": "coverage-0",
+    "act": 1,
+    "room": "5-0",
+    "rank": "normal",
+    "lineup": [
+      "foe-20",
+      "foe-71"
+    ]
+  },
+  {
+    "id": "foe-72",
+    "name": "Forfeit Seal",
+    "source": "DeathSigil",
+    "seed": "coverage-9",
+    "act": 3,
+    "room": "12-1",
+    "rank": "elite",
+    "lineup": [
+      "foe-72"
+    ]
+  },
+  {
+    "id": "foe-73",
+    "name": "Thorn Seal",
+    "source": "PainSigil",
+    "seed": "coverage-5",
+    "act": 3,
+    "room": "13-1",
+    "rank": "elite",
+    "lineup": [
+      "foe-73",
+      "foe-51"
+    ]
+  },
+  {
+    "id": "foe-74",
+    "name": "Ashfall Seal",
+    "source": "DecaySigil",
+    "seed": "coverage-2",
+    "act": 3,
+    "room": "13-1",
+    "rank": "elite",
+    "lineup": [
+      "foe-74",
+      "foe-45"
+    ]
+  }
+]

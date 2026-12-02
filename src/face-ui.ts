@@ -1,15 +1,15 @@
 import { el } from './dom.ts';
 import { artworkUrl, effects, faceArtwork, keywords } from './face-art.ts';
 import { faceActionName, facePips, faceText, slotNames, tagName } from './labels.ts';
-import type { Face, Tag } from './types.ts';
+import type { DisplayFace, Tag } from './types.ts';
 
 export const netOrder = [2, 0, 1, 4, 5, 3];
 type DieInspection = {
-  name: string; faces: readonly (Face | undefined)[]; rolled?: number;
+  name: string; faces: readonly (DisplayFace | undefined)[]; rolled?: number;
   title?: string; edits?: readonly number[]; hover?: boolean; enemy?: boolean;
 };
 const dice = new WeakMap<HTMLElement, DieInspection>();
-const faces = new WeakMap<HTMLElement, Face>();
+const faces = new WeakMap<HTMLElement, DisplayFace>();
 
 function image(id: string, className: string) {
   const node = el('img',className);
@@ -19,7 +19,7 @@ function image(id: string, className: string) {
   return node;
 }
 
-export function faceBadge(face: Face, compact = false) {
+export function faceBadge(face: DisplayFace, compact = false) {
   const art = faceArtwork(face);
   const value = facePips(face);
   const tile = el('span','face-tile',image(art.image,'face-image'));
@@ -44,10 +44,15 @@ export function inspectDie(node: HTMLElement, die: DieInspection) {
   dice.set(node,die);
 }
 
-export function describeFace(node: HTMLElement, face: Face) {
+export function describeFace(node: HTMLElement, face: DisplayFace) {
   node.dataset.faceHelp = '';
   faces.set(node,face);
 }
+
+const enemyPositionText: Record<string,string> = {
+  top:'Top hero', middle:'Middle hero', bottom:'Bottom hero', outer:'Top and bottom heroes',
+  everyone:'All heroes and enemies', self:'Self', foes:'Enemy side',
+};
 
 const enemyKeywordText: Partial<Record<Tag,string>> = {
   selfBlock:'The enemy gains Block equal to the resolved pips.',
@@ -55,14 +60,17 @@ const enemyKeywordText: Partial<Record<Tag,string>> = {
   weak:'Apply Weak to each targeted hero equal to the resolved pips.',
 };
 
-function description(face: Face, enemy = false) {
+function description(face: DisplayFace, enemy = false) {
   const value = facePips(face);
+  const extra='source' in face ? [] : [...(face.effects ?? []),...(face.grants ?? [])];
+  const position='source' in face && face.targeting ? enemyPositionText[face.targeting] : undefined;
   return [
     el('strong','face-description-title',faceActionName(face) + (value ? ' ' + value : '')),
+    ...(position ? [el('span','face-target',position)] : []),
     el('p','face-description-base',enemy && face.kind==='hit'
       ? 'Damage the targeted heroes. Block absorbs damage before HP is lost.'
       : effects[face.kind].text),
-    ...[...new Set([...(face.tags ?? []),...(face.effects ?? []),...(face.grants ?? [])])].map(tag => el('div','face-keyword-description',
+    ...[...new Set([...(face.tags ?? []),...extra])].map(tag => el('div','face-keyword-description',
       image(keywords[tag].image,'keyword-image'),
       el('div','',el('strong','',tagName[tag]),el('p','',enemy ? enemyKeywordText[tag] ?? keywords[tag].text : keywords[tag].text)))),
   ];

@@ -149,6 +149,7 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
   to { transform:none; opacity:1; }
 }
 .intent.inactive { color:var(--muted); }
+.enemy-trait { font-size:.78rem; line-height:1.1; color:var(--muted); overflow-wrap:anywhere; }
 .redirected { color:var(--blue); font-size:.8em; }
 .empty-dock {
   min-height:40px; border:1px dashed color-mix(in srgb,var(--role) 42%,#59454b); border-radius:7px;
@@ -430,11 +431,13 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
   .turnbar .spells { grid-area:1 / 1 / 2 / -1; }
 }
 @media(orientation:portrait) and (max-width:540px) {
+  .combat-board { grid-template-columns:minmax(0,1.1fr) minmax(48px,.58fr) minmax(0,1.32fr); }
   .enemy-row { position:relative; grid-template-columns:minmax(0,1fr); gap:0; }
   .enemy-row .enemy-die { position:absolute; top:2px; right:2px; z-index:1; width:44px; height:44px; padding:1px; }
   .enemy-row .enemy { grid-template-columns:minmax(0,1fr); }
   .enemy-row .unit-top { min-height:41px; padding-right:43px; display:grid; align-content:center; gap:1px; }
-  .enemy-row .target-name { overflow-wrap:anywhere; }
+  .enemy-row .target-name { display:none; overflow-wrap:anywhere; }
+  .enemy-row .enemy.selected .target-name { display:inline; }
   .combat-board .enemy-row .enemy-glyph { display:none; }
 }
 @media(orientation:portrait) and (max-width:455px) {

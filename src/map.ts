@@ -1,3 +1,4 @@
+import { assignEncounters } from './enemies.ts';
 import { rng, sample } from './random.ts';
 import type { Map, Room, RoomType } from './types.ts';
 
@@ -28,5 +29,6 @@ export function generateMap(seed: string, act: number): Map {
     }
   }
   rooms.push({ id: 'boss', floor: 16, lane: 1, type: 'boss', next: [], content: 0 });
+  assignEncounters(rooms,seed,act);
   return { rooms, starts: [0, 1, 2].map(lane => locations(1, lane)) };
 }

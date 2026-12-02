@@ -6,6 +6,7 @@ export const tags = ['cantrip', 'selfBlock', 'cleave', 'group', 'growth', 'decay
   'doubleUse', 'quadUse', 'hyperUse', 'rampage', 'era', 'defy', 'plague', 'smith',
   'permaBoost', 'fierce', 'selfCleanse', 'stasis', 'descend', 'first', 'shifter',
   'inflictPain', 'inflictExert', 'inflictSingleUse', 'armoured', 'terminal', 'everyone', 'enduring', 'mandatory', 'boned', 'damageEffect', 'shieldEffect',
+  'death', 'inflictDeath', 'petrify', 'selfHeal', 'vitality', 'possessed',
 ] as const;
 export type Tag = typeof tags[number];
 export type Face = {
@@ -29,22 +30,35 @@ export type GearEffect =
   | { op: 'spell'; spell: Spell };
 export type Item = { id: string; name: string; effects: GearEffect[] };
 export type Hero = { id: string; name: string; role: string; icon: string; color: string; max: number; wounds: number; faces: Face[]; equipment: (string | null)[]; upgrades: number[] };
-export type Unit = { hp: number; max: number; guard: number; mark: number; poison: number; weak: number; boost: number; smith?: number; permanentBoost?: number; inflicted?: Tag[]; granted?: Tag[]; cleansed?: number; undying?: boolean; interceptedBy?: number; dodge: boolean; redirect: boolean; skipped: boolean };
+export type Unit = { hp: number; max: number; guard: number; mark: number; poison: number; weak: number; boost: number; smith?: number; permanentBoost?: number; inflicted?: Tag[]; granted?: Tag[]; cleansed?: number; undying?: boolean; interceptedBy?: number; petrified?: (number | null)[]; dodge: boolean; redirect: boolean; skipped: boolean };
+export type EnemyTargeting = 'party' | 'foes' | 'self' | 'everyone' | 'outer' | 'top' | 'middle' | 'bottom' | 'none';
 export type EnemyFace = {
-  kind: 'hit' | 'blank'; pips: number;
-  tags?: ('light' | 'heavy' | 'group' | 'cleave' | 'poison' | 'weak' | 'selfBlock')[];
-  source: { monster: string; template: string; pips: number };
+  kind: 'hit' | 'heal' | 'kill' | 'summon' | 'blank'; pips: number; tags?: Tag[];
+  targeting?: EnemyTargeting; summon?: string;
+  source: { monster: string; template: string; pips: number; file?: string; line?: number; keywords?: string[] };
 };
+export type DisplayFace = Face | EnemyFace;
 export type EnemyDie = [EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace];
+export const enemyTraits = [
+  'burst','fleeKind','back','ghost','hpMana','spikes','stone','loot','spellImmune','fleeAlone','armour',
+  'brittleHit','counterKill','deathPip','shieldFlee','startPoison','overkillFlee','startGuard','enemyPips',
+  'truce','hpStun','hpSummon','hpPips','dicePip','hpAttack','regen','retreat','petrifyAttacker','deathHits',
+  'heroKeyword','afterSpell','chip','hpKill','plague','mirror','spellCost','fleeGuard','gong','possess','era','heroPips',
+] as const;
+export type EnemyTraitKind = typeof enemyTraits[number];
+export type EnemyTrait = { kind:EnemyTraitKind; value:number|string|(number|string)[] };
 export type Enemy = Unit & {
-  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[]; backRow?: boolean; exerted?: boolean; summoned?: boolean;
+  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[];
+  id?: string; traits?: EnemyTrait[]; backRow?: boolean; exerted?: boolean; summoned?: boolean;
+  position?: number; nextHpThreshold?: number; hits?: number; chipUsed?: boolean;
+  immuneThrough?: number; stunThrough?: number; wasHit?: boolean; positivePips?: number; fled?: boolean;
 };
 export type EnemyIntent = {
-  targets: number[]; value: number; redirected: boolean;
-  state: 'attack' | 'blank' | 'down' | 'staggered' | 'no-target' | 'pending';
+  targets: number[]; allies?: number[]; value: number; redirected: boolean;
+  state: 'attack' | 'heal' | 'summon' | 'kill' | 'blank' | 'down' | 'staggered' | 'no-target' | 'pending';
 };
 export type RoomType = Rank | 'camp' | 'event' | 'shop';
-export type Room = { id: string; floor: number; lane: number; type: RoomType; next: string[]; content: number };
+export type Room = { id: string; floor: number; lane: number; type: RoomType; next: string[]; content: number; encounterId?: string };
 export type Map = { rooms: Room[]; starts: string[] };
 export type Fight = {
   turn: number; rank: Rank; team: Unit[]; entry: number[]; foes: Enemy[];
@@ -57,6 +71,8 @@ export type Fight = {
   extraRerolls?: number;
   rollAttempts?: number;
   pendingBones?: number;
+  reinforcements?: { id:string; position?:number }[];
+  treasure?: number;
 };
 export type Move = { source: number; target: number; spell?: string; alt?: boolean };
 export type Reward = { imprints: string[]; item: string | null };

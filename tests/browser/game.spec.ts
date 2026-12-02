@@ -1,11 +1,17 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { f, imprintById, IMPRINTS, ITEMS } from '../../src/content.ts';
+import { enemyRoster } from '../../src/enemies.ts';
 import { startFight } from '../../src/fight.ts';
 import { choices, fightContext, newRun, prices, rollDice, saveKey, setActions, travel } from '../../src/run.ts';
 import type { Run } from '../../src/types.ts';
 
 const path = process.env.CINDERBOUND_URL ? './' : '/';
 
+const enemyId=(source:string)=>enemyRoster.find(enemy=>enemy.source.monster===source)!.id;
+const startingLine=(run:Run,...sources:string[])=> {
+  const first=run.map.rooms.find(room=>room.id===choices(run)[0])!;
+  first.encounterId=sources.map(enemyId).join('/');
+};
 async function saved(page: Page, run: Run) {
   await page.addInitScript(({key,value})=>{
     if (!localStorage.getItem(key)) localStorage.setItem(key,value);
@@ -57,7 +63,7 @@ test('enter combat, inspect intent, roll, assign and reload', async ({page,isMob
   await expect(die).toHaveAttribute('aria-pressed','false');
   await page.getByRole('button',{name:'Done rolling'}).click();
   await expect(page.locator('.dock-die')).toHaveCount(5);
-  const available=page.locator('.die:not([aria-disabled="true"])');
+  const available=page.locator('.die:not([aria-disabled="true"])[aria-label*="Block"]');
   if (await available.count()) {
     await available.first().click();
     if (await page.locator('.unit.legal').count()) await page.locator('.unit.legal').first().click();
@@ -160,7 +166,7 @@ test('portrait combat shows the party, dice and all enemies together',async({pag
   await page.emulateMedia({reducedMotion:'reduce'});
   const fixture=newRun('portrait-fixture');
   travel(fixture,choices(fixture)[0]);
-  fixture.fight=startFight(fightContext(fixture),'normal',3,3);
+  fixture.fight=startFight(fightContext(fixture),'normal',3,3,['Rat','Rat','Archer'].map(enemyId).join('/'));
   rollDice(fixture);
   fixture.fight.rolled[0]=0;
   await saved(page,fixture);
@@ -189,6 +195,8 @@ test('portrait combat shows the party, dice and all enemies together',async({pag
 test('enemy dice show the rolled slot and open without consuming the selected action',async({page,isMobile})=>{
   await page.setViewportSize({width:320,height:568});
   const fixture=newRun('enemy-inspection');
+  startingLine(fixture,'Rat');
+  fixture.heroes[0].faces[0]=f('hit',1);
   travel(fixture,choices(fixture)[0]);
   rollDice(fixture);
   fixture.fight!.rolled[0]=0;
@@ -200,11 +208,11 @@ test('enemy dice show the rolled slot and open without consuming the selected ac
   await page.locator('[data-focus="die-0"]').click();
   const target=page.locator('.enemy.legal').first();
   await expect(target).toBeVisible();
-  const enemyDie=page.getByRole('button',{name:/Inspect Coal Jackal die/});
+  const enemyDie=page.getByRole('button',{name:/Inspect Coal Nibbler die/});
   const rolled=String(fixture.fight!.foes[0].rolled);
   await expect(enemyDie).toHaveAttribute('data-rolled-slot',rolled);
   if(isMobile) await enemyDie.tap(); else await enemyDie.press('Enter');
-  const inspector=page.getByRole('dialog',{name:'Coal Jackal die faces'});
+  const inspector=page.getByRole('dialog',{name:'Coal Nibbler die faces'});
   await expect(inspector).toBeVisible();
   await expect(inspector.locator('.inspect-face')).toHaveCount(6);
   await expect(inspector.locator('.rolled-face')).toHaveAttribute('data-slot',rolled);
@@ -334,24 +342,65 @@ test('Boned summons an inspectable enemy on a roll and previews a manual summon'
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await page.getByRole('button',{name:'Roll dice'}).click();
-  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toBeVisible();
-  const inspect=page.getByRole('button',{name:'Inspect Bones die',exact:true});
+  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toBeVisible();
+  const inspect=page.getByRole('button',{name:'Inspect Grave Rattle die',exact:true});
   await inspect.click();
-  const chart=page.getByRole('dialog',{name:'Bones die faces'});
+  const chart=page.getByRole('dialog',{name:'Grave Rattle die faces'});
   await expect(chart.locator('.inspect-face')).toHaveCount(6);
   await expect(chart.getByRole('button',{name:'Left · Damage 4'})).toBeVisible();
   await expect(chart.getByRole('button',{name:'Rightmost · Damage 3'})).toBeVisible();
   await chart.getByRole('button',{name:'Close die faces'}).click();
   await page.getByRole('button',{name:'Done rolling'}).click();
   await page.locator('[data-focus="die-0"]').click();
-  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
+  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(2);
   await page.reload();
   await page.getByRole('button',{name:'Continue'}).click();
-  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
+  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(2);
   await page.getByRole('button',{name:'Undo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(1);
+  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(1);
   await page.getByRole('button',{name:'End turn',exact:true}).click();
-  await expect(page.getByRole('button',{name:/^Bones · Attack [34]/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Grave Rattle · Attack [34]/})).toBeVisible();
+});
+
+test('four enemy rows fit mobile and healing arrows point to the enemy side',async({page})=>{
+  await page.setViewportSize({width:320,height:568});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const fixture=newRun('healing-intent');
+  startingLine(fixture,'Wizz','Rat','Wolf','Archer');
+  travel(fixture,choices(fixture)[0]);
+  const fight=fixture.fight!;
+  fight.foes[0].rolled=fight.foes[0].dice.findIndex(face=>face.kind==='heal');
+  fight.foes[0].targets=[0,1,2,3];
+  fight.foes[1].hp=1;
+  for (const foe of fight.foes.slice(1)) foe.targets=[0];
+  rollDice(fixture);
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  await expect(page.locator('.enemy-row')).toHaveCount(4);
+  await expect(page.getByRole('button',{name:/^Inspect Ember Chirurgeon.*Heal 3/})).toBeVisible();
+  await expect(page.locator('.intent-arrows')).toHaveAttribute('data-links',/0:foe-1/);
+  const enemies=(await page.locator('.enemy-list').boundingBox())!;
+  const controls=(await page.locator('.turnbar').boundingBox())!;
+  expect(enemies.y+enemies.height).toBeLessThan(controls.y);
+  expect(controls.y+controls.height).toBeLessThanOrEqual(569);
+});
+
+test('an attack on everyone previews allies spawned earlier in the enemy turn',async({page})=>{
+  const fixture=newRun('summon-and-attack');
+  startingLine(fixture,'Grave','Carrier');
+  travel(fixture,choices(fixture)[0]);
+  const [summoner,attacker]=fixture.fight!.foes;
+  summoner.rolled=0;
+  attacker.rolled=attacker.dice.findIndex(face=>face.targeting==='everyone');
+  attacker.targets=[0,1,2,3,4];
+  rollDice(fixture);
+  await saved(page,fixture);
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  await expect(page.locator('.enemy-row')).toHaveCount(2);
+  await expect(page.getByRole('button',{name:/^Blight Courier.*Grave Rattle/})).toBeVisible();
+  await expect(page.locator('.intent-arrows')).toHaveAttribute('data-links',/1:foe-0/);
 });
 
 test('shop treatment and equipment can be purchased',async({page})=>{
@@ -407,6 +456,7 @@ test('camp upgrades remain usable at the narrow phone width',async({page,isMobil
 test('UI arrows follow the threatened die through redirection, undo and victory',async({page},info)=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const fixture=newRun('arrows');
+  startingLine(fixture,'Rat');
   fixture.heroes[2].faces[0]=f('redirect',1);
   travel(fixture,choices(fixture)[0]);
   rollDice(fixture);

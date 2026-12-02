@@ -21,7 +21,7 @@ function value(fight: Fight) {
   let total = 0;
   for (const hero of fight.team) total += hero.hp * 4 + (hero.hp>0 ? 15 : 0) - hero.poison*2;
   for (const enemy of fight.foes) total -= enemy.hp*1.8 + (enemy.hp>0 ? 13+enemy.guard*.5 : 0) - enemy.poison*1.4;
-  if (!fight.foes.some(foe=>foe.hp>0)) total += 45;
+  if (!fight.foes.some(foe=>foe.hp>0) && !fight.reinforcements?.length) total += 45;
   return total + fight.charge*.65;
 }
 
@@ -37,7 +37,7 @@ function moves(run: Run) {
   for (const spell of ctx.spells) if (spell.cost<=preview.charge &&
     !preview.spells.includes(spell.id) && !preview.spent.includes('spell/'+spell.id)) {
     for (const [alt,face] of [[false,spell.face],[true,spell.alt]] as const) {
-      if (face) for (const target of legalTargets(preview,face,spell.hero)) options.push({source:spell.hero,target,spell:spell.id,alt});
+      if (face) for (const target of legalTargets(preview,face,spell.hero,true)) options.push({source:spell.hero,target,spell:spell.id,alt});
     }
   }
   return options;
@@ -47,8 +47,8 @@ function sequenceBonus(ctx:ReturnType<typeof fightContext>,fight:Fight,move:Move
   const spell=ctx.spells.find(item=>item.id===move.spell);
   const face=spell?(move.alt?spell.alt:spell.face):ctx.dice[move.source][fight.rolled[move.source]];
   if (!face) return 0;
-  if (face.kind==='mark') return fight.foes[move.target].mark*.7;
-  if (face.kind==='boost') return fight.used[move.target]===0 ? fight.team[move.target].boost*.85 : 0;
+  if (face.kind==='mark') return (fight.foes[move.target]?.mark??0)*.7;
+  if (face.kind==='boost') return fight.used[move.target]===0 ? (fight.team[move.target]?.boost??0)*.85 : 0;
   if (face.kind==='refresh') return fight.used[move.target]===0 ? -1 : 1.4;
   return 0;
 }

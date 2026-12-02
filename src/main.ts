@@ -1,19 +1,19 @@
 import './style.css';
 import { imprintById, itemById, startingParty } from './content.ts';
-import { bossInfo } from './enemies.ts';
+import { bossInfo, enemyById } from './enemies.ts';
 import { el } from './dom.ts';
 import { diceFaces, health, maximum } from './equipment.ts';
 import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
 import { availableFace, canEndTurn, combatDie, combatEnemyDie, enemyOrder, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
 import { mountIntentArrows } from './intent-arrows.ts';
-import { effectText, faceText, manaName, slotNames } from './labels.ts';
+import { effectText, faceText, manaName, slotNames, tagName } from './labels.ts';
 import {
   act, applyImprint, buy, camp, canEquip, canUndo, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
   holdDie, imprintPreview, loadRun, moveGear, newRun, prices, rollDice, saveKey, setActions, skip, travel, treat, undo,
 } from './run.ts';
 import type { GearSlot, GearSource } from './run.ts';
 import { Battlefield, titleDice } from './scene.ts';
-import type { EnemyFace, EnemyIntent, Face, Fight, Imprint, RoomType, Run, Unit } from './types.ts';
+import type { EnemyFace, EnemyIntent, EnemyTrait, EnemyTraitKind, Face, Fight, Imprint, RoomType, Run, Unit } from './types.ts';
 
 const app = document.querySelector<HTMLElement>('#app')!;
 const stage = el('div','stage');
@@ -138,7 +138,7 @@ const roomKinds: Record<RoomType,{ name:string; icon:string }> = {
 
 function mapUI() {
   const state=run!;
-  const info=bossInfo[state.act];
+  const info=bossInfo(state.act,state.map.rooms.find(room=>room.type==='boss')?.encounterId);
   const wrap=el('section','map-room',
     el('div','map-header',el('div','',heading(info.act),el('div','boss-line',symbol('♛'),info.name)),
     el('div','boss-intent',symbol('⚔'),info.threat)));
@@ -197,7 +197,7 @@ function mapUI() {
 function statusLine(unit: Unit) {
   const entries: [string,number,string][] = [
     ['⬟',unit.guard,'Block'],['◆',unit.poison,'Poison'],['◎',unit.mark,'Vulnerable'],['▽',unit.weak,'Weaken'],
-    ['✸',unit.boost,'Boost'],['✸',unit.smith ?? 0,'Smith'],['✷',unit.permanentBoost ?? 0,'Perma Boost'],
+    ['✸',unit.boost,'Boost'],['✸',unit.smith ?? 0,'Smith'],['✷',unit.permanentBoost ?? 0,'Perma Boost'],['▦',unit.petrified?.length??0,'Petrified'],
   ];
   return el('span','unit-status',...entries.filter(([,value])=>value).map(([glyph,value,label])=>{
     const badge=el('span','',symbol(glyph),String(value));
@@ -211,7 +211,7 @@ function statusLine(unit: Unit) {
     badge.setAttribute('aria-label',label);
     badge.title=label;
     return badge;
-  }));
+  }),...(unit.inflicted??[]).map(tag=>el('span','',tagName[tag])));
 }
 
 function hpBar(now:number, max:number, predicted:number) {
@@ -232,7 +232,30 @@ function hpNumber(unit: Unit, result: Unit) {
     ...(result.hp!==unit.hp ? [el('span',result.hp<unit.hp?'loss':'gain',' → '+result.hp)] : []));
 }
 
+const traitLabels: Record<EnemyTraitKind,string> = {
+  burst:'Death burst',fleeKind:'Flees if only its kind remains',back:'Back row',ghost:'Ghost HP',
+  hpMana:'Mana on HP loss',spikes:'Spiky',stone:'Stone HP',loot:'Treasure',spellImmune:'Spell immune',
+  fleeAlone:'Flees if alone',armour:'Armour',brittleHit:'Rotten',counterKill:'Deadly counter',
+  deathPip:'Death HP',shieldFlee:'Flees from shields',startPoison:'Starts poisoned',overkillFlee:'Flees on overkill',
+  startGuard:'Retains Block',enemyPips:'Enemy pip aura',truce:'Truce',hpStun:'Stun on HP loss',
+  hpSummon:'Summons on HP loss',hpPips:'Gains pips on HP loss',dicePip:'Dice-only HP',
+  hpAttack:'Counter on HP loss',regen:'Regeneration',retreat:'Retreats when hit',
+  petrifyAttacker:'Petrifies attacking side',deathHits:'Dies after repeated hits',heroKeyword:'Hero keyword aura',
+  afterSpell:'Retaliates after spells',chip:'Chip',hpKill:'Kills on HP loss',plague:'Reduces hero max HP',
+  mirror:'Reflects damage',spellCost:'Retaliates on Mana spent',fleeGuard:'Prevents retreat',
+  gong:'End-turn damage',possess:'Possesses the top non-magic hero',era:'Era',heroPips:'Hero pip aura',
+};
+
+function traitText(trait:EnemyTrait):string {
+  if (trait.kind==='heroKeyword') return 'Hero faces · '+tagName[trait.value as keyof typeof tagName];
+  const value=typeof trait.value==='number' && trait.value>1 ? ' '+trait.value : '';
+  return traitLabels[trait.kind]+value;
+}
+
 function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
+  if (intent.state==='heal') return 'Heal '+intent.value;
+  if (intent.state==='summon') return 'Summon '+intent.value+(face?.summon?' '+enemyById[face.summon].name:'');
+  if (intent.state==='kill') return 'Kill';
   if (intent.state==='down') return 'Defeated';
   if (intent.state==='staggered') return 'Staggered';
   if (intent.state==='pending') return 'Summoned';
@@ -244,6 +267,8 @@ function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
     tags.includes('poison')?'Poison '+intent.value:'',
     tags.includes('weak')?'Weaken '+intent.value:'',
     tags.includes('selfBlock')?'Block '+intent.value:'',
+    tags.includes('petrify')?'Petrify '+intent.value:'',
+    ...tags.filter(tag=>['death','inflictDeath','inflictExert','inflictPain','inflictSingleUse','exert','selfHeal'].includes(tag)).map(tag=>tagName[tag]),
   ].filter(Boolean).map(effect=>' · '+effect).join('');
 }
 
@@ -255,7 +280,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; prev
   const rollKey=enemyRollKey(state);
   const showRoll=rollKey!==shownEnemyRoll;
   shownEnemyRoll=rollKey;
-  const targets=selected ? legalTargets(plan,selected.face,selected.source) : [];
+  const targets=selected ? legalTargets(plan,selected.face,selected.source,!!selected.spell) : [];
   const targetingFoe=selected && isHostile(selected.face);
   const rolling=fight.stage==='roll';
   const hasRoll=fight.rolled.some(slot=>slot>=0);
@@ -268,13 +293,16 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; prev
     const foe = plan.foes[i];
     if (hasSummons && foe.hp <= 0) continue;
     const before = fight.foes[i] ?? foe;
+    const traits=foe.traits?.filter(trait=>trait.kind!=='back')??[];
     const intent=intents[i];
     const faces=combatEnemyDie(plan,i);
     const face=faces[foe.rolled];
     const active=!!targetingFoe && targets.includes(i);
-    const move=intentLabel(intent,face);
+    const move=foe.fled ? 'Fled' : intentLabel(intent,face);
+    const descriptions=traits.map(traitText);
     const names=intent.targets.map(index=>state.heroes[index].name).join(', ');
-    const aim=face?.tags?.includes('group') && intent.targets.length ? 'Party' : names;
+    const allyNames=intent.allies?.map(index=>index===i ? 'Self' : outcome.foes[index].name).join(', ');
+    const aim=[face?.tags?.includes('group') && intent.targets.length ? 'Party' : names,allyNames].filter(Boolean).join(' · ');
     const node=button('',()=>{
       if (active && selected) perform(i);
       else {
@@ -291,10 +319,13 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; prev
       symbol(intent.state==='attack'?'⚔':'·'),move,
       ...(aim?[el('span','target-name',aim)]:[]),
       ...(intent.redirected?[el('span','redirected',symbol('↪'),'Intercepted')]:[]));
+    node.title=descriptions.join(' · ');
     node.append(symbol(foe.icon,'enemy-glyph'),el('span','unit-body',
       el('span','unit-top',el('strong','',foe.name),...(foe.backRow?[el('span','role','Back row')]:[]),hpNumber(before,outcome.foes[i])),
       hpBar(before.hp,foe.max,outcome.foes[i].hp),
       intentLine,statusLine(foe),
+      ...(foe.immuneThrough===plan.turn ? [el('span','enemy-trait','Immune')] : []),
+      ...(selectedIntent===i && descriptions.length ? [el('span','enemy-trait',descriptions.join(' · '))] : []),
     ));
     const enemyDie=button('',()=>faceInspector.openDie(enemyDie),{
       cls:'enemy-die'+(showRoll&&foe.rolled>=0?' enemy-rolling':''),
@@ -398,7 +429,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; prev
     : '';
   const tray=el('section','combat-center',
     el('div','round',el('span','',fight.rank==='boss'?'Boss':fight.rank==='elite'?'Elite':'Battle'),el('strong','','Turn '+fight.turn)),
-    rack,el('div','detail',detail || (plan.pendingBones ? 'Bones reinforcements · '+plan.pendingBones : '')));
+    rack,el('div','detail',detail || (plan.reinforcements?.length ? 'Reinforcements · '+plan.reinforcements.length : '')));
   const board=el('section','combat-board '+(rolling?'rolling':'assigning'),party,tray,enemies,el('div','turnbar',primary,spells,advance));
   return {board,intents,preview:plan};
 }

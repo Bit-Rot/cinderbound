@@ -1,4 +1,5 @@
 import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
+import { assignEncounters } from './enemies.ts';
 import { health, maximum } from './equipment.ts';
 import { battleEnded, canEndTurn, combatDie, context, enemyPhase, hasEnemies, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
@@ -36,6 +37,7 @@ export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
     if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
+    assignEncounters(value.map.rooms,value.seed,value.act);
     const fight=value.phase==='fight' ? value.fight : null;
     if (fight) {
       const draft=planned(fight,fightContext(value));
@@ -86,7 +88,7 @@ export function travel(run: Run, id: string): boolean {
     run.shop = { imprints: imprintDraft(draw,false), items: sample(ITEMS,2,draw).map(item => item.id), treated: false };
   } else {
     run.phase = 'fight';
-    run.fight = startFight(fightContext(run), room.type, room.content, room.floor);
+    run.fight = startFight(fightContext(run), room.type, room.content, room.floor, room.encounterId);
     assess(run,run.fight);
   }
   return true;
@@ -106,6 +108,11 @@ function winFight(run: Run, rank: Rank): void {
     if (end > 0) hero.wounds += Math.max(0, fight.entry[index] - end);
     else hero.wounds = Math.max(hero.wounds, maximum(run.heroes,index) - 1);
   });
+  const treasures = fight.treasure ?? 0;
+  if (treasures) {
+    const draw = rewardDraw(run);
+    for (let i=0;i<treasures;i++) run.inventory.push(ITEMS[draw(ITEMS.length)].id);
+  }
   run.fight = null;
   if (rank === 'boss') {
     addNote(run, 'Act ' + (run.act+1) + ' · Boss defeated');

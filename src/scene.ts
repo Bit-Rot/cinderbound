@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { f } from './content.ts';
+import { bones } from './enemies.ts';
 import { artworkUrl, faceArtwork } from './face-art.ts';
 import { facePips, icon } from './labels.ts';
 import type { Enemy, Face, Hero } from './types.ts';
@@ -68,7 +69,7 @@ function creature(enemy: Enemy,act: number): THREE.Group {
   const solid = enemy.icon === '▣' || enemy.icon === '♜';
   const winged = enemy.icon === '❖';
   piece(figure,cylinder,dull,[0,0.04,0],[1.04,0.1,0.89]);
-  if (enemy.summoned) {
+  if (enemy.id===bones.id || enemy.summoned && !enemy.id) {
     const ivory = 0xdac9a1;
     piece(figure,ico,ivory,[0,.73,0],[.62,.65,.57]);
     piece(figure,box,ivory,[0,.40,.09],[.40,.22,.36]);

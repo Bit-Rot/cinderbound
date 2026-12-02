@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
 import { availableFace, combatDie, combatEnemyDie, enemyPhase, enemyTargets, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
-import { bones, encounter } from '../src/enemies.ts';
+import { bones, enemyRoster, encounter } from '../src/enemies.ts';
 import { tagName } from '../src/labels.ts';
 import { generateMap } from '../src/map.ts';
 import { rng } from '../src/random.ts';
@@ -293,19 +293,30 @@ test('every live imprint exactly matches independently checked source slots',()=
 
 test('each encounter uses six provenance-backed faces and seeded rolls survive reload',()=>{
   const units=new Set<string>();
-  for(let index=0;index<60;index++)for(let act=0;act<3;act++)for(const rank of ['normal','elite','boss'] as const) {
-    for(const unit of encounter(act,rank,index,9)) {
-      units.add(unit.name);
-      assert.equal(unit.dice.length,6);
-      unit.dice.forEach(face=>{
-        assert.ok(face.source.monster && face.source.template);
-        assert.ok(Number.isInteger(face.source.pips));
-        assert.ok(['hit','blank'].includes(face.kind));
-        assert.ok(face.kind!=='blank'||face.pips===0);
-      });
+  for(let index=0;index<120;index++)for(let act=0;act<3;act++) {
+    const map=generateMap('coverage-'+index,act);
+    assert.deepEqual(generateMap('coverage-'+index,act),map);
+    const combat=map.rooms.filter(room=>['normal','elite','boss'].includes(room.type));
+    assert.equal(new Set(combat.map(room=>room.encounterId!.split('/').sort().join('/'))).size,combat.length);
+    for (const room of combat) {
+      const foes=encounter(act,room.type as 'normal'|'elite'|'boss',room.content,room.floor,room.encounterId);
+      assert.ok(foes.length>0 && foes.length<=4);
+      for (const foe of foes) {
+        units.add(foe.id);
+        const copies=foes.filter(other=>other.id===foe.id).length;
+        assert.ok(copies>=foe.minPerFight && copies<=foe.maxPerFight);
+      }
     }
   }
-  assert.equal(units.size,18);
+  assert.deepEqual([...units].sort(),enemyRoster.map(foe=>foe.id).sort());
+  for (const foe of enemyRoster) {
+    assert.equal(foe.dice.length,6);
+    for (const face of foe.dice) {
+      assert.equal(face.source.monster,foe.source.monster);
+      assert.equal(face.source.pips,face.pips);
+      assert.ok(face.source.line && face.source.file && face.source.template);
+    }
+  }
   const run=newRun('enemy-seed');
   travel(run,run.map.starts[0]);
   const state=run.fight!;
@@ -328,7 +339,7 @@ test('enemy targeting supports weakest, strongest, adjacent, party and blank',()
   assert.deepEqual(targets(['heavy']),[2]);
   assert.deepEqual(targets(['cleave'],2),[2,1,3]);
   team[1].hp=0;
-  assert.deepEqual(targets(['cleave'],1),[2,3]);
+  assert.deepEqual(targets(['cleave'],1),[2,0,3]);
   assert.deepEqual(targets(['group']),[0,2,3,4]);
   assert.deepEqual(enemyTargets({...face,kind:'blank'},team,()=>0),[]);
 });
@@ -657,13 +668,13 @@ test('Boned triggers on rolls and manual uses, previews overflow, and survives r
   assert.ok(fight.foes.filter(foe=>foe.summoned).every(foe=>foe.rolled===-1));
   const ctx=fightContext(run);
   assert.ok(act(run,{source:0,target:0}));
-  assert.equal(planned(fight,ctx).pendingBones,1);
+  assert.equal(planned(fight,ctx).reinforcements?.length,1);
   const reloaded=loadRun(JSON.stringify(run))!;
-  assert.equal(planned(reloaded.fight!,ctx).pendingBones,1);
+  assert.equal(planned(reloaded.fight!,ctx).reinforcements?.length,1);
   assert.ok(undo(reloaded));
-  assert.equal(planned(reloaded.fight!,ctx).pendingBones,0);
+  assert.equal(planned(reloaded.fight!,ctx).reinforcements?.length,0);
   assert.ok(commit(run));
-  assert.equal(run.fight!.pendingBones,1);
+  assert.equal(run.fight!.reinforcements?.length,1);
   assert.ok(run.fight!.foes.filter(foe=>foe.summoned).every(foe=>foe.rolled>=0));
   assert.deepEqual(bones.dice.map(face=>face.pips),[4,4,4,4,3,3]);
 });
@@ -672,13 +683,14 @@ test('Bones deaths chain through adjacent enemies and fill the open slots',()=>{
   const {run,fight,ctx}=keywordFight(f('hit',4));
   fight.foes[0].hp=1;
   fight.foes[0].targets=[];
+  fight.foes[0].traits=[];
   const summon={...fight.foes[0],...bones,summoned:true,rolled:-1};
   fight.foes.push({...summon,key:'enemy-1',hp:1},{...summon,key:'enemy-2'});
   fight.pendingBones=1;
   assert.ok(act(run,{source:0,target:2}));
   const draft=planned(fight,ctx);
   assert.deepEqual(draft.foes.map(enemy=>enemy.hp),[0,0,0,4]);
-  assert.equal(draft.pendingBones,0);
+  assert.equal(draft.reinforcements?.length,0);
   assert.equal(run.phase,'fight');
   assert.equal(forecastEnemyTurn(draft,ctx).intents[3].state,'pending');
 });

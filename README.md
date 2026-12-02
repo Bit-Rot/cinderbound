@@ -32,9 +32,13 @@ Imprints write up to two fixed slots on a chosen die. Common imprints use Right 
 
 The catalogue contains 208 imprints drawn from 128 designed Slice & Dice heroes. The [source mapping](catalogue/imprint-mapping.md) lists the original slots, templates, printed pips, actions, and keywords for each imprint. [Character coverage](catalogue/imprint-coverage.json) accounts for all 768 source slots. [Archived pairs](catalogue/retired-imprint-chunks.json) identify excluded effects and record blank-only, padding, or dynamic cases. Authored blanks can overwrite a slot in a live pair. Some faces have zero printed pips because effects such as Charged and Echo supply the value in play.
 
-Boned summons an enemy Bones with 4 HP and a six-sided attack die. A summoned Bones can be targeted immediately and gets its first intent on the next enemy roll. Bones deals 1 damage to adjacent enemies when it dies. The enemy board holds four living opponents and fills open spaces from waiting reinforcements.
+## Enemies and encounters
 
-Run `py scripts/catalogue.py <SnD Analysis directory> <SnD Reference directory> --check` to cross-check the tracked catalogue against the local sources or omit `--check` to regenerate it. To validate enemy sourcing, run `node scripts/check-enemy-sources.ts <SnD Analysis.md> <SnD side template directory>`. The reference files are optional for building and playing.
+The campaign has 74 enemy counterparts, including three sigils on optional late Act III elite paths. [Enemy mapping](catalogue/enemy-mapping.md) records source HP, dice, traits, and zone memberships. [Campaign placements](catalogue/enemy-placements.json) gives a seeded starting lineup for every enemy. The map assigns a deterministic encounter to each combat room, including the boss shown at the top.
+
+Enemy intents show the rolled action and its targets, including healing and summons. The board holds four active enemies and fills openings from the reinforcement queue. Summons get a rolled action on the next turn. Boned summons a Grave Rattle, the Bones counterpart.
+
+Use `py scripts/catalogue.py <SnD Analysis directory> <SnD Reference directory> --check` for imprint sources, `node scripts/check-enemy-sources.ts <SnD Analysis directory> <SnD Reference directory>` for the enemy catalogue, and `node scripts/audit-enemy-encounters.ts` for campaign coverage. The local reference files are optional for building and playing.
 
 ## GitHub Pages
 

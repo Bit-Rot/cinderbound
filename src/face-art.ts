@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 
-import type { Face, Kind, Tag } from './types.ts';
+import type { DisplayFace, Tag } from './types.ts';
 
 // Image IDs come from Reedmark's editor library.
-export const effects: Record<Kind, { image: string; text: string }> = {
+export const effects: Record<DisplayFace['kind'], { image: string; text: string }> = {
   hit: { image: 'sword', text: 'Deal damage to an enemy. Block absorbs damage before HP is lost.' },
   block: { image: 'shield', text: 'Give an ally Block against incoming damage.' },
   charge: { image: 'lightning', text: 'Gain mana equal to the resolved pips.' },
@@ -22,6 +22,8 @@ export const effects: Record<Kind, { image: string; text: string }> = {
   taunt: { image: 'tower_shield', text: 'Redirect the chosen enemy’s damage and effects to the user.' },
   grant: { image: 'sparkle', text: 'Give the listed keywords to the target’s faces this turn.' },
   keyword: { image: 'sparkle', text: 'Apply the indicated keyword effect to the target.' },
+  heal: {image:'heart',text:'Restore HP to the indicated enemies.'},
+  summon: {image:'skull',text:'Add enemies to the formation. They first act after the next enemy roll.'},
   blank: { image: 'blank', text: 'No action on this face.' },
 };
 
@@ -93,12 +95,18 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   enduring: { image: 'brick_wall', text: 'Keep the side’s keywords when it is replaced.' },
   armoured: { image: 'armor', text: 'Double pips while the user has Block.' },
   terminal: { image: 'skull', text: 'Double pips against targets at exactly 1 HP.' },
-  boned: { image: 'skull', text: 'Summon an enemy Bones when this face is used.' },
+  death: {image:'skull',text:'The user dies after using this face.'},
+  inflictDeath: {image:'skull',text:'Give the target’s sides Death for one turn.'},
+  petrify: {image:'brick_wall',text:'Blank one additional side per pip until Cleansed.'},
+  selfHeal: {image:'heart',text:'The user regains HP equal to the resolved pips.'},
+  vitality: {image:'heart',text:'Increase maximum HP by the resolved pips for this fight.'},
+  possessed: {image:'target',text:'This face targets as though it belongs to the other side.'},
+  boned: { image: 'skull', text: 'Summon an enemy Grave Rattle when this face is used.' },
   damageEffect: { image: 'sword', text: 'Deal damage to the target equal to the resolved pips.' },
   shieldEffect: { image: 'shield', text: 'Give the target Block equal to the resolved pips.' },
 };
 
-const variants: Partial<Record<Kind, [Tag, string][]>> = {
+const variants: Partial<Record<DisplayFace['kind'], [Tag, string][]>> = {
   hit: [
     ['poison','sword_drop'], ['cleave','crossed_swords'], ['group','whip'],
     ['selfBlock','sword_shield'], ['dual','sword_shield'], ['pierce','spear'], ['ranged','spear'], ['charge','sword_flame'],
@@ -107,10 +115,10 @@ const variants: Partial<Record<Kind, [Tag, string][]>> = {
   charge: [['channel','moon']],
 };
 
-export function faceArtwork(face: Face) {
-  const tags = [...new Set([...(face.tags ?? []),...(face.grants ?? [])])].sort();
+export function faceArtwork(face: DisplayFace) {
+  const tags = [...new Set([...(face.tags ?? []),...('source' in face ? [] : face.grants ?? [])])].sort();
   return {
-    image: (face.effects?.[0] && keywords[face.effects[0]].image) ?? variants[face.kind]?.find(([tag]) => tags.includes(tag))?.[1] ?? effects[face.kind].image,
+    image: (!('source' in face) && face.effects?.[0] ? keywords[face.effects[0]].image : undefined) ?? variants[face.kind]?.find(([tag]) => tags.includes(tag))?.[1] ?? effects[face.kind].image,
     badges: tags.map(tag => keywords[tag].image),
   };
 }
