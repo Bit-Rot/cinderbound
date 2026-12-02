@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { f, IMPRINTS, ITEMS } from '../../src/content.ts';
+import { f, imprintById, IMPRINTS, ITEMS } from '../../src/content.ts';
 import { startFight } from '../../src/fight.ts';
 import { choices, fightContext, newRun, prices, rollDice, saveKey, setActions, travel } from '../../src/run.ts';
 import type { Run } from '../../src/types.ts';
@@ -226,7 +226,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   fixture.phase='reward';
   fixture.heroes[0].upgrades.fill(1);
   fixture.inventory=[ITEMS[0].id];
-  const imprint=IMPRINTS.find(entry=>entry.edits.length===3)!;
+  const imprint=imprintById['imprint-tainted-rare'];
   fixture.reward={imprints:[imprint.id,...IMPRINTS.slice(8,10).map(entry=>entry.id)],item:ITEMS[0].id};
   await saved(page,fixture);
   await page.goto(path);
@@ -242,7 +242,8 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
     await offer.press('i');
   }
   await expect(offerChart.locator('.inspect-face')).toHaveCount(6);
-  await expect(offerChart.getByRole('button',{name:/Unchanged face/})).toHaveCount(3);
+  await expect(offerChart.getByRole('button',{name:/Unchanged face/})).toHaveCount(4);
+  await expect(offerChart.getByRole('button',{name:'Left · Blank · Stasis'})).toBeVisible();
   await expect(offer).toHaveAttribute('aria-pressed','false');
   await offerChart.getByRole('button',{name:'Close die faces'}).click();
   await offer.click();
@@ -253,13 +254,14 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   await expect(page.locator('.change-row')).toHaveCount(0);
   await dieChart.getByRole('button',{name:'Close die faces'}).click();
   await target.click();
-  await expect(page.locator('.change-row')).toHaveCount(3);
+  await expect(page.locator('.change-row')).toHaveCount(2);
   await expect(page.locator('.before').first()).toContainText('+1');
   const resultingChart=page.getByRole('dialog',{name:'Iona after imprint faces'});
   const result=page.locator('.review-net');
   if (isMobile) await longPress(page,browserName,result,resultingChart);
   else await result.press('i');
-  await expect(resultingChart.locator('.etched')).toHaveCount(3);
+  await expect(resultingChart.locator('.etched')).toHaveCount(2);
+  await expect(resultingChart.getByRole('button',{name:'Left · Blank · Stasis'})).toBeVisible();
   await resultingChart.getByRole('button',{name:'Close die faces'}).click();
   await page.getByRole('button',{name:'Imprint',exact:true}).click();
   await expect(page.locator('.map-graph')).toBeVisible();
@@ -277,7 +279,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
 
 test('dragging a shop imprint previews the changes and applies it on drop',async({page,isMobile,browserName})=>{
   const fixture=newRun('imprint-drag');
-  const imprint=IMPRINTS.find(entry=>entry.edits.length===3)!;
+  const imprint=IMPRINTS.find(entry=>entry.edits.length===2)!;
   fixture.phase='shop';
   fixture.gold=prices.imprint+10;
   fixture.shop={items:[],imprints:[imprint.id],treated:false};
@@ -297,20 +299,20 @@ test('dragging a shop imprint previews the changes and applies it on drop',async
     await page.mouse.move(x,y);
     await page.mouse.down();
     await page.mouse.move(dx,dy,{steps:5});
-    await expect(target.locator('.etched')).toHaveCount(3);
+    await expect(target.locator('.etched')).toHaveCount(2);
     await page.mouse.up();
   } else if (browserName==='chromium') {
     const session=await page.context().newCDPSession(page);
     await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:dx,y:dy}]});
-    await expect(target.locator('.etched')).toHaveCount(3);
+    await expect(target.locator('.etched')).toHaveCount(2);
     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await session.detach();
   } else {
     const pointer={pointerId:1,pointerType:'touch',isPrimary:true,button:0,bubbles:true};
     await source.dispatchEvent('pointerdown',{...pointer,clientX:x,clientY:y});
     await source.dispatchEvent('pointermove',{...pointer,clientX:dx,clientY:dy});
-    await expect(target.locator('.etched')).toHaveCount(3);
+    await expect(target.locator('.etched')).toHaveCount(2);
     await source.dispatchEvent('pointerup',{...pointer,clientX:dx,clientY:dy});
   }
   await expect(page.locator('.offer')).toHaveCount(0);
@@ -321,6 +323,35 @@ test('dragging a shop imprint previews the changes and applies it on drop',async
     expect(state.heroes[0].faces[slot]).toEqual(face);
     expect(state.heroes[0].upgrades[slot]).toBe(0);
   }
+});
+
+test('Boned summons an inspectable enemy on a roll and previews a manual summon',async({page})=>{
+  const fixture=newRun('boned-ui');
+  fixture.heroes[0].faces.fill(imprintById['imprint-meddler-common'].edits[0].face);
+  travel(fixture,choices(fixture)[0]);
+  await saved(page,fixture);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(path);
+  await page.getByRole('button',{name:'Continue'}).click();
+  await page.getByRole('button',{name:'Roll dice'}).click();
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toBeVisible();
+  const inspect=page.getByRole('button',{name:'Inspect Bones die',exact:true});
+  await inspect.click();
+  const chart=page.getByRole('dialog',{name:'Bones die faces'});
+  await expect(chart.locator('.inspect-face')).toHaveCount(6);
+  await expect(chart.getByRole('button',{name:'Left · Damage 4'})).toBeVisible();
+  await expect(chart.getByRole('button',{name:'Rightmost · Damage 3'})).toBeVisible();
+  await chart.getByRole('button',{name:'Close die faces'}).click();
+  await page.getByRole('button',{name:'Done rolling'}).click();
+  await page.locator('[data-focus="die-0"]').click();
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
+  await page.reload();
+  await page.getByRole('button',{name:'Continue'}).click();
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(1);
+  await page.getByRole('button',{name:'End turn',exact:true}).click();
+  await expect(page.getByRole('button',{name:/^Bones · Attack [34]/})).toBeVisible();
 });
 
 test('shop treatment and equipment can be purchased',async({page})=>{

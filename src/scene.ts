@@ -68,7 +68,12 @@ function creature(enemy: Enemy,act: number): THREE.Group {
   const solid = enemy.icon === '▣' || enemy.icon === '♜';
   const winged = enemy.icon === '❖';
   piece(figure,cylinder,dull,[0,0.04,0],[1.04,0.1,0.89]);
-  if (boss || solid) {
+  if (enemy.summoned) {
+    const ivory = 0xdac9a1;
+    piece(figure,ico,ivory,[0,.73,0],[.62,.65,.57]);
+    piece(figure,box,ivory,[0,.40,.09],[.40,.22,.36]);
+    for (const sign of [-1,1]) piece(figure,box,dull,[sign*.15,.76,.26],[.14,.12,.09]);
+  } else if (boss || solid) {
     piece(figure,ico,color,[0,0.72,0],[0.83,1.19,0.65]);
     piece(figure,box,dull,[0,0.99,0.2],[0.61,0.33,0.58]);
     for (const sign of [-1,1]) {
@@ -184,7 +189,7 @@ const faceRotations = normals.map(normal => {
 });
 const diePlane = new THREE.Plane(up,-.37);
 type DiceInput = { faces: Face[]; color: string; rolled: number; anchor?: HTMLElement };
-type Board = { act: number; heroes: Hero[]; foes: Enemy[]; dice: DiceInput[]; rolled: boolean; selected: number; target: number; dead: boolean[] };
+type Board = { act: number; heroes: Hero[]; foes: Enemy[]; formation?: number[]; dice: DiceInput[]; rolled: boolean; selected: number; target: number; dead: boolean[] };
 type Cube = { mesh: THREE.Mesh; anchor?: HTMLElement; rest: THREE.Vector3; pose: THREE.Quaternion };
 
 export class Battlefield {
@@ -326,9 +331,11 @@ export class Battlefield {
       figure.visible = !view.dead[i];
       figure.position.y = view.selected === i ? .13 : 0;
     });
+    const active = (view.formation ?? view.foes.map((_,i) => i)).filter(i => view.foes[i].hp > 0);
     this.monsters.children.forEach((figure,i) => {
-      figure.visible = view.foes[i].hp > 0;
-      figure.position.y = view.target === i ? .12 : 0;
+      const position = active.indexOf(i);
+      figure.visible = position >= 0;
+      figure.position.set(2.9+position%2*.76,view.target===i ? .12 : 0,(position-(active.length-1)/2)*1.24);
     });
     this.dice.clear();
     this.cubes = view.dice.map((die,i) => {

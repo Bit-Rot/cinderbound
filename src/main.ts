@@ -4,7 +4,7 @@ import { bossInfo } from './enemies.ts';
 import { el } from './dom.ts';
 import { diceFaces, health, maximum } from './equipment.ts';
 import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
-import { availableFace, canEndTurn, combatDie, combatEnemyDie, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
+import { availableFace, canEndTurn, combatDie, combatEnemyDie, enemyOrder, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
 import { mountIntentArrows } from './intent-arrows.ts';
 import { effectText, faceText, manaName, slotNames } from './labels.ts';
 import {
@@ -235,6 +235,7 @@ function hpNumber(unit: Unit, result: Unit) {
 function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
   if (intent.state==='down') return 'Defeated';
   if (intent.state==='staggered') return 'Staggered';
+  if (intent.state==='pending') return 'Summoned';
   if (intent.state==='no-target') return 'No target';
   if (intent.state==='blank') return 'Blank';
   const tags=face?.tags ?? [];
@@ -246,7 +247,7 @@ function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
   ].filter(Boolean).map(effect=>' · '+effect).join('');
 }
 
-function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
+function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; preview:Fight} {
   const state=run!;
   const ctx=fightContext(state);
   const plan=planned(fight,ctx);
@@ -262,7 +263,11 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
 
   const enemies=el('section','enemy-list');
   enemies.setAttribute('aria-label','Enemies');
-  plan.foes.forEach((foe,i)=>{
+  const hasSummons = plan.foes.some(foe => foe.summoned);
+  for (const i of enemyOrder(plan)) {
+    const foe = plan.foes[i];
+    if (hasSummons && foe.hp <= 0) continue;
+    const before = fight.foes[i] ?? foe;
     const intent=intents[i];
     const faces=combatEnemyDie(plan,i);
     const face=faces[foe.rolled];
@@ -287,8 +292,8 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
       ...(aim?[el('span','target-name',aim)]:[]),
       ...(intent.redirected?[el('span','redirected',symbol('↪'),'Intercepted')]:[]));
     node.append(symbol(foe.icon,'enemy-glyph'),el('span','unit-body',
-      el('span','unit-top',el('strong','',foe.name),...(foe.backRow?[el('span','role','Back row')]:[]),hpNumber(fight.foes[i],outcome.foes[i])),
-      hpBar(fight.foes[i].hp,foe.max,outcome.foes[i].hp),
+      el('span','unit-top',el('strong','',foe.name),...(foe.backRow?[el('span','role','Back row')]:[]),hpNumber(before,outcome.foes[i])),
+      hpBar(before.hp,foe.max,outcome.foes[i].hp),
       intentLine,statusLine(foe),
     ));
     const enemyDie=button('',()=>faceInspector.openDie(enemyDie),{
@@ -299,7 +304,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
     enemyDie.append(faceBadge(face??{kind:'blank',pips:0},true));
     inspectDie(enemyDie,{name:foe.name,faces,rolled:foe.rolled,enemy:true});
     enemies.append(el('div','enemy-row',enemyDie,node));
-  });
+  }
 
   const party=el('section','hero-list');
   party.setAttribute('aria-label','Party');
@@ -393,9 +398,9 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
     : '';
   const tray=el('section','combat-center',
     el('div','round',el('span','',fight.rank==='boss'?'Boss':fight.rank==='elite'?'Elite':'Battle'),el('strong','','Turn '+fight.turn)),
-    rack,el('div','detail',detail));
+    rack,el('div','detail',detail || (plan.pendingBones ? 'Bones reinforcements · '+plan.pendingBones : '')));
   const board=el('section','combat-board '+(rolling?'rolling':'assigning'),party,tray,enemies,el('div','turnbar',primary,spells,advance));
-  return {board,intents};
+  return {board,intents,preview:plan};
 }
 
 function chooseFace(source:number, plan:Fight, ctx:ReturnType<typeof fightContext>) {
@@ -784,7 +789,7 @@ function render() {
       node.dataset.focus, node.querySelector<HTMLElement>('.face-face')!,
     ]));
     scene.update({
-      act:state.act,heroes:state.heroes,foes:battle?.foes??[],rolled:animated,selected:selected?.source??-1,
+      act:state.act,heroes:state.heroes,foes:combat?.preview.foes??[],formation:combat ? enemyOrder(combat.preview) : [],rolled:animated,selected:selected?.source??-1,
       target:selectedIntent,dead:battle?.team.map(hero=>hero.hp<=0)??[],
       dice:battle?state.heroes.flatMap((hero,i)=>{
         const anchor=anchors.get('die-'+i);

@@ -1,6 +1,6 @@
 import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
 import { health, maximum } from './equipment.ts';
-import { battleEnded, canEndTurn, combatDie, context, enemyPhase, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
+import { battleEnded, canEndTurn, combatDie, context, enemyPhase, hasEnemies, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
 import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
@@ -18,35 +18,24 @@ export function newRun(seed: string): Run {
   };
 }
 function refreshDraft(run: Run): void {
-  if (run.reward) {
-    const prior=run.reward.imprints;
-    const kept=prior.filter(id=>Object.hasOwn(imprintById,id));
-    if (kept.length!==prior.length) {
-      const available=IMPRINTS.map(imprint=>imprint.id).filter(id=>!kept.includes(id));
-      const draw=rng(run.seed+'/rebalanced-draft/'+run.act+'/'+run.room+'/'+run.rng);
-      run.reward.imprints=[...kept,...sample(available,prior.length-kept.length,draw)];
-    }
+  function refresh(prior: string[], pool: 'reward' | 'shop') {
+    const existing = (id: string) => Object.hasOwn(imprintById,id);
+    const missing = prior.filter(id => !existing(id)).length;
+    if (!missing) return prior;
+    const available = IMPRINTS.map(imprint => imprint.id).filter(id => !prior.includes(id));
+    const draw = rng(run.seed+'/source-draft/'+pool+'/'+run.act+'/'+run.room+'/'+run.rng);
+    const replacements = sample(available,missing,draw);
+    let next = 0;
+    return prior.map(id => existing(id) ? id : replacements[next++]);
   }
-  if (run.shop) run.shop.imprints=run.shop.imprints.filter(id=>Object.hasOwn(imprintById,id));
-}
-
-function repairZeroPipFaces(heroes: Hero[]) {
-  const shardLeft = imprintById['imprint-167']?.edits.find(edit => edit.slot === 0)?.face;
-  for (const hero of heroes) {
-    hero.faces = hero.faces.map((face,slot) => {
-      if (face.pips !== 0 || face.kind === 'blank' || face.kind === 'grant') return face;
-      // Shard Sigil was the only left-side zero-mana recipe in prior catalogues.
-      if (slot === 0 && face.kind === 'charge' && shardLeft) return {...shardLeft};
-      return {...face,pips:1};
-    });
-  }
+  if (run.reward) run.reward.imprints = refresh(run.reward.imprints,'reward');
+  if (run.shop) run.shop.imprints = refresh(run.shop.imprints,'shop');
 }
 
 export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
     if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
-    repairZeroPipFaces(value.heroes);
     const fight=value.phase==='fight' ? value.fight : null;
     if (fight) {
       const draft=planned(fight,fightContext(value));
@@ -147,7 +136,7 @@ function assess(run: Run, battle: NonNullable<Run['fight']>): boolean {
     run.phase = 'defeat';
     return true;
   }
-  if (!battle.foes.some(enemy => enemy.hp > 0)) {
+  if (!hasEnemies(battle)) {
     winFight(run,battle.rank);
     return true;
   }

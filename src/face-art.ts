@@ -20,7 +20,8 @@ export const effects: Record<Kind, { image: string; text: string }> = {
   stun: { image: 'hammer_crack', text: 'An enemy with no more HP than the user skips its action.' },
   undying: { image: 'ward', text: 'The target cannot fall below 1 HP this turn.' },
   taunt: { image: 'tower_shield', text: 'Redirect the chosen enemy’s damage and effects to the user.' },
-  grant: { image: 'sparkle', text: 'Give the listed keywords to all of the target’s faces this turn.' },
+  grant: { image: 'sparkle', text: 'Give the listed keywords to the target’s faces this turn.' },
+  keyword: { image: 'sparkle', text: 'Apply the indicated keyword effect to the target.' },
   blank: { image: 'blank', text: 'No action on this face.' },
 };
 
@@ -92,6 +93,9 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   enduring: { image: 'brick_wall', text: 'Keep the side’s keywords when it is replaced.' },
   armoured: { image: 'armor', text: 'Double pips while the user has Block.' },
   terminal: { image: 'skull', text: 'Double pips against targets at exactly 1 HP.' },
+  boned: { image: 'skull', text: 'Summon an enemy Bones when this face is used.' },
+  damageEffect: { image: 'sword', text: 'Deal damage to the target equal to the resolved pips.' },
+  shieldEffect: { image: 'shield', text: 'Give the target Block equal to the resolved pips.' },
 };
 
 const variants: Partial<Record<Kind, [Tag, string][]>> = {
@@ -104,9 +108,9 @@ const variants: Partial<Record<Kind, [Tag, string][]>> = {
 };
 
 export function faceArtwork(face: Face) {
-  const tags = [...new Set(face.tags)].sort();
+  const tags = [...new Set([...(face.tags ?? []),...(face.grants ?? [])])].sort();
   return {
-    image: variants[face.kind]?.find(([tag]) => tags.includes(tag))?.[1] ?? effects[face.kind].image,
+    image: (face.effects?.[0] && keywords[face.effects[0]].image) ?? variants[face.kind]?.find(([tag]) => tags.includes(tag))?.[1] ?? effects[face.kind].image,
     badges: tags.map(tag => keywords[tag].image),
   };
 }

@@ -5,13 +5,13 @@ conversion decisions. Neither the source text nor the source artwork is packaged
 """
 import argparse
 import csv
-import hashlib
+import io
 import json
 import re
 from collections import Counter
 from pathlib import Path
 
-from balance_imprints import MODEL, tune
+from imprint_source import catalogue, exclusion, mapping_markdown, verified_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 ADJECTIVES = "Ashen Brazen Cauterized Chiming Clouded Copper Deep Dusky Ember Gilded Glimmering Hollow Iron Knotted Lantern Lunar Misted Molten Moss Opal Oxblood Pearl Quiet Rain Rough Sable Salt Scorched Shard Shining Silver Slate Smoked Smoky Snow Softsplit Stillstone Storm Tarnished Thorn Tidal Umber Veiled Verdant Waking Woven".split()
@@ -50,8 +50,7 @@ KEYWORDS = {
     'regen':'selfHeal', 'reborn':'onRescue', 'enduring':'guardHigh', 'stasis':'guardHigh',
     'permanent':'growth', 'vitality':'guardHeal',
 }
-# The legacy parser still assigns historical recipe IDs. Source fidelity is
-# resolved independently so unlike keywords never collapse into one recipe.
+# Canonical source keywords mapped to Cinderbound's saved tag IDs.
 SOURCE_KEYWORDS = {
     'cantrip':'cantrip', 'selfshield':'selfBlock', 'cleave':'cleave', 'growth':'growth',
     'decay':'decay', 'ranged':'ranged', 'poison':'poison', 'managain':'charge',
@@ -66,19 +65,21 @@ SOURCE_KEYWORDS = {
     'trio':'trio', 'permaboost':'permaBoost', 'fierce':'fierce', 'inflictexert':'inflictExert',
     'selfcleanse':'selfCleanse', 'stasis':'stasis', 'inflictsingleuse':'inflictSingleUse',
     'singleuse':'once', 'hyperuse':'hyperUse', 'armoured':'armoured', 'enduring':'enduring',
-    'sticky':'lock', 'first':'first', 'terminal':'terminal',
+    'sticky':'lock', 'first':'first', 'terminal':'terminal', 'boned':'boned',
+    'shield':'shieldEffect', 'damage':'damageEffect',
 }
-BASE_KEYWORDS = {'shield':'block', 'damage':'hit'}
 
 SLOT_WORDS = {'left':0,'mid':1,'middle':1,'top':2,'bot':3,'bottom':3,'right':4,'rightmost':5}
 JOKES = set("void|bent spoon|bent fork|paper|card|grass|orbit|tin foil hat|name tag|toy sword".split('|'))
 
 def stable(value):
-    return int(hashlib.sha256(value.encode()).hexdigest()[:8], 16)
+    # Existing equipment generation uses the same stable key as earlier releases.
+    from hashlib import sha256
+    return int(sha256(value.encode()).hexdigest()[:8], 16)
 
 def name_for(index, kind):
     if kind == 'imprint':
-        return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + ['Stamp', 'Etching', 'Brand', 'Sigil', 'Engraving', 'Inscription'][index // len(ADJECTIVES)]
+        return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + ['Stamp', 'Etching', 'Brand', 'Sigil', 'Engraving', 'Inscription', 'Seal', 'Inset', 'Die', 'Mark', 'Cut', 'Tracing'][index // len(ADJECTIVES)]
     return ADJECTIVES[index % len(ADJECTIVES)] + ' ' + NOUNS[index // len(ADJECTIVES)]
 
 def face(kind, pips=0, tags=()):
@@ -103,7 +104,6 @@ def source_slots(text):
 HEALING_KINDS = {'heal', 'revive'}
 HEALING_TAGS = {'selfHeal', 'guardHeal', 'leech'}
 HEALING_WORDS = re.compile(r'\b(?:heal\w*|selfheal\w*|regen\w*|leech\w*|reborn|reviv\w*|resurrect\w*|resuscitat\w*|lifesteal)\b')
-SLOT_NAMES = ['left','middle','top','bottom','right','rightmost']
 
 
 def healing_text(text):
@@ -119,53 +119,6 @@ def healing_effect(effect):
         return True
     spell = effect.get('spell',{})
     return any(healing_face(entry) for entry in (effect.get('face',{}),spell.get('face',{}),spell.get('alt',{})))
-
-
-def imprint_face(text):
-    text = text.lower()
-    if not text or text in ('-', 'blank') or text.startswith('blank ('):
-        return 'blank', None, None, []
-    base_text = text.split('{')[0].replace('shield','block')
-    raw_keys = sorted(set(re.findall(r'[a-z]+', ' '.join(re.findall(r'\{([^}]+)\}',text)))))
-    amounts = re.findall(r'(?<!\w)(-?\d+)\b', base_text)
-    base = int(amounts[0]) if amounts else None
-    kind = find_kind(base_text,'boost')
-    keys = keywords(' '.join(raw_keys))
-    if ' to all ' in text or 'group' in text:
-        keys.append('group')
-    if ('damage' in base_text or 'slash' in base_text) and 'block' in base_text:
-        keys.append('selfBlock')
-    if kind in HEALING_KINDS or healing_text(text) or HEALING_TAGS.intersection(keys):
-        return 'healing', None, base, raw_keys
-    keys = sorted(set(keys))
-    if raw_keys and not keys:
-        keys = ['fresh']
-    return 'adapted', face(kind,base if base is not None else 1,keys),base,raw_keys
-
-
-def normalize_faces(slots):
-    """Scale each mechanical family monotonically so distinct source pips survive."""
-    families = {}
-    for slot in slots:
-        adapted = slot.get('face')
-        if adapted is not None:
-            key = (adapted['kind'],tuple(adapted.get('tags',[])))
-            families.setdefault(key,[]).append(adapted)
-    for (kind, tags), group in families.items():
-        values = sorted({entry['pips'] for entry in group})
-        grows = {'charged','armored','growth','spite'}
-        starts_at = 0 if values[0] == 0 and (set(tags) & grows or len(values)>1) else 1
-        modest = kind in ('charge','mark','poison','weak','boost') or bool({'cantrip','group','cleave','echo'}.intersection(tags))
-        cap = max(2 if modest else 4, starts_at+len(values)-1)
-        last = starts_at-1
-        normalized = {}
-        for i, value in enumerate(values):
-            scaled = (value + 1)//2 if modest and value>1 else value if value<=3 else (value+3)//2
-            remaining = len(values)-i-1
-            last = min(cap-remaining,max(last+1,scaled))
-            normalized[value]=last
-        for entry in group:
-            entry['pips']=normalized[entry['pips']]
 
 
 SPELLS = {
@@ -199,7 +152,7 @@ def gear_effect(name, text, tier):
     seed = stable(name)
     slot = slots[0] if slots else seed % 6
     kind = find_kind(low)
-    keys = keywords(low,original=True)
+    keys = [tag for tag in keywords(low,original=True) if tag not in ('shieldEffect','damageEffect','boned')]
     if name.lower().startswith('learn '):
         return adapt_spell(name.lower()[6:])
     if re.search(r'(?:gain|cop).*(?:effects?|items?)', low) and re.search(r'tier|inventory|other hero|equipped|item effects', low):
@@ -280,54 +233,8 @@ def gear_effect(name, text, tier):
     action_selector = {'kind':kind} if re.search(r'basic|shield|damage|heal|mana',low) else {}
     return [dict(op='face',slots=slots[:2] or [slot,(slot+3)%6],pip=1,**action_selector)], 'position and effect tuning'
 
-def build(reference):
-    imprints, equipment, audit, coverage, retired = [], [], [], [], []
-    recipes = {}
-    for line_number, line in enumerate((reference / 'Characters.md').read_text(encoding='utf-8-sig').splitlines(),1):
-        if line.startswith('## Extras'):
-            break
-        if not line.startswith('| **'):
-            continue
-        row = cols(line)
-        if len(row) < 9 or row[0] == '**Total**' or not re.fullmatch(r'\d+',row[1]):
-            continue
-        label = row[0].strip('*')
-        slot_records = []
-        for slot, text in enumerate(row[2:8]):
-            decision, adapted, raw_pips, raw_keywords = imprint_face(text)
-            record = dict(slot=slot,position=SLOT_NAMES[slot],sourcePips=raw_pips,sourceKeywords=raw_keywords,sourceFace=text,decision=decision)
-            if adapted:
-                record['face']=adapted
-                record['sourceKind']=adapted['kind']
-            if decision == 'healing':
-                retired.append(dict(source='Characters.md',line=line_number,hero=label,slot=SLOT_NAMES[slot],
-                    pips=raw_pips,keywords=raw_keywords,kind=find_kind(text.lower()),reason='combat healing'))
-            slot_records.append(record)
-        normalize_faces(slot_records)
-        candidates = [record for record in slot_records if record['decision']=='adapted']
-        for start in range(0,len(candidates),3):
-            subset = candidates[start:start+3]
-            edits = [dict(slot=record['slot'],face=record['face']) for record in subset]
-            key = json.dumps(edits,sort_keys=True)
-            recipe = recipes.get(key)
-            if recipe is None:
-                index = len(imprints)
-                chance = stable(key)%12
-                rarity = 'rare' if chance<2 else 'uncommon' if chance<6 else 'common'
-                recipe = dict(id=f'imprint-{index+1:03d}',name=name_for(index,'imprint'),rarity=rarity,edits=edits)
-                recipes[key] = recipe
-                imprints.append(recipe)
-                decision = 'adapted'
-            else:
-                decision = 'shared'
-            for record in subset:
-                record['decision']=decision
-                record['imprint']=recipe['id']
-            audit.append(['Characters.md',line_number,recipe['id'],decision,
-                'slots: '+', '.join(record['position'] for record in subset)])
-        if not candidates:
-            audit.append(['Characters.md',line_number,'','excluded','blank, unset, or combat healing faces'])
-        coverage.append(dict(hero=label,line=line_number,slots=slot_records))
+def build_equipment(reference):
+    equipment, audit, retired = [], [], []
     gear_count = 0
     for line_number,line in enumerate((reference / 'Items.md').read_text(encoding='utf-8-sig').splitlines(),1):
         if not line.startswith('| '):
@@ -369,160 +276,54 @@ def build(reference):
             if 'heal' in template.lower() or template=='brew_group':
                 retired.append(dict(source='Analysis.md',line=index+1,monster=fields[0],slot=slot+1,
                     template=template,pips=int(pips) if pips.isdigit() else None,reason='combat healing'))
-    assert len(coverage) == 128, len(coverage)
+
     assert sum(row[0]=='Items.md' for row in audit) == 470, Counter(row[0] for row in audit)
-    return imprints,equipment,audit,coverage,retired
-
-def source_face(record):
-    original = record['sourceFace'].lower()
-    keys = record['sourceKeywords']
-    if 'doubles stored mana' in original:
-        # The reference describes this keyword inline, outside the usual braces.
-        keys = sorted(set(keys) | {'charged'})
-        record['sourceKeywords'] = keys
-    unknown = set(keys) - SOURCE_KEYWORDS.keys() - BASE_KEYWORDS.keys()
-    assert not unknown, (record, unknown)
-    tags = [SOURCE_KEYWORDS[key] for key in keys if key in SOURCE_KEYWORDS]
-    if ' to all ' in original:
-        tags.append('group')
-    if 'to all heroes and monsters' in original:
-        tags.append('everyone')
-    kind = record['sourceKind']
-    if original.startswith('blank'):
-        kind = 'blank'
-    elif original.startswith('kill a monster'):
-        kind = 'kill'
-    elif original.startswith('stun an enemy'):
-        kind = 'stun'
-    elif original.startswith('give a hero undying'):
-        kind = 'undying'
-    elif original.startswith('give a hero keyword'):
-        kind = 'grant'
-    elif original.startswith('redirect all damage'):
-        kind = 'taunt'
-    elif original.startswith('target enemy: pure keyword'):
-        kind = 'poison' if 'poison' in keys else kind
-    elif original.startswith('target ally: pure keyword'):
-        kind = 'cleanse' if 'cleanse' in keys else kind
-    for key in ('poison','cleanse'):
-        if kind == key:
-            tags = [tag for tag in tags if tag != key]
-    for key, base in BASE_KEYWORDS.items():
-        if key in keys:
-            kind = base
-    pips = record['sourcePips']
-    if pips is None:
-        # Some reference faces put the pip count inside or after the keyword braces.
-        values = re.findall(r'(?<!\w)\d+\b', original)
-        pips = int(values[0]) if values else 1
-        if values:
-            record['sourcePips'] = pips
-    if kind in ('blank', 'grant'):
-        pips = 0
-    return face(kind,pips,sorted(tags))
+    return equipment,audit,retired
 
 
-def tune_imprints(imprints,audit,coverage):
-    balanced, archived, seen, balance_by_id = [], {}, {}, {}
-    by_id = {item['id']:item for item in imprints}
-    groups = {}
-    for hero in coverage:
-        for record in hero['slots']:
-            if item_id := record.get('imprint'):
-                groups.setdefault((hero['line'],item_id),[]).append(record)
-    self_kill_ids = {
-        record['imprint'] for hero in coverage for record in hero['slots']
-        if 'imprint' in record and {'death','guilt'}.intersection(record['sourceKeywords'])
-    }
-    recoil_ids = {
-        entry['id'] for entry in imprints
-        if any('reckless' in edit['face'].get('tags',[]) for edit in entry['edits'])
-    }
-    recoil_ids.update(
-        record['imprint'] for hero in coverage for record in hero['slots']
-        if 'imprint' in record and 'self-damage' in record['sourceFace'].lower()
-    )
-    by_line = {hero['line']:hero['hero'] for hero in coverage}
-    variants = Counter()
-    for row in audit:
-        item_id = row[2]
-        if row[0] != 'Characters.md' or not item_id:
-            continue
-        entry = by_id[item_id]
-        records = groups[row[1],item_id]
-        if item_id in self_kill_ids or item_id in recoil_ids:
-            reason = 'Self-kill (source Death or Guilt)' if item_id in self_kill_ids else 'Pain or self-damage'
-            removed = archived.setdefault(item_id,dict(imprint=entry,reason=reason,sourceFaces=[]))
-            for record in records:
-                record['retiredImprint'] = record.pop('imprint')
-                record['decision'] = 'self-kill' if item_id in self_kill_ids else 'pain'
-                removed['sourceFaces'].append(dict(hero=by_line[row[1]],line=row[1],slot=record['position'],
-                    pips=record['sourcePips'],keywords=record['sourceKeywords'],
-                    **({'effect':'selfDamage'} if 'self-damage' in record['sourceFace'].lower() else {})))
-            row[2:]=['','excluded','retired: '+reason+' ('+item_id+')']
-            continue
+def lines_json(records):
+    return '[\n'+',\n'.join('  '+json.dumps(record,ensure_ascii=True) for record in records)+'\n]\n'
 
-        source = []
-        playable = []
-        for record in records:
-            original = source_face(record)
-            if original['kind'] == 'blank':
-                # Keep the source slot in the audit without overwriting a usable face with a blank.
-                record.update(decision='blank',sourceKind='blank',face=original)
-                del record['imprint']
-            else:
-                playable.append(record)
-                source.append(dict(slot=record['slot'],face=original))
-        if not playable:
-            row[2:]=['','excluded','blank source faces']
-            continue
-        edits, balance = tune(source)
-        key = json.dumps(edits,sort_keys=True)
-        recipe = seen.get(key)
-        disposition = 'shared'
-        if recipe is None:
-            variants[item_id] += 1
-            variant = variants[item_id]
-            new_id = item_id if variant == 1 else f'{item_id}-{variant}'
-            name = entry['name'] if variant == 1 else f"{entry['name']} {('II','III','IV','V')[variant-2]}"
-            recipe = {**entry,'id':new_id,'name':name,'edits':edits}
-            seen[key] = recipe
-            balanced.append(recipe)
-            balance_by_id[new_id] = balance
-            disposition = 'adapted'
-        row[2:] = [recipe['id'],disposition,'slots: '+', '.join(record['position'] for record in playable)]
-        for record, edit, original in zip(playable,recipe['edits'],source):
-            record.update(decision=disposition,imprint=recipe['id'],face=edit['face'],sourceKind=original['face']['kind'],keywordAudit={
-                key:edit['face']['kind'] if key in BASE_KEYWORDS or key == edit['face']['kind'] else SOURCE_KEYWORDS[key]
-                for key in record['sourceKeywords']
-            })
-            assert edit['slot'] == record['slot'] and edit['face']['kind'] == original['face']['kind']
 
-    removed_recoil=[entry for item_id,entry in archived.items() if item_id in recoil_ids]
-    removed_self_kill=[entry for item_id,entry in archived.items() if item_id in self_kill_ids]
-    return balanced, removed_recoil, removed_self_kill, balance_by_id
+def audit_csv(records):
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['reference','line','prototype_id','decision','adaptation'])
+    writer.writerows(records)
+    return output.getvalue()
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('reference', type=Path, help='Local directory containing Items.md and Characters.md')
+    parser.add_argument('reference', type=Path, help='Local SnD Analysis directory')
+    parser.add_argument('source', type=Path, help='Local SnD Reference directory')
+    parser.add_argument('--check', action='store_true', help='Verify tracked output without changing files')
     args = parser.parse_args()
-    imprints,equipment,audit,coverage,retired = build(args.reference)
-    imprints, removed_pain, removed_self_kill, budget_audit = tune_imprints(imprints,audit,coverage)
-    for name,records in [('imprints',imprints),('equipment',equipment)]:
-        data = '\n'.join('  '+json.dumps(record, ensure_ascii=True) for record in records)
-        (ROOT/'src'/f'{name}.json').write_text('[\n'+',\n'.join(data.splitlines())+'\n]\n',encoding='utf-8')
-    with (ROOT/'catalogue-audit.csv').open('w',encoding='utf-8',newline='') as output:
-        writer = csv.writer(output)
-        writer.writerow(['reference','line','prototype_id','decision','adaptation'])
-        writer.writerows(audit)
-    for hero in coverage:
-        for record in hero['slots']:
-            del record['sourceFace']
-    for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired),('retired-pain-imprints.json',removed_pain),('retired-self-kill-imprints.json',removed_self_kill),('imprint-budgets.json',budget_audit)]:
-        (ROOT/'catalogue'/filename).write_text(json.dumps(records,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
-    outside=[item_id for item_id,score in budget_audit.items()
-        if abs(score['value']-score['target']) > MODEL['maximumBudgetDeviation']]
-    print(f'{len(removed_pain)} Pain or self-damage recipes archived; {len(removed_self_kill)} Death or Guilt recipes archived')
-    print(f'{len(outside)} recipes outside the slot budget tolerance')
-    print(f'{len(imprints)} imprints, {len(equipment)} equipment definitions, {sum(r[3]=="excluded" for r in audit)} exclusions')
+    coverage = verified_inventory(args.reference,args.source)
+    previous = {entry['id']:entry for entry in json.loads((ROOT/'src/imprints.json').read_text(encoding='utf8'))}
+    old_coverage = json.loads((ROOT/'catalogue/imprint-coverage.json').read_text(encoding='utf8'))
+    imprints,mapping,archived,audit = catalogue(coverage,SOURCE_KEYWORDS,old_coverage,previous,name_for)
+    equipment,gear_audit,retired = build_equipment(args.reference)
+    source_healing = [
+        dict(source='Characters.md',line=hero['line'],hero=hero['hero'],slot=slot['position'],pips=slot['sourcePips'],
+             keywords=slot['sourceKeywords']+slot['grants'],kind=slot['action'],reason='combat healing')
+        for hero in coverage for slot in hero['slots']
+        if set(exclusion(slot)) & {'Heal','Heal and Shield','Revive','Self Heal','Regen','Leech','Reborn'}
+    ]
+    outputs = {
+        'src/imprints.json': lines_json(imprints),
+        'src/equipment.json': lines_json(equipment),
+        'catalogue-audit.csv': audit_csv(sorted(audit,key=lambda row:row[1])+gear_audit),
+        'catalogue/imprint-mapping.md': mapping_markdown(mapping,archived),
+    }
+    for name,records in [('imprint-coverage',coverage),('retired-imprint-chunks',archived),
+                         ('source-healing',source_healing+retired)]:
+        outputs[f'catalogue/{name}.json'] = json.dumps(records,ensure_ascii=True,indent=2)+'\n'
+    for name,content in outputs.items():
+        path = ROOT/name
+        if args.check:
+            assert path.read_text(encoding='utf8') == content.replace('\r\n','\n'), name
+        else:
+            path.write_text(content,encoding='utf8',newline='')
+    print(f'{len(coverage)*6} source slots checked, {len(imprints)} imprints, {len(archived)} archived pairs')
+    print('Verified the catalogue against Characters.md and DiceFaces.md')

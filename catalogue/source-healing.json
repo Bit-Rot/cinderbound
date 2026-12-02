@@ -48,7 +48,7 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -58,7 +58,7 @@
     "slot": "left",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -68,10 +68,10 @@
     "slot": "right",
     "pips": null,
     "keywords": [
-      "selfheal",
-      "selfshield"
+      "selfHeal",
+      "selfShield"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -81,7 +81,7 @@
     "slot": "top",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -91,7 +91,7 @@
     "slot": "bottom",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -101,7 +101,7 @@
     "slot": "top",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -111,7 +111,7 @@
     "slot": "bottom",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -129,7 +129,7 @@
     "line": 182,
     "hero": "Valkyrie",
     "slot": "rightmost",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -213,7 +213,7 @@
     "slot": "right",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -261,9 +261,9 @@
     "slot": "left",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -273,7 +273,7 @@
     "slot": "middle",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -285,7 +285,7 @@
     "slot": "top",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -297,7 +297,7 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -309,7 +309,7 @@
     "slot": "top",
     "pips": 5,
     "keywords": [
-      "singleuse"
+      "singleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -321,7 +321,7 @@
     "slot": "bottom",
     "pips": 5,
     "keywords": [
-      "singleuse"
+      "singleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -429,7 +429,7 @@
     "slot": "top",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -441,7 +441,7 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -473,9 +473,9 @@
     "slot": "top",
     "pips": 2,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -485,9 +485,9 @@
     "slot": "bottom",
     "pips": 2,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -507,9 +507,9 @@
     "slot": "left",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -519,10 +519,10 @@
     "slot": "top",
     "pips": null,
     "keywords": [
-      "selfheal",
-      "selfshield"
+      "selfHeal",
+      "selfShield"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -532,10 +532,10 @@
     "slot": "bottom",
     "pips": null,
     "keywords": [
-      "selfheal",
-      "selfshield"
+      "selfHeal",
+      "selfShield"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -545,9 +545,9 @@
     "slot": "right",
     "pips": null,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -557,9 +557,9 @@
     "slot": "rightmost",
     "pips": null,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -569,7 +569,7 @@
     "slot": "left",
     "pips": 2,
     "keywords": [
-      "doubleuse"
+      "doubleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -581,7 +581,7 @@
     "slot": "middle",
     "pips": 2,
     "keywords": [
-      "doubleuse"
+      "doubleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -591,7 +591,7 @@
     "line": 209,
     "hero": "Disciple",
     "slot": "right",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -603,7 +603,7 @@
     "slot": "top",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -615,7 +615,7 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -651,7 +651,7 @@
     "slot": "middle",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -687,7 +687,7 @@
     "slot": "right",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -709,9 +709,9 @@
     "slot": "middle",
     "pips": 3,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -741,9 +741,9 @@
     "slot": "right",
     "pips": 3,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -777,7 +777,7 @@
     "slot": "top",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -789,7 +789,7 @@
     "slot": "bottom",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -835,7 +835,7 @@
     "slot": "right",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -883,9 +883,9 @@
     "slot": "left",
     "pips": 4,
     "keywords": [
-      "selfheal"
+      "selfHeal"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -895,10 +895,10 @@
     "slot": "middle",
     "pips": null,
     "keywords": [
-      "selfheal",
-      "selfshield"
+      "selfHeal",
+      "selfShield"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -908,7 +908,7 @@
     "slot": "left",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -920,7 +920,7 @@
     "slot": "middle",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -932,7 +932,7 @@
     "slot": "top",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -942,7 +942,7 @@
     "slot": "bottom",
     "pips": 3,
     "keywords": [],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -952,7 +952,7 @@
     "slot": "right",
     "pips": 3,
     "keywords": [
-      "doubleuse"
+      "doubleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -964,7 +964,7 @@
     "slot": "rightmost",
     "pips": 3,
     "keywords": [
-      "doubleuse"
+      "doubleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -976,9 +976,9 @@
     "slot": "left",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -988,9 +988,9 @@
     "slot": "middle",
     "pips": 2,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
-    "kind": "heal",
+    "kind": "healAndShield",
     "reason": "combat healing"
   },
   {
@@ -998,9 +998,9 @@
     "line": 234,
     "hero": "Prodigy",
     "slot": "left",
-    "pips": null,
+    "pips": 1,
     "keywords": [
-      "managain"
+      "manaGain"
     ],
     "kind": "revive",
     "reason": "combat healing"
@@ -1012,10 +1012,10 @@
     "slot": "top",
     "pips": 1,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1025,10 +1025,10 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1036,7 +1036,7 @@
     "line": 249,
     "hero": "Myco",
     "slot": "rightmost",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1048,10 +1048,10 @@
     "slot": "top",
     "pips": 2,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1061,10 +1061,10 @@
     "slot": "bottom",
     "pips": 2,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1074,10 +1074,10 @@
     "slot": "left",
     "pips": 3,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1087,7 +1087,7 @@
     "slot": "rightmost",
     "pips": 10,
     "keywords": [
-      "singleuse"
+      "singleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -1099,10 +1099,10 @@
     "slot": "middle",
     "pips": 3,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1122,7 +1122,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "left",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1132,7 +1132,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "middle",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1142,7 +1142,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "top",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1152,7 +1152,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "bottom",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1162,7 +1162,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "right",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1172,7 +1172,7 @@
     "line": 278,
     "hero": "Spade",
     "slot": "rightmost",
-    "pips": null,
+    "pips": 1,
     "keywords": [],
     "kind": "revive",
     "reason": "combat healing"
@@ -1184,7 +1184,7 @@
     "slot": "bottom",
     "pips": 1,
     "keywords": [
-      "singleuse"
+      "singleUse"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -1196,10 +1196,10 @@
     "slot": "right",
     "pips": 1,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1209,10 +1209,10 @@
     "slot": "top",
     "pips": null,
     "keywords": [
-      "selfheal",
-      "selfshield"
+      "selfHeal",
+      "selfShield"
     ],
-    "kind": "hit",
+    "kind": "grant",
     "reason": "combat healing"
   },
   {
@@ -1295,7 +1295,7 @@
     "pips": 1,
     "keywords": [
       "boost",
-      "inflictpain"
+      "inflictPain"
     ],
     "kind": "heal",
     "reason": "combat healing"
@@ -1307,10 +1307,10 @@
     "slot": "left",
     "pips": 1,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {
@@ -1320,10 +1320,10 @@
     "slot": "middle",
     "pips": 1,
     "keywords": [
-      "selfheal",
-      "singleuse"
+      "selfHeal",
+      "singleUse"
     ],
-    "kind": "hit",
+    "kind": "damage",
     "reason": "combat healing"
   },
   {

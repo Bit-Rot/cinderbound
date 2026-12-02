@@ -11,7 +11,7 @@ function scoreFace(face: Face): number {
   const factor = {
     hit:1.5,block:.74,charge:1.35,mark:.76,poison:1.75,weak:1,
     boost:1.2,refresh:3.8,cleanse:.5,redirect:1.1,dodge:2.2,reroll:1.05,
-    kill:.9,stun:2.5,undying:2.2,taunt:1.1,grant:1,blank:0,
+    kill:.9,stun:2.5,undying:2.2,taunt:1.1,grant:1,keyword:1,blank:0,
   }[face.kind];
   return factor * face.pips + (face.tags?.length ?? 0)*.35 +
     (face.tags?.includes('group') || face.tags?.includes('cleave') ? 1 : 0);

@@ -1,14 +1,17 @@
-export const kinds = ['hit', 'block', 'charge', 'mark', 'poison', 'weak', 'boost', 'refresh', 'cleanse', 'redirect', 'dodge', 'reroll', 'kill', 'stun', 'undying', 'taunt', 'grant', 'blank'] as const;
+export const kinds = ['hit', 'block', 'charge', 'mark', 'poison', 'weak', 'boost', 'refresh', 'cleanse', 'redirect', 'dodge', 'reroll', 'kill', 'stun', 'undying', 'taunt', 'grant', 'keyword', 'blank'] as const;
 export type Kind = typeof kinds[number];
 
 export const tags = ['cantrip', 'selfBlock', 'cleave', 'group', 'growth', 'decay', 'opening', 'finish', 'full', 'wounded', 'follow', 'pair', 'charged', 'armored', 'reckless', 'exert', 'once', 'echo', 'execute', 'poison', 'weak', 'mark', 'charge', 'cleanse', 'pierce', 'retaliate', 'channel', 'heavy', 'light', 'stagger', 'fresh', 'lock', 'guardHigh', 'spite', 'onRescue', 'dual',
   'ranged', 'chain', 'inspired', 'focus', 'trio', 'copycat', 'copyPips', 'duplicate',
   'doubleUse', 'quadUse', 'hyperUse', 'rampage', 'era', 'defy', 'plague', 'smith',
   'permaBoost', 'fierce', 'selfCleanse', 'stasis', 'descend', 'first', 'shifter',
-  'inflictPain', 'inflictExert', 'inflictSingleUse', 'armoured', 'terminal', 'everyone', 'enduring', 'mandatory',
+  'inflictPain', 'inflictExert', 'inflictSingleUse', 'armoured', 'terminal', 'everyone', 'enduring', 'mandatory', 'boned', 'damageEffect', 'shieldEffect',
 ] as const;
 export type Tag = typeof tags[number];
-export type Face = { kind: Kind; pips: number; tags?: Tag[] };
+export type Face = {
+  kind: Kind; pips: number; tags?: Tag[];
+  grants?: Tag[]; effects?: Tag[]; target?: 'ally' | 'enemy';
+};
 export type Rarity = 'common' | 'uncommon' | 'rare';
 export type Rank = 'normal' | 'elite' | 'boss';
 
@@ -34,11 +37,11 @@ export type EnemyFace = {
 };
 export type EnemyDie = [EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace];
 export type Enemy = Unit & {
-  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[]; backRow?: boolean; exerted?: boolean;
+  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[]; backRow?: boolean; exerted?: boolean; summoned?: boolean;
 };
 export type EnemyIntent = {
   targets: number[]; value: number; redirected: boolean;
-  state: 'attack' | 'blank' | 'down' | 'staggered' | 'no-target';
+  state: 'attack' | 'blank' | 'down' | 'staggered' | 'no-target' | 'pending';
 };
 export type RoomType = Rank | 'camp' | 'event' | 'shop';
 export type Room = { id: string; floor: number; lane: number; type: RoomType; next: string[]; content: number };
@@ -53,6 +56,7 @@ export type Fight = {
   duplicated?: Face;
   extraRerolls?: number;
   rollAttempts?: number;
+  pendingBones?: number;
 };
 export type Move = { source: number; target: number; spell?: string; alt?: boolean };
 export type Reward = { imprints: string[]; item: string | null };

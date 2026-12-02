@@ -1,6 +1,6 @@
 import { el } from './dom.ts';
 import { artworkUrl, effects, faceArtwork, keywords } from './face-art.ts';
-import { facePips, faceText, kindName, slotNames, tagName } from './labels.ts';
+import { faceActionName, facePips, faceText, slotNames, tagName } from './labels.ts';
 import type { Face, Tag } from './types.ts';
 
 export const netOrder = [2, 0, 1, 4, 5, 3];
@@ -58,11 +58,11 @@ const enemyKeywordText: Partial<Record<Tag,string>> = {
 function description(face: Face, enemy = false) {
   const value = facePips(face);
   return [
-    el('strong','face-description-title',kindName[face.kind] + (value ? ' ' + value : '')),
+    el('strong','face-description-title',faceActionName(face) + (value ? ' ' + value : '')),
     el('p','face-description-base',enemy && face.kind==='hit'
       ? 'Damage the targeted heroes. Block absorbs damage before HP is lost.'
       : effects[face.kind].text),
-    ...[...new Set(face.tags)].map(tag => el('div','face-keyword-description',
+    ...[...new Set([...(face.tags ?? []),...(face.effects ?? []),...(face.grants ?? [])])].map(tag => el('div','face-keyword-description',
       image(keywords[tag].image,'keyword-image'),
       el('div','',el('strong','',tagName[tag]),el('p','',enemy ? enemyKeywordText[tag] ?? keywords[tag].text : keywords[tag].text)))),
   ];

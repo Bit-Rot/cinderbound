@@ -1,218 +1,388 @@
 reference,line,prototype_id,decision,adaptation
-Characters.md,72,imprint-001,adapted,"slots: left, middle, top"
-Characters.md,72,imprint-002,adapted,"slots: bottom, right, rightmost"
-Characters.md,73,imprint-003,adapted,"slots: left, middle, top"
-Characters.md,73,imprint-004,adapted,"slots: bottom, right, rightmost"
-Characters.md,74,imprint-005,adapted,"slots: left, middle"
-Characters.md,75,,excluded,retired: Pain or self-damage (imprint-006)
-Characters.md,75,imprint-007,adapted,"slots: bottom, right"
-Characters.md,76,,excluded,retired: Self-kill (source Death or Guilt) (imprint-008)
-Characters.md,76,,excluded,retired: Self-kill (source Death or Guilt) (imprint-009)
-Characters.md,82,,excluded,retired: Pain or self-damage (imprint-010)
-Characters.md,82,,excluded,retired: Pain or self-damage (imprint-011)
-Characters.md,83,imprint-012,adapted,"slots: left, middle, top"
-Characters.md,83,imprint-013,adapted,"slots: bottom, right"
-Characters.md,84,imprint-014,adapted,"slots: left, middle, top"
-Characters.md,84,imprint-015,adapted,"slots: bottom, right, rightmost"
-Characters.md,85,imprint-016,adapted,"slots: left, middle, top"
-Characters.md,85,imprint-017,adapted,"slots: bottom, right"
-Characters.md,86,imprint-001,shared,"slots: left, middle, top"
-Characters.md,86,imprint-002,shared,"slots: bottom, right, rightmost"
-Characters.md,87,imprint-020,adapted,"slots: left, middle, top"
-Characters.md,87,imprint-021,adapted,"slots: bottom, right"
-Characters.md,88,imprint-022,adapted,"slots: left, middle, top"
-Characters.md,88,imprint-023,adapted,slots: bottom
-Characters.md,89,imprint-024,adapted,"slots: left, middle, top"
-Characters.md,89,imprint-025,adapted,"slots: bottom, right"
-Characters.md,95,,excluded,retired: Self-kill (source Death or Guilt) (imprint-026)
-Characters.md,95,,excluded,retired: Pain or self-damage (imprint-027)
-Characters.md,96,imprint-028,adapted,"slots: left, middle, top"
-Characters.md,96,imprint-029,adapted,"slots: bottom, right"
-Characters.md,97,imprint-030,adapted,"slots: left, middle, top"
-Characters.md,97,imprint-031,adapted,"slots: bottom, right, rightmost"
-Characters.md,98,imprint-032,adapted,"slots: left, middle, top"
-Characters.md,98,imprint-033,adapted,"slots: bottom, right"
-Characters.md,99,imprint-001,shared,"slots: left, middle, top"
-Characters.md,99,imprint-002,shared,"slots: bottom, right, rightmost"
-Characters.md,100,imprint-036,adapted,"slots: left, middle, top"
-Characters.md,100,imprint-013,shared,"slots: bottom, right"
-Characters.md,101,imprint-038,adapted,"slots: top, right, rightmost"
-Characters.md,102,imprint-039,adapted,"slots: left, middle, top"
-Characters.md,102,imprint-040,adapted,"slots: bottom, right"
-Characters.md,103,imprint-041,adapted,"slots: left, middle, top"
-Characters.md,103,imprint-042,adapted,"slots: bottom, right"
-Characters.md,113,imprint-043,adapted,"slots: left, middle, right"
-Characters.md,114,imprint-044,adapted,"slots: left, middle"
-Characters.md,115,imprint-045,adapted,"slots: left, middle, top"
-Characters.md,115,imprint-046,adapted,"slots: bottom, right"
-Characters.md,116,imprint-047,adapted,"slots: middle, top, bottom"
-Characters.md,116,imprint-048,adapted,"slots: right, rightmost"
-Characters.md,117,,excluded,retired: Pain or self-damage (imprint-049)
-Characters.md,117,,excluded,retired: Pain or self-damage (imprint-050)
-Characters.md,123,imprint-051,adapted,"slots: left, middle, top"
-Characters.md,123,imprint-052,adapted,"slots: right, rightmost"
-Characters.md,124,imprint-053,adapted,"slots: left, middle, right"
-Characters.md,125,imprint-054,adapted,"slots: left, middle, top"
-Characters.md,125,imprint-055,adapted,"slots: bottom, right"
-Characters.md,126,imprint-056,adapted,"slots: left, middle, top"
-Characters.md,126,imprint-057,adapted,"slots: bottom, right, rightmost"
-Characters.md,127,imprint-058,adapted,"slots: left, middle, top"
-Characters.md,127,imprint-059,adapted,"slots: bottom, right"
-Characters.md,128,imprint-060,adapted,"slots: left, middle, top"
-Characters.md,128,imprint-061,adapted,"slots: bottom, right, rightmost"
-Characters.md,129,imprint-062,adapted,"slots: left, middle, top"
-Characters.md,129,imprint-063,adapted,"slots: bottom, right"
-Characters.md,130,imprint-064,adapted,"slots: left, middle, top"
-Characters.md,130,,excluded,retired: Pain or self-damage (imprint-065)
-Characters.md,136,imprint-001,shared,"slots: left, middle, top"
-Characters.md,136,imprint-067,adapted,"slots: bottom, right, rightmost"
-Characters.md,137,imprint-068,adapted,"slots: left, middle, top"
-Characters.md,137,imprint-069,adapted,"slots: bottom, right"
-Characters.md,138,,excluded,retired: Pain or self-damage (imprint-070)
-Characters.md,138,imprint-071,adapted,"slots: bottom, right, rightmost"
-Characters.md,139,imprint-072,adapted,"slots: left, middle, top"
-Characters.md,139,imprint-073,adapted,"slots: bottom, right"
-Characters.md,140,imprint-074,adapted,"slots: left, middle, top"
-Characters.md,140,imprint-075,adapted,"slots: bottom, right"
-Characters.md,141,imprint-076,adapted,"slots: left, top, bottom"
-Characters.md,142,,excluded,retired: Self-kill (source Death or Guilt) (imprint-077)
-Characters.md,142,imprint-078,adapted,"slots: bottom, right, rightmost"
-Characters.md,143,imprint-079,adapted,"slots: left, middle, top"
-Characters.md,143,imprint-007,shared,"slots: bottom, right"
-Characters.md,144,imprint-081,adapted,"slots: left, middle, top"
-Characters.md,144,imprint-082,adapted,"slots: bottom, right"
-Characters.md,154,imprint-083,adapted,"slots: left, middle, top"
-Characters.md,154,imprint-007,shared,"slots: bottom, right"
-Characters.md,155,imprint-085,adapted,"slots: left, middle, top"
-Characters.md,155,imprint-086,adapted,slots: bottom
-Characters.md,156,imprint-087,adapted,"slots: left, middle, top"
-Characters.md,156,imprint-088,adapted,"slots: bottom, right, rightmost"
-Characters.md,157,imprint-089,adapted,"slots: left, middle, top"
-Characters.md,157,imprint-090,adapted,"slots: right, rightmost"
-Characters.md,158,imprint-091,adapted,"slots: left, middle, top"
-Characters.md,158,imprint-092,adapted,"slots: bottom, right"
-Characters.md,164,imprint-093,adapted,"slots: left, middle, top"
-Characters.md,164,imprint-094,adapted,slots: bottom
-Characters.md,165,imprint-095,adapted,"slots: left, middle, top"
-Characters.md,165,imprint-096,adapted,"slots: bottom, right, rightmost"
-Characters.md,166,imprint-097,adapted,"slots: left, middle, top"
-Characters.md,166,imprint-098,adapted,"slots: bottom, right"
-Characters.md,167,imprint-099,adapted,"slots: middle, top, bottom"
-Characters.md,168,imprint-100,adapted,"slots: left, middle, top"
-Characters.md,168,imprint-101,adapted,slots: bottom
-Characters.md,169,imprint-102,adapted,"slots: left, middle, top"
-Characters.md,169,imprint-103,adapted,"slots: bottom, right, rightmost"
-Characters.md,170,imprint-104,adapted,"slots: left, middle, top"
-Characters.md,170,imprint-105,adapted,"slots: bottom, right"
-Characters.md,171,imprint-083,shared,"slots: left, middle, top"
-Characters.md,171,imprint-002,shared,"slots: bottom, right, rightmost"
-Characters.md,177,imprint-108,adapted,"slots: left, middle, top"
-Characters.md,177,imprint-109,adapted,slots: bottom
-Characters.md,178,imprint-110,adapted,"slots: left, middle, right"
-Characters.md,178,imprint-111,adapted,slots: rightmost
-Characters.md,179,imprint-112,adapted,"slots: left, middle"
-Characters.md,180,imprint-113,adapted,"slots: left, middle, top"
-Characters.md,180,imprint-114,adapted,"slots: bottom, right, rightmost"
-Characters.md,181,imprint-115,adapted,"slots: left, middle, top"
-Characters.md,181,imprint-116,adapted,"slots: bottom, right"
-Characters.md,182,imprint-117,adapted,"slots: left, middle, top"
-Characters.md,182,imprint-118,adapted,slots: bottom
-Characters.md,183,imprint-119,adapted,"slots: left, middle, top"
-Characters.md,183,imprint-120,adapted,"slots: bottom, right, rightmost"
-Characters.md,193,imprint-121,adapted,"slots: left, middle"
-Characters.md,194,imprint-122,adapted,slots: left
-Characters.md,195,imprint-123,adapted,"slots: middle, right, rightmost"
-Characters.md,196,imprint-124,adapted,slots: right
-Characters.md,197,imprint-125,adapted,"slots: left, middle, right"
-Characters.md,203,imprint-126,adapted,"slots: left, middle, top"
-Characters.md,203,imprint-127,adapted,slots: bottom
-Characters.md,204,imprint-128,adapted,"slots: left, middle, right"
-Characters.md,204,imprint-129,adapted,slots: rightmost
-Characters.md,205,imprint-130,adapted,slots: middle
-Characters.md,206,,excluded,"blank, unset, or combat healing faces"
-Characters.md,207,imprint-121,shared,"slots: left, middle"
-Characters.md,208,imprint-132,adapted,slots: middle
-Characters.md,209,imprint-133,adapted,"slots: top, bottom"
-Characters.md,210,imprint-134,adapted,"slots: left, middle"
-Characters.md,216,imprint-135,adapted,slots: left
-Characters.md,217,,excluded,retired: Pain or self-damage (imprint-136)
-Characters.md,218,,excluded,"blank, unset, or combat healing faces"
-Characters.md,219,imprint-137,adapted,"slots: top, bottom"
-Characters.md,220,imprint-138,adapted,"slots: left, bottom"
-Characters.md,221,imprint-139,adapted,"slots: top, bottom, right"
-Characters.md,222,,excluded,"blank, unset, or combat healing faces"
-Characters.md,223,imprint-140,adapted,"slots: top, bottom, right"
-Characters.md,233,imprint-141,adapted,"slots: left, middle, top"
-Characters.md,233,imprint-127,shared,slots: bottom
-Characters.md,234,imprint-142,adapted,"slots: middle, top, bottom"
-Characters.md,234,,excluded,retired: Pain or self-damage (imprint-143)
-Characters.md,235,,excluded,retired: Pain or self-damage (imprint-144)
-Characters.md,235,,excluded,retired: Pain or self-damage (imprint-145)
-Characters.md,236,imprint-146,adapted,"slots: left, middle, right"
-Characters.md,237,imprint-147,adapted,"slots: left, middle, top"
-Characters.md,237,imprint-148,adapted,"slots: bottom, right"
-Characters.md,238,,excluded,retired: Pain or self-damage (imprint-149)
-Characters.md,238,,excluded,retired: Pain or self-damage (imprint-150)
-Characters.md,244,imprint-151,adapted,"slots: left, middle, top"
-Characters.md,244,imprint-152,adapted,"slots: bottom, right"
-Characters.md,245,imprint-153,adapted,"slots: left, middle, right"
-Characters.md,246,imprint-154,adapted,"slots: left, middle, top"
-Characters.md,246,imprint-155,adapted,"slots: bottom, right, rightmost"
-Characters.md,247,imprint-156,adapted,"slots: left, middle, top"
-Characters.md,247,imprint-157,adapted,"slots: bottom, right"
-Characters.md,248,imprint-158,adapted,"slots: left, middle, top"
-Characters.md,248,imprint-159,adapted,"slots: bottom, right"
-Characters.md,249,imprint-160,adapted,"slots: left, middle, top"
-Characters.md,249,imprint-161,adapted,"slots: bottom, right"
-Characters.md,250,imprint-162,adapted,"slots: left, middle, top"
-Characters.md,250,imprint-157,shared,"slots: bottom, right"
-Characters.md,251,,excluded,retired: Pain or self-damage (imprint-164)
-Characters.md,257,imprint-165,adapted,"slots: middle, top, bottom"
-Characters.md,257,imprint-166,adapted,slots: right
-Characters.md,258,imprint-167,adapted,"slots: left, middle, top"
-Characters.md,258,imprint-157,shared,"slots: bottom, right"
-Characters.md,259,imprint-168,adapted,"slots: left, middle, top"
-Characters.md,259,imprint-169,adapted,slots: bottom
-Characters.md,260,imprint-170,adapted,"slots: left, middle, top"
-Characters.md,260,imprint-171,adapted,"slots: bottom, right"
-Characters.md,261,,excluded,retired: Pain or self-damage (imprint-172)
-Characters.md,262,imprint-173,adapted,"slots: left, middle, top"
-Characters.md,262,imprint-174,adapted,"slots: bottom, right"
-Characters.md,263,,excluded,retired: Self-kill (source Death or Guilt) (imprint-175)
-Characters.md,263,imprint-176,adapted,"slots: bottom, right"
-Characters.md,264,imprint-177,adapted,"slots: left, middle, top"
-Characters.md,264,imprint-178,adapted,"slots: bottom, right, rightmost"
-Characters.md,274,,excluded,retired: Pain or self-damage (imprint-179)
-Characters.md,274,,excluded,retired: Pain or self-damage (imprint-180)
-Characters.md,275,imprint-181,adapted,"slots: left, middle, right"
-Characters.md,276,imprint-182,adapted,"slots: left, middle, right"
-Characters.md,277,imprint-183,adapted,"slots: left, top, bottom"
-Characters.md,277,imprint-184,adapted,slots: right
-Characters.md,278,,excluded,"blank, unset, or combat healing faces"
-Characters.md,279,imprint-185,adapted,"slots: left, middle, top"
-Characters.md,285,imprint-186,adapted,"slots: left, middle, bottom"
-Characters.md,285,imprint-187,adapted,"slots: right, rightmost"
-Characters.md,286,imprint-188,adapted,"slots: top, bottom"
-Characters.md,287,imprint-189,adapted,"slots: left, middle, top"
-Characters.md,287,imprint-190,adapted,slots: bottom
-Characters.md,288,,excluded,"blank, unset, or combat healing faces"
-Characters.md,289,,excluded,"blank, unset, or combat healing faces"
-Characters.md,290,imprint-191,adapted,"slots: left, middle, right"
-Characters.md,291,imprint-192,adapted,"slots: left, middle, top"
-Characters.md,291,,excluded,retired: Pain or self-damage (imprint-193)
-Characters.md,292,imprint-194,adapted,"slots: left, middle, top"
-Characters.md,292,imprint-195,adapted,"slots: bottom, right"
-Characters.md,298,imprint-196,adapted,"slots: middle, top"
-Characters.md,298,imprint-197,adapted,"slots: bottom, right, rightmost"
-Characters.md,299,imprint-198,adapted,"slots: left, middle"
-Characters.md,300,,excluded,retired: Self-kill (source Death or Guilt) (imprint-199)
-Characters.md,301,imprint-200,adapted,"slots: left, middle, top"
-Characters.md,301,imprint-086,shared,slots: bottom
-Characters.md,302,imprint-201,adapted,"slots: left, middle, top"
-Characters.md,302,imprint-202,adapted,slots: bottom
-Characters.md,303,imprint-203,adapted,"slots: left, middle, top"
-Characters.md,303,,excluded,retired: Pain or self-damage (imprint-204)
-Characters.md,304,,excluded,retired: Pain or self-damage (imprint-205)
+Characters.md,72,imprint-fighter-rare,adapted,"left, middle"
+Characters.md,72,imprint-fighter-uncommon,adapted,"top, bottom"
+Characters.md,72,imprint-fighter-common,adapted,"right, rightmost"
+Characters.md,73,imprint-brigand-rare,adapted,"left, middle"
+Characters.md,73,imprint-brigand-uncommon,adapted,"top, bottom"
+Characters.md,73,imprint-brigand-common,adapted,"right, rightmost"
+Characters.md,74,imprint-005,adapted,"left, middle"
+Characters.md,74,,excluded,uncommon pair: unset or padding
+Characters.md,74,,excluded,common pair: unset or padding
+Characters.md,75,imprint-fighter-uncommon,shared,"top, bottom"
+Characters.md,75,imprint-ruffian-common,adapted,"right, rightmost"
+Characters.md,75,,excluded,rare pair: excluded
+Characters.md,76,imprint-hoarder-uncommon,adapted,"top, bottom"
+Characters.md,76,,excluded,rare pair: excluded
+Characters.md,76,,excluded,common pair: excluded
+Characters.md,82,imprint-berserker-rare,adapted,"left, middle"
+Characters.md,82,,excluded,uncommon pair: excluded
+Characters.md,82,,excluded,common pair: blank-only
+Characters.md,83,imprint-brute-rare,adapted,"left, middle"
+Characters.md,83,imprint-brute-uncommon,adapted,"top, bottom"
+Characters.md,83,imprint-brute-common,adapted,"right, rightmost"
+Characters.md,84,imprint-collector-rare,adapted,"left, middle"
+Characters.md,84,imprint-collector-uncommon,adapted,"top, bottom"
+Characters.md,84,imprint-collector-common,adapted,"right, rightmost"
+Characters.md,85,imprint-ruffian-common,shared,"right, rightmost"
+Characters.md,85,imprint-gladiator-rare,adapted,"left, middle"
+Characters.md,85,imprint-gladiator-uncommon,adapted,"top, bottom"
+Characters.md,86,imprint-soldier-rare,adapted,"left, middle"
+Characters.md,86,imprint-soldier-uncommon,adapted,"top, bottom"
+Characters.md,86,imprint-052,adapted,"right, rightmost"
+Characters.md,87,imprint-whirl-rare,adapted,"left, middle"
+Characters.md,87,imprint-whirl-uncommon,adapted,"top, bottom"
+Characters.md,87,imprint-whirl-common,adapted,"right, rightmost"
+Characters.md,88,imprint-scrapper-rare,adapted,"left, middle"
+Characters.md,88,imprint-scrapper-uncommon,adapted,"top, bottom"
+Characters.md,88,,excluded,common pair: unset or padding
+Characters.md,89,imprint-ruffian-common,shared,"right, rightmost"
+Characters.md,89,imprint-sinew-rare,adapted,"left, middle"
+Characters.md,89,imprint-sinew-uncommon,adapted,"top, bottom"
+Characters.md,95,imprint-barbarian-uncommon,adapted,"top, bottom"
+Characters.md,95,,excluded,rare pair: excluded
+Characters.md,95,,excluded,common pair: excluded
+Characters.md,96,imprint-brawler-rare,adapted,"left, middle"
+Characters.md,96,imprint-brawler-uncommon,adapted,"top, bottom"
+Characters.md,96,imprint-brawler-common,adapted,"right, rightmost"
+Characters.md,97,imprint-curator-rare,adapted,"left, middle"
+Characters.md,97,imprint-curator-uncommon,adapted,"top, bottom"
+Characters.md,97,imprint-curator-common,adapted,"right, rightmost"
+Characters.md,98,imprint-leader-rare,adapted,"left, middle"
+Characters.md,98,imprint-leader-uncommon,adapted,"top, bottom"
+Characters.md,98,imprint-leader-common,adapted,right
+Characters.md,99,imprint-leader-uncommon,shared,"top, bottom"
+Characters.md,99,imprint-veteran-rare,adapted,"left, middle"
+Characters.md,99,imprint-veteran-common,adapted,"right, rightmost"
+Characters.md,100,imprint-brute-common,shared,"right, rightmost"
+Characters.md,100,imprint-bash-rare,adapted,"left, middle"
+Characters.md,100,imprint-bash-uncommon,adapted,"top, bottom"
+Characters.md,101,imprint-eccentric-uncommon,adapted,"top, bottom"
+Characters.md,101,imprint-eccentric-common,adapted,"right, rightmost"
+Characters.md,101,,excluded,rare pair: blank-only
+Characters.md,102,imprint-captain-rare,adapted,"left, middle"
+Characters.md,102,imprint-captain-uncommon,adapted,"top, bottom"
+Characters.md,102,imprint-captain-common,adapted,right
+Characters.md,103,imprint-wanderer-rare,adapted,"left, middle"
+Characters.md,103,imprint-wanderer-uncommon,adapted,"top, bottom"
+Characters.md,103,imprint-wanderer-common,adapted,right
+Characters.md,113,imprint-thief-rare,adapted,"left, middle"
+Characters.md,113,imprint-thief-common,adapted,"right, rightmost"
+Characters.md,113,,excluded,uncommon pair: blank-only
+Characters.md,114,imprint-044,adapted,"left, middle"
+Characters.md,114,,excluded,uncommon pair: unset or padding
+Characters.md,114,,excluded,common pair: unset or padding
+Characters.md,115,imprint-lost-rare,adapted,"left, middle"
+Characters.md,115,imprint-lost-uncommon,adapted,"top, bottom"
+Characters.md,115,imprint-lost-common,adapted,"right, rightmost"
+Characters.md,116,imprint-dabble-uncommon,adapted,"top, bottom"
+Characters.md,116,imprint-048,adapted,"right, rightmost"
+Characters.md,116,,excluded,rare pair: excluded
+Characters.md,117,imprint-whirl-uncommon,shared,"top, bottom"
+Characters.md,117,,excluded,rare pair: excluded
+Characters.md,117,,excluded,common pair: excluded
+Characters.md,123,imprint-052,shared,"right, rightmost"
+Characters.md,123,imprint-dabbler-rare,adapted,"left, middle"
+Characters.md,123,,excluded,uncommon pair: excluded
+Characters.md,124,imprint-gambler-rare,adapted,"left, middle"
+Characters.md,124,imprint-gambler-common,adapted,right
+Characters.md,124,,excluded,uncommon pair: blank-only
+Characters.md,125,imprint-ranger-rare,adapted,"left, middle"
+Characters.md,125,imprint-ranger-uncommon,adapted,"top, bottom"
+Characters.md,125,imprint-ranger-common,adapted,"right, rightmost"
+Characters.md,126,imprint-rogue-rare,adapted,"left, middle"
+Characters.md,126,imprint-rogue-uncommon,adapted,"top, bottom"
+Characters.md,126,imprint-rogue-common,adapted,"right, rightmost"
+Characters.md,127,imprint-trapper-rare,adapted,"left, middle"
+Characters.md,127,imprint-trapper-uncommon,adapted,"top, bottom"
+Characters.md,127,imprint-trapper-common,adapted,right
+Characters.md,128,imprint-spellblade-rare,adapted,"left, middle"
+Characters.md,128,imprint-spellblade-uncommon,adapted,"top, bottom"
+Characters.md,128,imprint-spellblade-common,adapted,"right, rightmost"
+Characters.md,129,imprint-lost-common,shared,"right, rightmost"
+Characters.md,129,imprint-ninja-rare,adapted,"left, middle"
+Characters.md,129,imprint-ninja-uncommon,adapted,"top, bottom"
+Characters.md,130,imprint-juggler-rare,adapted,"left, middle"
+Characters.md,130,imprint-188,adapted,"top, bottom"
+Characters.md,130,,excluded,common pair: excluded
+Characters.md,136,imprint-ludus-rare,adapted,"left, middle"
+Characters.md,136,imprint-ludus-uncommon,adapted,"top, bottom"
+Characters.md,136,imprint-ludus-common,adapted,"right, rightmost"
+Characters.md,137,imprint-trapper-common,shared,right
+Characters.md,137,imprint-assassin-rare,adapted,"left, middle"
+Characters.md,137,imprint-assassin-uncommon,adapted,"top, bottom"
+Characters.md,138,imprint-188,shared,"top, bottom"
+Characters.md,138,imprint-dancer-common,adapted,"right, rightmost"
+Characters.md,138,,excluded,rare pair: excluded
+Characters.md,139,imprint-trapper-common,shared,right
+Characters.md,139,imprint-fencer-rare,adapted,"left, middle"
+Characters.md,139,imprint-fencer-uncommon,adapted,"top, bottom"
+Characters.md,140,imprint-sharpshot-rare,adapted,"left, middle"
+Characters.md,140,imprint-sharpshot-uncommon,adapted,"top, bottom"
+Characters.md,140,imprint-sharpshot-common,adapted,"right, rightmost"
+Characters.md,141,imprint-venom-uncommon,adapted,"top, bottom"
+Characters.md,141,,excluded,rare pair: excluded
+Characters.md,141,,excluded,common pair: unset or padding
+Characters.md,142,imprint-roulette-uncommon,adapted,"top, bottom"
+Characters.md,142,imprint-roulette-common,adapted,"right, rightmost"
+Characters.md,142,,excluded,rare pair: excluded
+Characters.md,143,imprint-leader-uncommon,shared,"top, bottom"
+Characters.md,143,imprint-dabblest-rare,adapted,"left, middle"
+Characters.md,143,,excluded,common pair: excluded
+Characters.md,144,imprint-agent-rare,adapted,"left, middle"
+Characters.md,144,imprint-agent-uncommon,adapted,"top, bottom"
+Characters.md,144,imprint-agent-common,adapted,"right, rightmost"
+Characters.md,154,imprint-fighter-uncommon,shared,"top, bottom"
+Characters.md,154,imprint-defender-rare,adapted,"left, middle"
+Characters.md,154,imprint-defender-common,adapted,"right, rightmost"
+Characters.md,155,imprint-buckle-rare,adapted,"left, middle"
+Characters.md,155,imprint-buckle-uncommon,adapted,"top, bottom"
+Characters.md,155,,excluded,common pair: blank-only
+Characters.md,156,imprint-fighter-common,shared,"right, rightmost"
+Characters.md,156,imprint-squire-rare,adapted,"left, middle"
+Characters.md,156,imprint-squire-uncommon,adapted,"top, bottom"
+Characters.md,157,imprint-alloy-rare,adapted,"left, middle"
+Characters.md,157,imprint-090,adapted,"right, rightmost"
+Characters.md,157,,excluded,uncommon pair: excluded
+Characters.md,158,imprint-wallop-rare,adapted,"left, middle"
+Characters.md,158,imprint-wallop-uncommon,adapted,"top, bottom"
+Characters.md,158,imprint-wallop-common,adapted,right
+Characters.md,164,imprint-knight-rare,adapted,"left, middle"
+Characters.md,164,imprint-knight-uncommon,adapted,"top, bottom"
+Characters.md,164,,excluded,common pair: blank-only
+Characters.md,165,imprint-armorer-rare,adapted,"left, middle"
+Characters.md,165,imprint-armorer-uncommon,adapted,"top, bottom"
+Characters.md,165,imprint-armorer-common,adapted,"right, rightmost"
+Characters.md,166,imprint-bard-rare,adapted,"left, middle"
+Characters.md,166,imprint-bard-uncommon,adapted,"top, bottom"
+Characters.md,166,imprint-bard-common,adapted,right
+Characters.md,167,imprint-cleric-uncommon,adapted,"top, bottom"
+Characters.md,167,,excluded,rare pair: excluded
+Characters.md,167,,excluded,common pair: unset or padding
+Characters.md,168,imprint-guardian-rare,adapted,"left, middle"
+Characters.md,168,imprint-guardian-uncommon,adapted,"top, bottom"
+Characters.md,168,,excluded,common pair: blank-only
+Characters.md,169,imprint-pilgrim-rare,adapted,"left, middle"
+Characters.md,169,imprint-pilgrim-uncommon,adapted,"top, bottom"
+Characters.md,169,imprint-pilgrim-common,adapted,"right, rightmost"
+Characters.md,170,imprint-monk-rare,adapted,"left, middle"
+Characters.md,170,imprint-monk-uncommon,adapted,"top, bottom"
+Characters.md,170,imprint-monk-common,adapted,"right, rightmost"
+Characters.md,171,imprint-soldier-uncommon,shared,"top, bottom"
+Characters.md,171,imprint-warden-rare,adapted,"left, middle"
+Characters.md,171,imprint-warden-common,adapted,"right, rightmost"
+Characters.md,177,imprint-keeper-rare,adapted,"left, middle"
+Characters.md,177,imprint-keeper-uncommon,adapted,"top, bottom"
+Characters.md,177,,excluded,common pair: excluded
+Characters.md,178,imprint-paladin-rare,adapted,"left, middle"
+Characters.md,178,imprint-paladin-common,adapted,"right, rightmost"
+Characters.md,178,,excluded,uncommon pair: excluded
+Characters.md,179,imprint-112,adapted,"left, middle"
+Characters.md,179,,excluded,uncommon pair: excluded
+Characters.md,179,,excluded,common pair: unset or padding
+Characters.md,180,imprint-stalwart-rare,adapted,"left, middle"
+Characters.md,180,imprint-stalwart-uncommon,adapted,"top, bottom"
+Characters.md,180,imprint-stalwart-common,adapted,"right, rightmost"
+Characters.md,181,imprint-poet-rare,adapted,"left, middle"
+Characters.md,181,imprint-poet-uncommon,adapted,"top, bottom"
+Characters.md,181,imprint-poet-common,adapted,right
+Characters.md,182,imprint-valkyrie-rare,adapted,"left, middle"
+Characters.md,182,imprint-valkyrie-uncommon,adapted,"top, bottom"
+Characters.md,182,,excluded,common pair: excluded
+Characters.md,183,imprint-gladiator-uncommon,shared,"top, bottom"
+Characters.md,183,imprint-stoic-rare,adapted,"left, middle"
+Characters.md,183,imprint-stoic-common,adapted,"right, rightmost"
+Characters.md,193,imprint-121,adapted,"left, middle"
+Characters.md,193,,excluded,uncommon pair: excluded
+Characters.md,193,,excluded,common pair: excluded
+Characters.md,194,,excluded,rare pair: excluded
+Characters.md,194,,excluded,uncommon pair: excluded
+Characters.md,194,,excluded,common pair: excluded
+Characters.md,195,imprint-spellblade-common,shared,"right, rightmost"
+Characters.md,195,,excluded,rare pair: excluded
+Characters.md,195,,excluded,uncommon pair: excluded
+Characters.md,196,imprint-124,adapted,right
+Characters.md,196,,excluded,rare pair: excluded
+Characters.md,196,,excluded,uncommon pair: excluded
+Characters.md,197,imprint-splint-rare,adapted,"left, middle"
+Characters.md,197,imprint-splint-common,adapted,"right, rightmost"
+Characters.md,197,,excluded,uncommon pair: excluded
+Characters.md,203,imprint-druid-rare,adapted,"left, middle"
+Characters.md,203,imprint-133,adapted,"top, bottom"
+Characters.md,203,,excluded,common pair: excluded
+Characters.md,204,imprint-herbalist-rare,adapted,"left, middle"
+Characters.md,204,imprint-herbalist-common,adapted,"right, rightmost"
+Characters.md,204,,excluded,uncommon pair: excluded
+Characters.md,205,,excluded,rare pair: excluded
+Characters.md,205,,excluded,uncommon pair: excluded
+Characters.md,205,,excluded,common pair: unset or padding
+Characters.md,206,,excluded,rare pair: excluded
+Characters.md,206,,excluded,uncommon pair: excluded
+Characters.md,206,,excluded,common pair: excluded
+Characters.md,207,imprint-herbalist-rare,shared,"left, middle"
+Characters.md,207,,excluded,uncommon pair: excluded
+Characters.md,207,,excluded,common pair: excluded
+Characters.md,208,,excluded,rare pair: excluded
+Characters.md,208,,excluded,uncommon pair: excluded
+Characters.md,208,,excluded,common pair: excluded
+Characters.md,209,imprint-133,shared,"top, bottom"
+Characters.md,209,,excluded,rare pair: excluded
+Characters.md,209,,excluded,common pair: excluded
+Characters.md,210,imprint-134,adapted,"left, middle"
+Characters.md,210,,excluded,uncommon pair: excluded
+Characters.md,210,,excluded,common pair: excluded
+Characters.md,216,,excluded,rare pair: excluded
+Characters.md,216,,excluded,uncommon pair: excluded
+Characters.md,216,,excluded,common pair: excluded
+Characters.md,217,,excluded,rare pair: excluded
+Characters.md,217,,excluded,uncommon pair: excluded
+Characters.md,217,,excluded,common pair: excluded
+Characters.md,218,,excluded,rare pair: excluded
+Characters.md,218,,excluded,uncommon pair: excluded
+Characters.md,218,,excluded,common pair: excluded
+Characters.md,219,imprint-137,adapted,"top, bottom"
+Characters.md,219,,excluded,rare pair: excluded
+Characters.md,219,,excluded,common pair: excluded
+Characters.md,220,,excluded,rare pair: excluded
+Characters.md,220,,excluded,uncommon pair: excluded
+Characters.md,220,,excluded,common pair: excluded
+Characters.md,221,imprint-133,shared,"top, bottom"
+Characters.md,221,imprint-wraith-common,adapted,"right, rightmost"
+Characters.md,221,,excluded,rare pair: excluded
+Characters.md,222,,excluded,rare pair: excluded
+Characters.md,222,,excluded,uncommon pair: excluded
+Characters.md,222,,excluded,common pair: excluded
+Characters.md,223,imprint-lost-common,shared,"right, rightmost"
+Characters.md,223,imprint-cleric-uncommon,shared,"top, bottom"
+Characters.md,223,,excluded,rare pair: excluded
+Characters.md,233,imprint-dabble-uncommon,shared,"top, bottom"
+Characters.md,233,imprint-herbalist-rare,shared,"left, middle"
+Characters.md,233,,excluded,common pair: blank-only
+Characters.md,234,imprint-prodigy-uncommon,adapted,"top, bottom"
+Characters.md,234,,excluded,rare pair: excluded
+Characters.md,234,,excluded,common pair: excluded
+Characters.md,235,imprint-meddler-rare,adapted,"left, middle"
+Characters.md,235,imprint-meddler-common,adapted,"right, rightmost"
+Characters.md,235,,excluded,uncommon pair: excluded
+Characters.md,236,imprint-student-rare,adapted,"left, middle"
+Characters.md,236,imprint-student-common,adapted,right
+Characters.md,236,,excluded,uncommon pair: unset or padding
+Characters.md,237,imprint-splint-common,shared,"right, rightmost"
+Characters.md,237,imprint-initiate-rare,adapted,"left, middle"
+Characters.md,237,imprint-initiate-uncommon,adapted,"top, bottom"
+Characters.md,238,,excluded,rare pair: excluded
+Characters.md,238,,excluded,uncommon pair: excluded
+Characters.md,238,,excluded,common pair: excluded
+Characters.md,244,imprint-spellblade-uncommon,shared,"top, bottom"
+Characters.md,244,imprint-caldera-rare,adapted,"left, middle"
+Characters.md,244,imprint-caldera-common,adapted,right
+Characters.md,245,imprint-124,shared,right
+Characters.md,245,imprint-evoker-rare,adapted,"left, middle"
+Characters.md,245,,excluded,uncommon pair: unset or padding
+Characters.md,246,imprint-spellblade-common,shared,"right, rightmost"
+Characters.md,246,imprint-glacia-rare,adapted,"left, middle"
+Characters.md,246,imprint-glacia-uncommon,adapted,"top, bottom"
+Characters.md,247,imprint-lost-common,shared,"right, rightmost"
+Characters.md,247,imprint-initiate-uncommon,shared,"top, bottom"
+Characters.md,247,imprint-jester-rare,adapted,"left, middle"
+Characters.md,248,imprint-sparky-rare,adapted,"left, middle"
+Characters.md,248,imprint-sparky-uncommon,adapted,"top, bottom"
+Characters.md,248,imprint-sparky-common,adapted,"right, rightmost"
+Characters.md,249,imprint-myco-rare,adapted,"left, middle"
+Characters.md,249,imprint-myco-uncommon,adapted,"top, bottom"
+Characters.md,249,,excluded,common pair: excluded
+Characters.md,250,imprint-lost-common,shared,"right, rightmost"
+Characters.md,250,imprint-seer-rare,adapted,"left, middle"
+Characters.md,250,imprint-seer-uncommon,adapted,"top, bottom"
+Characters.md,251,,excluded,rare pair: excluded
+Characters.md,251,,excluded,uncommon pair: excluded
+Characters.md,251,,excluded,common pair: excluded
+Characters.md,257,imprint-artificer-uncommon,adapted,"top, bottom"
+Characters.md,257,,excluded,rare pair: excluded
+Characters.md,257,,excluded,common pair: excluded
+Characters.md,258,imprint-lost-common,shared,"right, rightmost"
+Characters.md,258,imprint-seer-uncommon,shared,"top, bottom"
+Characters.md,258,imprint-weaver-rare,adapted,"left, middle"
+Characters.md,259,imprint-sorcerer-rare,adapted,"left, middle"
+Characters.md,259,imprint-sorcerer-uncommon,adapted,"top, bottom"
+Characters.md,259,,excluded,common pair: blank-only
+Characters.md,260,imprint-lost-common,shared,"right, rightmost"
+Characters.md,260,imprint-chronos-rare,adapted,"left, middle"
+Characters.md,260,imprint-chronos-uncommon,adapted,"top, bottom"
+Characters.md,261,,excluded,rare pair: excluded
+Characters.md,261,,excluded,uncommon pair: excluded
+Characters.md,261,,excluded,common pair: blank-only
+Characters.md,262,imprint-dabble-uncommon,shared,"top, bottom"
+Characters.md,262,imprint-124,shared,right
+Characters.md,262,imprint-ace-rare,adapted,"left, middle"
+Characters.md,263,imprint-sparky-common,shared,"right, rightmost"
+Characters.md,263,imprint-ghast-uncommon,adapted,"top, bottom"
+Characters.md,263,,excluded,rare pair: excluded
+Characters.md,264,imprint-glacia-uncommon,shared,"top, bottom"
+Characters.md,264,imprint-wizard-rare,adapted,"left, middle"
+Characters.md,264,imprint-wizard-common,adapted,"right, rightmost"
+Characters.md,274,imprint-tinder-common,adapted,right
+Characters.md,274,,excluded,rare pair: excluded
+Characters.md,274,,excluded,uncommon pair: excluded
+Characters.md,275,imprint-reflection-rare,adapted,"left, middle"
+Characters.md,275,imprint-reflection-common,adapted,right
+Characters.md,275,,excluded,uncommon pair: unset or padding
+Characters.md,276,imprint-housecat-rare,adapted,"left, middle"
+Characters.md,276,imprint-housecat-common,adapted,right
+Characters.md,276,,excluded,uncommon pair: unset or padding
+Characters.md,277,imprint-primrose-uncommon,adapted,"top, bottom"
+Characters.md,277,imprint-184,adapted,right
+Characters.md,277,,excluded,rare pair: excluded
+Characters.md,278,,excluded,rare pair: excluded
+Characters.md,278,,excluded,uncommon pair: excluded
+Characters.md,278,,excluded,common pair: excluded
+Characters.md,279,imprint-pockets-rare,adapted,"left, middle"
+Characters.md,279,,excluded,uncommon pair: excluded
+Characters.md,279,,excluded,common pair: excluded
+Characters.md,285,imprint-presence-rare,adapted,"left, middle"
+Characters.md,285,imprint-187,adapted,"right, rightmost"
+Characters.md,285,,excluded,uncommon pair: excluded
+Characters.md,286,imprint-188,shared,"top, bottom"
+Characters.md,286,,excluded,rare pair: excluded
+Characters.md,286,,excluded,common pair: unset or padding
+Characters.md,287,imprint-granite-rare,adapted,"left, middle"
+Characters.md,287,imprint-granite-uncommon,adapted,"top, bottom"
+Characters.md,287,,excluded,common pair: unset or padding
+Characters.md,288,,excluded,rare pair: blank-only
+Characters.md,288,,excluded,uncommon pair: blank-only
+Characters.md,288,,excluded,common pair: blank-only
+Characters.md,289,,excluded,rare pair: unset or padding
+Characters.md,289,,excluded,uncommon pair: unset or padding
+Characters.md,289,,excluded,common pair: unset or padding
+Characters.md,290,imprint-sphere-rare,adapted,"left, middle"
+Characters.md,290,imprint-sphere-common,adapted,right
+Characters.md,290,,excluded,uncommon pair: blank-only
+Characters.md,291,imprint-coffin-rare,adapted,"left, middle"
+Characters.md,291,imprint-coffin-uncommon,adapted,"top, bottom"
+Characters.md,291,,excluded,common pair: excluded
+Characters.md,292,imprint-alien-rare,adapted,"left, middle"
+Characters.md,292,imprint-alien-uncommon,adapted,"top, bottom"
+Characters.md,292,imprint-alien-common,adapted,"right, rightmost"
+Characters.md,298,imprint-tainted-rare,adapted,"left, middle"
+Characters.md,298,imprint-tainted-uncommon,adapted,"top, bottom"
+Characters.md,298,imprint-tainted-common,adapted,"right, rightmost"
+Characters.md,299,imprint-198,adapted,"left, middle"
+Characters.md,299,,excluded,uncommon pair: unset or padding
+Characters.md,299,,excluded,common pair: unset or padding
+Characters.md,300,,excluded,rare pair: excluded
+Characters.md,300,,excluded,uncommon pair: excluded
+Characters.md,300,,excluded,common pair: unset or padding
+Characters.md,301,imprint-buckle-uncommon,shared,"top, bottom"
+Characters.md,301,imprint-jumble-rare,adapted,"left, middle"
+Characters.md,301,,excluded,common pair: excluded
+Characters.md,302,imprint-dice-rare,adapted,"left, middle"
+Characters.md,302,imprint-dice-uncommon,adapted,"top, bottom"
+Characters.md,302,,excluded,common pair: excluded
+Characters.md,303,imprint-robot-rare,adapted,"left, middle"
+Characters.md,303,,excluded,uncommon pair: excluded
+Characters.md,303,,excluded,common pair: excluded
+Characters.md,304,,excluded,rare pair: excluded
+Characters.md,304,,excluded,uncommon pair: excluded
+Characters.md,304,,excluded,common pair: blank-only
 Items.md,46,,excluded,curse
 Items.md,47,,excluded,curse
 Items.md,48,,excluded,curse

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { encounter } from '../src/enemies.ts';
+import { bones, encounter } from '../src/enemies.ts';
 import type { EnemyFace } from '../src/types.ts';
 
 const analysis = process.argv[2];
@@ -40,4 +40,5 @@ function check(face: EnemyFace) {
 for(let i=0;i<60;i++)for(let act=0;act<3;act++)for(const rank of ['normal','elite','boss'] as const){
   encounter(act,rank,i,9).forEach(enemy=>enemy.dice.forEach(check));
 }
+bones.dice.forEach(check);
 console.log('Verified '+checked.size+' source face references against both the monster catalogue and face definitions.');

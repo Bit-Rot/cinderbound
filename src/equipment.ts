@@ -30,7 +30,7 @@ export function health(heroes: Hero[], hero: number): number {
 
 function replaceFace(current: Face, replacement: Face): Face {
   return current.tags?.includes('enduring')
-    ? f(replacement.kind,replacement.pips,...new Set([...(replacement.tags ?? []),...current.tags]))
+    ? { ...replacement, tags: [...new Set([...(replacement.tags ?? []),...current.tags])] }
     : replacement;
 }
 
@@ -48,7 +48,9 @@ export function diceFaces(heroes: Hero[]): Face[][] {
               (effect.kind && face.kind !== effect.kind) || face.pips < (effect.minPips ?? 0)) return;
           const tags = (face.tags ?? []).filter(tag => effect.remove !== 'all' && tag !== effect.remove);
           if (effect.tag && !tags.includes(effect.tag)) tags.push(effect.tag);
-          faces[slot] = f(face.kind, Math.max(0, Math.min(9, face.pips + (effect.pip ?? 0))), ...tags);
+          const {tags:previousTags,...printed} = face;
+          faces[slot] = { ...printed, pips: Math.max(0, Math.min(9, face.pips + (effect.pip ?? 0))),
+            ...(tags.length ? {tags} : {}) };
         });
       } else if (effect.op === 'copy') {
         const source = effect.neighbor ? dice[index + effect.neighbor] ?? dice[index - effect.neighbor] : faces;

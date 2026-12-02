@@ -1,13 +1,13 @@
 import type { Face, GearEffect, Kind, Tag } from './types.ts';
 export const icon: Record<Kind, string> = {
   hit:'⚔',block:'⬟',charge:'✦',mark:'◎',poison:'◆',weak:'▽',boost:'✸',
-  refresh:'↻',cleanse:'✧',redirect:'↪',dodge:'◒',reroll:'⟳',kill:'⚔',stun:'▽',undying:'⬟',taunt:'↪',grant:'✸',blank:'·',
+  refresh:'↻',cleanse:'✧',redirect:'↪',dodge:'◒',reroll:'⟳',kill:'⚔',stun:'▽',undying:'⬟',taunt:'↪',grant:'✸',keyword:'✧',blank:'·',
 };
 export const manaName = 'Mana';
 
 export const kindName: Record<Kind, string> = {
   hit:'Damage',block:'Block',charge:manaName,mark:'Vulnerable',poison:'Poison',weak:'Weaken',boost:'Boost',
-  refresh:'Refresh',cleanse:'Cleanse',redirect:'Intercept',dodge:'Dodge',reroll:'Reroll',kill:'Kill ≤',stun:'Stun',undying:'Undying',taunt:'Redirect',grant:'Grant',blank:'Blank',
+  refresh:'Recharge',cleanse:'Cleanse',redirect:'Intercept',dodge:'Dodge',reroll:'Reroll',kill:'Kill ≤',stun:'Stun',undying:'Undying',taunt:'Redirect',grant:'Grant',keyword:'Keyword',blank:'Blank',
 };
 export const tagName: Record<Tag, string> = {
   cantrip:'Cantrip', selfBlock:'Self Shield', cleave:'Cleave', group:'All targets',
@@ -24,15 +24,22 @@ export const tagName: Record<Tag, string> = {
   descend:'Descend', first:'First', shifter:'Shifter', inflictPain:'Inflict Pain',
   inflictExert:'Inflict Exert', inflictSingleUse:'Inflict Single Use', mandatory:'Mandatory',
   everyone:'All characters', enduring:'Enduring', armoured:'Armoured', terminal:'Terminal',
+  boned:'Boned', damageEffect:'Damage', shieldEffect:'Shield',
 };
 
 export function facePips(face: Face): string {
   return ['blank','refresh','redirect','dodge','stun','undying','grant'].includes(face.kind) ? '' : String(face.pips);
 }
 
+export function faceActionName(face: Face): string {
+  return face.kind === 'keyword' && face.effects?.length
+    ? face.effects.map(tag => tagName[tag]).join(' · ') : kindName[face.kind];
+}
+
 export function faceText(face: Face): string {
   const value = facePips(face);
-  return kindName[face.kind] + (value ? ' ' + value : '') + (face.tags?.length ? ' · ' + face.tags.map(tag => tagName[tag]).join(' · ') : '');
+  const labels = [...(face.tags ?? []),...(face.grants ?? [])].map(tag => tagName[tag]);
+  return [faceActionName(face) + (value ? ' ' + value : ''),...labels].join(' · ');
 }
 
 export const slotNames = ['Left','Middle','Top','Bottom','Right','Rightmost'];

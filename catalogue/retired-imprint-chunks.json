@@ -1,0 +1,5727 @@
+[
+  {
+    "hero": "Lazy",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Lazy",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Ruffian",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgCleave",
+        "templateLine": 122,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Hoarder",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Guilt"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgGuilt",
+        "templateLine": 104,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "guilt"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgHeavy",
+        "templateLine": 131,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "heavy"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Hoarder",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Pain"
+      ],
+      "rightmost": [
+        "Death"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "dmgDeath",
+        "templateLine": 82,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "death"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Berserker",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Pain"
+      ],
+      "bottom": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Berserker",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Scrapper",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Barbarian",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Death"
+      ],
+      "middle": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgDeath",
+        "templateLine": 82,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 10,
+        "sourceKeywords": [
+          "death"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 8,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Barbarian",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Pain"
+      ],
+      "rightmost": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 6,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Eccentric",
+    "rarity": "rare",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Thief",
+    "rarity": "uncommon",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Scoundrel",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Scoundrel",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Dabble",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "shield",
+        "templateLine": 179,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Clumsy",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Direct self-damage"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgCantrip",
+        "templateLine": 299,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgSelfCantrip",
+        "templateLine": 56,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Clumsy",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "rightmost": [
+        "Direct self-damage"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgCantrip",
+        "templateLine": 299,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "dmgSelfCantrip",
+        "templateLine": 56,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Dabbler",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Gambler",
+    "rarity": "uncommon",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Juggler",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Direct self-damage"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgSelfCantrip",
+        "templateLine": 56,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Dancer",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgAllRampage",
+        "templateLine": 305,
+        "authored": true,
+        "action": "damage",
+        "targeting": "all enemies",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "pain",
+          "rampage"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "rerollCantrip",
+        "templateLine": 298,
+        "authored": true,
+        "action": "reroll",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Venom",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dosePoison",
+        "templateLine": 176,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "plague",
+          "poison"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Venom",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Roulette",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Death"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "swordRoulette",
+        "templateLine": 302,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 7,
+        "sourceKeywords": [
+          "death",
+          "mandatory",
+          "sticky"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmg",
+        "templateLine": 65,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Dabblest",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "shield",
+        "templateLine": 179,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Buckle",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Alloy",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "bottom": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "shieldCleave",
+        "templateLine": 194,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Knight",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Cleric",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "shieldCleanse",
+        "templateLine": 196,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Cleric",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Guardian",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Keeper",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "giveSelfShieldSelfHeal",
+        "templateLine": 338,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal",
+          "selfShield"
+        ],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Paladin",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal and Shield"
+      ],
+      "bottom": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prince",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal and Shield"
+      ],
+      "bottom": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prince",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Valkyrie",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Revive"
+      ],
+      "rightmost": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Healer",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Healer",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Gardener",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healGroooooowth",
+        "templateLine": 272,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "groooooowth"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Gardener",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Gardener",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Acolyte",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Acolyte",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Mystic",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal and Shield"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healShieldMana",
+        "templateLine": 211,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Mystic",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Splint",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "wandHeal",
+        "templateLine": 263,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "wandHeal",
+        "templateLine": 263,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Druid",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Herbalist",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal",
+        "Regen"
+      ],
+      "bottom": [
+        "Heal",
+        "Regen"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healRegen",
+        "templateLine": 269,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "regen"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healRegen",
+        "templateLine": 269,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "regen"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Medic",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal",
+        "Regen"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healRegen",
+        "templateLine": 269,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "regen"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Medic",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healCleave",
+        "templateLine": 268,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healCleave",
+        "templateLine": 268,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Medic",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Priestess",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Priestess",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Priestess",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healAll",
+        "templateLine": 266,
+        "authored": true,
+        "action": "heal",
+        "targeting": "all allies",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "healAll",
+        "templateLine": 266,
+        "authored": true,
+        "action": "heal",
+        "targeting": "all allies",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Vampire",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Self Heal"
+      ],
+      "bottom": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "dmgSelfHeal",
+        "templateLine": 167,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "selfHeal"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgSelfHeal",
+        "templateLine": 167,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "selfHeal"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Vampire",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Enchanter",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healShieldMana",
+        "templateLine": 211,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "giveEngage",
+        "templateLine": 340,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "engage"
+        ],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Enchanter",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Self Heal"
+      ],
+      "bottom": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "giveSelfShieldSelfHeal",
+        "templateLine": 338,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal",
+          "selfShield"
+        ],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "giveSelfShieldSelfHeal",
+        "templateLine": 338,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal",
+          "selfShield"
+        ],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Enchanter",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Self Heal"
+      ],
+      "rightmost": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "giveSelfHeal",
+        "templateLine": 337,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal"
+        ],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "giveSelfHeal",
+        "templateLine": 337,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal"
+        ],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Disciple",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healDouble",
+        "templateLine": 273,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "doubleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healDouble",
+        "templateLine": 273,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "doubleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Disciple",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fey",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fey",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healBoost",
+        "templateLine": 267,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "boost"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "healBoost",
+        "templateLine": 267,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "boost"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Doctor",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "poisonAll",
+        "templateLine": 173,
+        "authored": true,
+        "action": "damage",
+        "targeting": "everyone",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "poison"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Doctor",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal",
+        "Regen"
+      ],
+      "bottom": [
+        "Heal",
+        "Regen"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healRegen",
+        "templateLine": 269,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "regen"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healRegen",
+        "templateLine": 269,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "regen"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Doctor",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Forsaken",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Revive"
+      ],
+      "middle": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgSelfHeal",
+        "templateLine": 167,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "selfHeal"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Forsaken",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healAll",
+        "templateLine": 266,
+        "authored": true,
+        "action": "heal",
+        "targeting": "all allies",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healAll",
+        "templateLine": 266,
+        "authored": true,
+        "action": "heal",
+        "targeting": "all allies",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Forsaken",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Self Heal"
+      ],
+      "rightmost": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgSelfHeal",
+        "templateLine": 167,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "selfHeal"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prophet",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healRescue",
+        "templateLine": 265,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "rescue"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prophet",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ],
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prophet",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Shaman",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healVitality",
+        "templateLine": 264,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "vitality"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 10,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Shaman",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Witch",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Witch",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healBoost",
+        "templateLine": 267,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "boost"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgWeaken",
+        "templateLine": 312,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "weaken"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Witch",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healCleave",
+        "templateLine": 268,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Wraith",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Self Heal"
+      ],
+      "middle": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgSelfHeal",
+        "templateLine": 167,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "selfHeal"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "giveSelfShieldSelfHeal",
+        "templateLine": 338,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal",
+          "selfShield"
+        ],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Surgeon",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healMana",
+        "templateLine": 271,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Surgeon",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Heal and Shield"
+      ],
+      "bottom": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "healShield",
+        "templateLine": 199,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Surgeon",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "healDouble",
+        "templateLine": 273,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "doubleUse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "healDouble",
+        "templateLine": 273,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "doubleUse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fate",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal and Shield"
+      ],
+      "middle": [
+        "Heal and Shield"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healShieldMana",
+        "templateLine": 211,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healShieldMana",
+        "templateLine": 211,
+        "authored": true,
+        "action": "healAndShield",
+        "targeting": "ally",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Mage",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Prodigy",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "resurrectMana",
+        "templateLine": 324,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "manaGain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "wandMana",
+        "templateLine": 228,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Prodigy",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Direct self-damage"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "dmgSelfMandatory",
+        "templateLine": 62,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "mandatory"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Meddler",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Pain"
+      ],
+      "bottom": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Student",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Cultist",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Pain"
+      ],
+      "middle": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Cultist",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Self Heal"
+      ],
+      "bottom": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Cultist",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Pain"
+      ],
+      "rightmost": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Evoker",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Myco",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "rightmost": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "manaDecay",
+        "templateLine": 205,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "decay"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fiend",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "manaCantrip",
+        "templateLine": 202,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fiend",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Self Heal"
+      ],
+      "bottom": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Fiend",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Artificer",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "wandCharged",
+        "templateLine": 213,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "charged",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Artificer",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "wandPoison",
+        "templateLine": 222,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "poison",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "wandHeal",
+        "templateLine": 263,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 10,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Sorcerer",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Warlock",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "manaLust",
+        "templateLine": 208,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "bloodlust"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Warlock",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Pain"
+      ],
+      "bottom": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "manaPain",
+        "templateLine": 207,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Warlock",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Ghast",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Death"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "manaDeath",
+        "templateLine": 206,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "death"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "mana",
+        "templateLine": 201,
+        "authored": true,
+        "action": "mana",
+        "targeting": "untargeted",
+        "sourcePips": 2,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Tinder",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Pain"
+      ],
+      "middle": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Tinder",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Direct self-damage"
+      ],
+      "bottom": [
+        "Direct self-damage"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "dmgSelfMandatory",
+        "templateLine": 62,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "mandatory"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgSelfMandatory",
+        "templateLine": 62,
+        "authored": true,
+        "action": "selfDamage",
+        "targeting": "self",
+        "sourcePips": 3,
+        "sourceKeywords": [
+          "mandatory"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Reflection",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Housecat",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Primrose",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "damageGrowth",
+        "templateLine": 66,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "growth"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "healGroooooowth",
+        "templateLine": 272,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "groooooowth"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Spade",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Revive"
+      ],
+      "middle": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Spade",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Revive"
+      ],
+      "bottom": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Spade",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Revive"
+      ],
+      "rightmost": [
+        "Revive"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "resurrect",
+        "templateLine": 323,
+        "authored": true,
+        "action": "revive",
+        "targeting": "untargeted",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Pockets",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "stick",
+        "templateLine": 274,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "wandHeal",
+        "templateLine": 263,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Pockets",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Presence",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "giveSelfShieldSelfHeal",
+        "templateLine": 338,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "selfHeal",
+          "selfShield"
+        ],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "giveCleanseSelfCleanse",
+        "templateLine": 341,
+        "authored": true,
+        "action": "grant",
+        "targeting": "ally",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [
+          "cleanse",
+          "selfCleanse"
+        ],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Spine",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ],
+      "middle": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Spine",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Granite",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Statue",
+    "rarity": "rare",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Statue",
+    "rarity": "uncommon",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Statue",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Mimic",
+    "rarity": "rare",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Mimic",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Mimic",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blankUnset",
+        "templateLine": 29,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Sphere",
+    "rarity": "uncommon",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "blank-only"
+      }
+    ]
+  },
+  {
+    "hero": "Coffin",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Pain"
+      ],
+      "rightmost": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "shieldPain",
+        "templateLine": 289,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "shieldPain",
+        "templateLine": 289,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 4,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Luggage",
+    "rarity": "uncommon",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Luggage",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Vessel",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "healCleanse",
+        "templateLine": 270,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "cleanse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "shield",
+        "templateLine": 179,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 5,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Vessel",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Death"
+      ],
+      "bottom": [
+        "Death"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "dmgDeath",
+        "templateLine": 82,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "death"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgDeath",
+        "templateLine": 82,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 5,
+        "sourceKeywords": [
+          "death"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Vessel",
+    "rarity": "common",
+    "reason": "unset or padding",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": null,
+        "authored": false,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "unset or padding"
+      }
+    ]
+  },
+  {
+    "hero": "Jumble",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Dice",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "right": [
+        "Heal"
+      ],
+      "rightmost": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 6,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "heal",
+        "templateLine": 262,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 6,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Robot",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "bottom": [
+        "Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "wandOfWand",
+        "templateLine": 361,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "inflictSingleUse",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "demonHorn",
+        "templateLine": 365,
+        "authored": true,
+        "action": "heal",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "boost",
+          "inflictPain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Robot",
+    "rarity": "common",
+    "reason": "excluded",
+    "blockers": {
+      "rightmost": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "arrowDuplicate",
+        "templateLine": 155,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "duplicate",
+          "ranged"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "shieldPain",
+        "templateLine": 289,
+        "authored": true,
+        "action": "shield",
+        "targeting": "ally",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "common",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Twin",
+    "rarity": "rare",
+    "reason": "excluded",
+    "blockers": {
+      "left": [
+        "Self Heal"
+      ],
+      "middle": [
+        "Self Heal"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "position": "left",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "template": "wandSelfHeal",
+        "templateLine": 225,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "selfHeal",
+          "singleUse"
+        ],
+        "grants": [],
+        "rarity": "rare",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Twin",
+    "rarity": "uncommon",
+    "reason": "excluded",
+    "blockers": {
+      "top": [
+        "Pain"
+      ],
+      "bottom": [
+        "Pain"
+      ]
+    },
+    "slots": [
+      {
+        "slot": 2,
+        "position": "top",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "template": "dmgPain",
+        "templateLine": 78,
+        "authored": true,
+        "action": "damage",
+        "targeting": "enemy",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "pain"
+        ],
+        "grants": [],
+        "rarity": "uncommon",
+        "decision": "excluded"
+      }
+    ]
+  },
+  {
+    "hero": "Twin",
+    "rarity": "common",
+    "reason": "blank-only",
+    "blockers": {},
+    "slots": [
+      {
+        "slot": 4,
+        "position": "right",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "template": "blank",
+        "templateLine": 24,
+        "authored": true,
+        "action": "blank",
+        "targeting": "none",
+        "sourcePips": null,
+        "sourceKeywords": [],
+        "grants": [],
+        "rarity": "common",
+        "decision": "blank-only"
+      }
+    ]
+  }
+]

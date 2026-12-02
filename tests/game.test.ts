@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
 import { availableFace, combatDie, combatEnemyDie, enemyPhase, enemyTargets, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
-import { encounter } from '../src/enemies.ts';
+import { bones, encounter } from '../src/enemies.ts';
+import { tagName } from '../src/labels.ts';
 import { generateMap } from '../src/map.ts';
 import { rng } from '../src/random.ts';
 import {
@@ -12,7 +13,7 @@ import {
   moveGear, newRun, rollDice, setActions, travel, treat, undo,
 } from '../src/run.ts';
 import { kinds, tags } from '../src/types.ts';
-import type { EnemyFace, Face } from '../src/types.ts';
+import type { EnemyFace, Face, Rarity, Tag } from '../src/types.ts';
 
 test('all authored catalogue entries are audited and supported by the live schema', () => {
   const rows=readFileSync(new URL('../catalogue-audit.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
@@ -30,14 +31,15 @@ test('all authored catalogue entries are audited and supported by the live schem
     for (const tag of face.tags??[]) assert.ok(tags.includes(tag));
   };
   for(const imprint of IMPRINTS){
-    assert.ok(imprint.edits.length>=1&&imprint.edits.length<=3);
+    assert.ok(imprint.edits.length>=1&&imprint.edits.length<=2);
     const used=imprint.edits.map(edit=>edit.slot);
     assert.equal(new Set(used).size,used.length);
     slots(used);
     for(const {face} of imprint.edits) {
       validateFace(face);
-      assert.notEqual(face.kind,'blank',imprint.name);
-      assert.ok(face.kind==='grant' ? face.tags?.length : face.pips>0,imprint.name);
+      for (const tag of [...(face.grants ?? []),...(face.effects ?? [])]) assert.ok(tags.includes(tag));
+      if (face.kind==='grant') assert.ok(face.grants?.length,imprint.name);
+      if (face.kind==='keyword') assert.ok(face.effects?.length && face.target,imprint.name);
     }
   }
   const run=newRun('validation');
@@ -104,7 +106,7 @@ test('elite and regular offer probabilities use the same catalogue',()=>{
 
 test('overlap clears only the affected upgrades and places the full imprint',()=>{
   const run=newRun('imprint');
-  const pattern=IMPRINTS.find(entry=>entry.edits.length===3)!;
+  const pattern=IMPRINTS.find(entry=>entry.edits.length===2)!;
   run.phase='reward';
   run.reward={imprints:[pattern.id],item:null};
   const hero=run.heroes[0];
@@ -214,59 +216,79 @@ test('elite gear is awarded once and shop purchases or treatment are limited',()
   assert.equal(run.heroes[0].wounds,0);
 });
 
-test('all six source slots are accounted for, including retired Pain and Death recipes',()=>{
-  const cover=JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as {
-    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;sourceKeywords:string[];keywordAudit?:Record<string,string>;face?:Face}[];
-  }[];
-  const retired=JSON.parse(readFileSync(new URL('../catalogue/source-healing.json',import.meta.url),'utf8'));
-  const pain=JSON.parse(readFileSync(new URL('../catalogue/retired-pain-imprints.json',import.meta.url),'utf8')) as {
-    imprint:{id:string;name:string;edits:{face:Face}[]}; sourceFaces:{hero:string;pips:number;keywords:string[];effect?:string}[];
-  }[];
-  const selfKill=JSON.parse(readFileSync(new URL('../catalogue/retired-self-kill-imprints.json',import.meta.url),'utf8')) as typeof pain;
-  assert.ok(pain.some(row=>row.sourceFaces.some(face=>face.effect==='selfDamage')));
-  assert.ok(selfKill.some(row=>row.sourceFaces.some(face=>face.keywords.includes('guilt'))));
-  assert.equal(selfKill.flatMap(item=>item.sourceFaces).filter(face=>face.keywords.includes('death')).length,6);
-  for (const {imprint} of selfKill) assert.ok(!imprintById[imprint.id]);
-  assert.ok(pain.some(item=>item.imprint.name==='Ember Engraving' && item.sourceFaces.some(face=>face.hero==='Coffin' && face.keywords.includes('pain'))));
-  for (const {imprint} of pain) {
-    assert.ok(imprint.edits.some(edit=>edit.face.tags?.includes('reckless')) ||
-      pain.find(row=>row.imprint.id===imprint.id)?.sourceFaces.some(face=>face.effect==='selfDamage'));
-    assert.ok(!imprintById[imprint.id]);
-  }
-  assert.equal(cover.length,128);
-  assert.ok(cover.some(record=>new Set(record.slots.map(slot=>slot.imprint).filter(Boolean)).size>1));
-  assert.ok(cover.some(record=>record.slots.some(slot=>slot.decision==='shared')));
-  for(const {hero,slots} of cover) {
+type SourceSlot = {
+  slot:number; position:string; rarity:Rarity; decision:string; authored:boolean; template:string|null;
+  imprint?:string; sourcePips:number|null; action:string; targeting:string; sourceKeywords:string[]; grants:string[];
+};
+const coverage = JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as
+  {hero:string; sourceFile:string; sourceLine:number; slots:SourceSlot[]}[];
+const sourceToKind = {
+  damage:'hit',shield:'block',mana:'charge',blank:'blank',recharge:'refresh',redirect:'taunt',
+  kill:'kill',reroll:'reroll',dodge:'dodge',undying:'undying',stun:'stun',grant:'grant',keyword:'keyword',
+} as const;
+const faceFor = (hero:string,slot:number) => {
+  const id=coverage.find(entry=>entry.hero===hero)!.slots[slot].imprint!;
+  return imprintById[id].edits.find(edit=>edit.slot===slot)!.face;
+};
+
+test('every live imprint exactly matches independently checked source slots',()=>{
+  const archive = JSON.parse(readFileSync(new URL('../catalogue/retired-imprint-chunks.json',import.meta.url),'utf8')) as
+    {hero:string;rarity:Rarity;reason:string;blockers:Record<string,string[]>;slots:SourceSlot[]}[];
+  const names = new Set<string>();
+  const referenced = new Map<string,Set<number>>();
+  const pairBands = [[0,1,'rare'],[2,3,'uncommon'],[4,5,'common']] as const;
+  const canonical = (tags:Tag[]=[])=>tags.map(tag=>tagName[tag].toLowerCase().replaceAll(' ','')).sort();
+  for (const {hero,slots,sourceFile,sourceLine} of coverage) {
+    assert.ok(!names.has(hero));
+    names.add(hero);
+    assert.match(sourceFile,/^HeroTypeBlob/);
+    assert.ok(sourceLine>0);
     assert.deepEqual(slots.map(slot=>slot.slot),[0,1,2,3,4,5]);
-    for(const slot of slots) {
-      if(slot.decision==='healing') {
-        assert.equal(slot.imprint,undefined);
-        assert.ok(retired.some((row:{hero?:string;slot:string})=>row.hero===hero));
-        continue;
+    for (const [a,b,rarity] of pairBands) {
+      const pair = [slots[a],slots[b]];
+      for (const slot of pair) assert.equal(slot.rarity,rarity);
+      const ids = new Set(pair.flatMap(slot=>slot.imprint ? [slot.imprint] : []));
+      assert.ok(ids.size<=1);
+      if (!ids.size) {
+        const retired = archive.find(row=>row.hero===hero && row.rarity===rarity);
+        assert.ok(retired,hero);
+        assert.deepEqual(retired.slots,pair);
+        if (retired.reason==='excluded') assert.ok(Object.keys(retired.blockers).length);
       }
-      if(slot.decision==='blank') { assert.equal(slot.imprint,undefined); continue; }
-      if(slot.decision==='pain'||slot.decision==='self-kill') {
-        assert.equal(slot.imprint,undefined);
-        const archive=slot.decision==='self-kill'?selfKill:pain;
-        assert.ok(archive.some(row=>row.imprint.id===slot.retiredImprint && row.sourceFaces.some(face=>face.hero===hero)));
-        continue;
-      }
-      assert.ok(!slot.sourceKeywords.includes('death'));
-      const imprinted=imprintById[slot.imprint!].edits.find(edit=>edit.slot===slot.slot);
-      assert.deepEqual(imprinted?.face,slot.face);
-      assert.deepEqual(Object.keys(slot.keywordAudit ?? {}),slot.sourceKeywords);
-      for (const tag of Object.values(slot.keywordAudit ?? {})) {
-        assert.ok(tag===slot.face?.kind || slot.face?.tags?.includes(tag as never),hero+' '+tag);
+      for (const slot of pair) {
+        if (!slot.imprint) {
+          assert.ok(!ids.size || !slot.authored || slot.template==='blankUnset');
+          continue;
+        }
+        assert.ok(slot.authored && slot.template && slot.template!=='blankUnset');
+        const imprint=imprintById[slot.imprint];
+        assert.equal(imprint.rarity,rarity);
+        const face=imprint.edits.find(edit=>edit.slot===slot.slot)!.face;
+        assert.equal(face.kind,sourceToKind[slot.action as keyof typeof sourceToKind],hero);
+        assert.equal(face.pips,slot.sourcePips ?? 0,hero+' '+slot.position);
+        const isGroup=slot.targeting==='everyone'||slot.targeting.startsWith('all ');
+        assert.equal(!!face.tags?.includes('group'),isGroup,hero);
+        assert.equal(!!face.tags?.includes('everyone'),slot.targeting==='everyone',hero);
+        const actual=face.kind==='keyword' ? face.effects : face.tags?.filter(tag=>tag!=='group'&&tag!=='everyone');
+        const expected=slot.sourceKeywords.map(key=>key.toLowerCase()).sort();
+        assert.deepEqual(canonical(actual),expected,hero+' '+slot.position);
+        assert.deepEqual(canonical(face.grants),slot.grants.map(key=>key.toLowerCase()).sort(),hero);
+        if (face.kind==='keyword') assert.equal(face.target,slot.targeting,hero);
+        const seen=referenced.get(imprint.id) ?? new Set();
+        seen.add(slot.slot);
+        referenced.set(imprint.id,seen);
       }
     }
   }
-  assert.ok(cover.find(record=>record.hero==='Leader')?.slots.some(slot=>slot.face?.kind==='refresh'));
-  const shipped=JSON.parse(readFileSync(new URL('../catalogue/shipped-healing.json',import.meta.url),'utf8'));
-  assert.equal(shipped.starters.length,2);
-  assert.equal(shipped.imprints.length,31);
-  assert.ok(shipped.imprints.some((item:{edits:{face:{tags?:string[]}}[]})=>
-    item.edits.some(edit=>edit.face.tags?.includes('selfHeal'))));
-  assert.ok(shipped.equipment.every(({id}:{id:string})=>!itemById[id]));
+  assert.equal(names.size,128);
+  assert.equal(referenced.size,IMPRINTS.length);
+  for (const imprint of IMPRINTS) assert.deepEqual([...referenced.get(imprint.id)!].sort(),imprint.edits.map(edit=>edit.slot));
+  assert.deepEqual(archive.find(row=>row.hero==='Coffin'&&row.rarity==='common')?.blockers,{right:['Pain'],rightmost:['Pain']});
+  assert.equal(archive.find(row=>row.hero==='Hoarder'&&row.rarity==='rare')?.slots[1].decision,'excluded');
+  assert.equal(archive.find(row=>row.hero==='Statue'&&row.rarity==='common')?.reason,'blank-only');
+  assert.equal(archive.find(row=>row.hero==='Mimic'&&row.rarity==='rare')?.reason,'unset or padding');
+  assert.deepEqual(faceFor('Tainted',0),f('blank',0,'stasis'));
+  assert.deepEqual(faceFor('Weaver',5),f('blank'));
 });
 
 test('each encounter uses six provenance-backed faces and seeded rolls survive reload',()=>{
@@ -568,69 +590,97 @@ test('existing saves resume after a final reroll or a queued finisher',()=>{
   assert.equal(loaded?.gold,15);
 });
 
-test('starter dice and imprint recipes follow their corresponding slot budgets',()=>{
+test('starter dice keep their existing slot budgets',()=>{
   const model=JSON.parse(readFileSync(new URL('../catalogue/face-balance.json',import.meta.url),'utf8'));
-  const budgetAudit=JSON.parse(readFileSync(new URL('../catalogue/imprint-budgets.json',import.meta.url),'utf8'));
-  const estimates=(face:Face)=>{
-    if(face.kind==='blank')return 0;
-    const [weight,cap]=model.kinds[face.kind];
-    const tags=face.tags??[];
-    if(face.kind==='grant') return tags.reduce((sum,tag)=>sum+model.grantValues[tag],0);
-    const value=weight*Math.min(face.pips,cap)+tags.reduce((sum,tag)=>sum+(model.fixedAdjustments[tag]??0)
-      +face.pips*(model.perPipAdjustments[tag]??0),0);
-    return Math.max(0,value)*tags.reduce((product,tag)=>product*(model.multipliers[tag]??1),1);
-  };
   for(const hero of newRun('slot-budget').heroes){
-    hero.faces.forEach((face,slot)=>assert.ok(Math.abs(estimates(face)-model.starterSlots[slot])<=.5,
-      hero.name+' slot '+slot));
+    hero.faces.forEach((face,slot)=>{
+      const estimate=face.kind==='blank' ? 0 : model.kinds[face.kind][0]*face.pips
+        +(face.tags ?? []).reduce((value,tag)=>value+(model.fixedAdjustments[tag] ?? 0)
+          +(model.perPipAdjustments[tag] ?? 0)*face.pips,0);
+      assert.ok(Math.abs(estimate-model.starterSlots[slot])<=.5,hero.name+' slot '+slot);
+    });
     assert.equal(hero.faces[5].kind,'blank');
-  }
-  assert.equal(Object.keys(budgetAudit).length,IMPRINTS.length);
-  for(const imprint of IMPRINTS){
-    assert.ok(imprint.edits.every(edit=>!edit.face.tags?.includes('reckless')));
-    const total=imprint.edits.reduce((sum,edit)=>sum+model.starterSlots[edit.slot]*model.imprintMultiplier,0);
-    const bonus=(imprint.edits.length-1)*model.extraValuePerAdditionalSlot;
-    const target=Math.max(model.minimumImprintValue,total+bonus);
-    const audit=budgetAudit[imprint.id];
-    assert.equal(audit.target,target);
-    assert.equal(audit.faces.length,imprint.edits.length);
-    imprint.edits.forEach((edit,index)=>assert.ok(Math.abs(estimates(edit.face)-audit.faces[index])<.011));
-    const outOfBand = Math.abs(audit.value-target)>model.maximumBudgetDeviation+.001 ||
-      imprint.edits.some((edit,index)=>{
-        const desired=model.starterSlots[edit.slot]*model.imprintMultiplier+bonus/imprint.edits.length;
-        return Math.abs(audit.faces[index]-desired)>model.maximumSlotDeviation+.007;
-      });
-    assert.equal(Boolean(audit.exception),outOfBand,imprint.name);
   }
 });
 
-test('Shard Sigil generates mana from empty and restores old zero-pip copies in saves',()=>{
-  const imprint=imprintById['imprint-167'];
-  const left=imprint.edits.find(edit=>edit.slot===0)!.face;
-  assert.equal(imprint.name,'Shard Sigil');
-  assert.deepEqual(left,f('charge',4,'charged'));
-  const run=newRun('old-shard-sigil');
-  const hero=run.heroes[0];
-  hero.faces[0]=f('charge',0);
-  hero.faces[3]=f('hit',0,'charged','once');
-  hero.faces[4]=f('grant',0,'growth');
-  hero.upgrades[0]=1;
+test('authored zero pips survive application and loading and use their conditional values',()=>{
+  const weaver=faceFor('Weaver',0);
+  const sparky=faceFor('Sparky',2);
+  const reflection=faceFor('Reflection',1);
+  assert.deepEqual(weaver,f('charge',0,'charged'));
+  assert.deepEqual(sparky,f('hit',0,'charged','once'));
+  assert.deepEqual(reflection,f('hit',0,'copyPips','once'));
+  const reward=newRun('weaver-draft');
+  const id=coverage.find(h=>h.hero==='Weaver')!.slots[0].imprint!;
+  reward.phase='reward';
+  reward.reward={imprints:[id],item:null};
+  assert.ok(applyImprint(reward,id,0));
+  assert.deepEqual(loadRun(JSON.stringify(reward))?.heroes[0].faces[0],weaver);
+  const {run,fight,ctx}=keywordFight(weaver,sparky,reflection);
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,ctx).charge,0);
+  fight.charge=2;
+  assert.equal(planned(fight,ctx).charge,4);
+  assert.ok(act(run,{source:1,target:0}));
+  assert.ok(act(run,{source:2,target:0}));
+  assert.equal(planned(fight,ctx).foes[0].hp,62);
+});
+
+test('Alien applies only the stated keyword effects and grants do not leak into Copycat',()=>{
+  const {run,fight,ctx}=keywordFight(faceFor('Alien',0),faceFor('Alien',1),faceFor('Alien',2),
+    {kind:'grant',pips:0,grants:['selfBlock']},f('hit',2,'copycat'));
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,ctx).foes[0].hp,70);
+  assert.equal(planned(fight,ctx).foes[0].poison,2);
+  assert.ok(act(run,{source:1,target:0}));
+  assert.ok(act(run,{source:2,target:1}));
+  assert.ok(act(run,{source:3,target:1}));
+  assert.ok(act(run,{source:4,target:0}));
+  const draft=planned(fight,ctx);
+  assert.equal(draft.foes[0].hp,65);
+  assert.equal(draft.team[1].guard,3);
+  assert.equal(draft.team[4].guard,0);
+  assert.deepEqual(draft.team[1].granted,['selfBlock']);
+});
+
+test('Boned triggers on rolls and manual uses, previews overflow, and survives reload and undo',()=>{
+  const entry=faceFor('Meddler',4);
+  assert.deepEqual(entry,f('charge',1,'boned','cantrip'));
+  const run=newRun('boned-roll');
+  run.heroes[0].faces.fill(entry);
   travel(run,run.map.starts[0]);
-  rollDice(run);
-  setActions(run);
-  run.fight!.rolled[0]=0;
-  const repair=loadRun(JSON.stringify(run))!;
-  assert.deepEqual(repair.heroes[0].faces[0],left);
-  assert.deepEqual(repair.heroes[0].faces[3],f('hit',1,'charged','once'));
-  assert.deepEqual(repair.heroes[0].faces[4],hero.faces[4]);
-  assert.deepEqual(repair.heroes[0].faces[5],hero.faces[5]);
-  assert.equal(repair.heroes[0].upgrades[0],1);
-  assert.deepEqual(loadRun(JSON.stringify(repair)),repair);
-  const battle=repair.fight!;
-  assert.ok(act(repair,{source:0,target:0}));
-  assert.equal(planned(battle,fightContext(repair)).charge,5);
-  battle.charge=2;
-  assert.equal(planned(battle,fightContext(repair)).charge,9);
+  const fight=run.fight!;
+  fight.foes[0].hp=99;
+  for(const _ of [0,1,2]) assert.ok(rollDice(run));
+  assert.equal(fight.charge,3);
+  assert.equal(fight.foes.filter(foe=>foe.summoned).length,3);
+  assert.ok(fight.foes.filter(foe=>foe.summoned).every(foe=>foe.rolled===-1));
+  const ctx=fightContext(run);
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,ctx).pendingBones,1);
+  const reloaded=loadRun(JSON.stringify(run))!;
+  assert.equal(planned(reloaded.fight!,ctx).pendingBones,1);
+  assert.ok(undo(reloaded));
+  assert.equal(planned(reloaded.fight!,ctx).pendingBones,0);
+  assert.ok(commit(run));
+  assert.equal(run.fight!.pendingBones,1);
+  assert.ok(run.fight!.foes.filter(foe=>foe.summoned).every(foe=>foe.rolled>=0));
+  assert.deepEqual(bones.dice.map(face=>face.pips),[4,4,4,4,3,3]);
+});
+
+test('Bones deaths chain through adjacent enemies and fill the open slots',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',4));
+  fight.foes[0].hp=1;
+  fight.foes[0].targets=[];
+  const summon={...fight.foes[0],...bones,summoned:true,rolled:-1};
+  fight.foes.push({...summon,key:'enemy-1',hp:1},{...summon,key:'enemy-2'});
+  fight.pendingBones=1;
+  assert.ok(act(run,{source:0,target:2}));
+  const draft=planned(fight,ctx);
+  assert.deepEqual(draft.foes.map(enemy=>enemy.hp),[0,0,0,4]);
+  assert.equal(draft.pendingBones,0);
+  assert.equal(run.phase,'fight');
+  assert.equal(forecastEnemyTurn(draft,ctx).intents[3].state,'pending');
 });
 
 test('old runs keep installed faces and get current offers in pending drafts',()=>{
@@ -640,6 +690,7 @@ test('old runs keep installed faces and get current offers in pending drafts',()
   assert.ok(!imprintById[retired]);
   run.phase='reward';
   run.heroes[0].faces[4]=f('block',3,'reckless');
+  run.heroes[0].faces[5]=f('charge',0);
   run.reward={imprints:[retired,valid],item:null};
   const snapshot=JSON.stringify(run);
   const loaded=loadRun(snapshot)!;
@@ -651,5 +702,10 @@ test('old runs keep installed faces and get current offers in pending drafts',()
   run.phase='shop';
   run.reward=null;
   run.shop={imprints:[retired,valid],items:[],treated:false};
-  assert.deepEqual(loadRun(JSON.stringify(run))?.shop?.imprints,[valid]);
+  const shopSave=JSON.stringify(run);
+  const offers=loadRun(shopSave)!.shop!.imprints;
+  assert.equal(offers.length,2);
+  assert.equal(offers[1],valid);
+  assert.ok(offers.every(id=>imprintById[id]));
+  assert.deepEqual(loadRun(shopSave)?.shop?.imprints,offers);
 });

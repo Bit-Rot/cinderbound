@@ -42,6 +42,10 @@ const stalker = enemy('Crown Stalker','◭',14,...twice(arrow(5)),...twice(arrow
 const choir = enemy('Dusk Cantor','❖',11,...twice(damage('Blind','dmgAll',2,2,'group')),...twice(damage('Blind','dmgAll',1,1,'group')),...twice(damage('Blind','dmgAll',1,1,'group')));
 const blade = enemy('Cinder Blade','▣',17,...twice(stomp(1)),...twice(sword(3)),...twice(stomp(1)));
 
+export const bones = enemy('Bones','☠',4,
+  ...twice(damage('Bones','bone',4,4)),...twice(damage('Bones','bone',4,4)),
+  ...twice(damage('Bones','bone',3,3)));
+
 const normal: EnemyDef[][][] = [
   [[skulker],[ember,skulker],[pike,ember],[skulker,skulker,{...ember,backRow:true}]],
   [[hound,glass],[husk],[husk,{...glass,backRow:true}],[hound,hound,glass]],
