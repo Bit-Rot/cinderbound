@@ -7,7 +7,16 @@ from pathlib import Path
 from imprint_source import arguments, cells
 
 ROOT = Path(__file__).resolve().parents[1]
-DISPLAY = """Grave Rattle|Driftwood|Ash Bow|Holloweye|Dusk Wraith|Coal Nibbler|Lantern Spark|Pitch Droplet|Flint Stinger|Thread Crawler|Wax Dart| Ossuary|False Glimmer|Lockbox|Briar Hook|Soot Grifter|Iron Hyena|Mire Husk|False Husk|Glass Hound|Veiled Hound|Copper Coil|Prism Sentinel|Sixfold|Ash Zealot|Cinder Saber|Gate Lookout|Blight Courier|Road Marauder|Powder Cask|Clinker Guard|Mana Well|Ash Marshal|Dusk Cantor|Ember Chirurgeon|Pitch Mound|Moon Jackal|Kiln Ogre|Furnace Jinx|Forked Maw|Vault Echo|Iron Tusk|Splinter Husk|Shard Bastion|Mossback|Glasswing|Verdigris Hex|Copper Hex|Soot Hex|Gaze Adder|Fivefold Maw|Kiln Eye|Briar Regent|Hollow Wail|Pitch Matriarch|Ossuary Regent|Mossback Elder|Obsidian Bastion|Silk Regent|Blight Crown|Mirror Fiend|Crown Drake|Mana Leech|Gilded Vault|Iron Carillon|Red Masque|Dusk Clock|Ash Sovereign|Glasswing Shell|Briar Kernel|Drake Shell""".split('|')
+# Generic archetypes use their source labels. Distinct named counterparts have original labels.
+DISPLAY = {
+    'Slimelet': 'Pitch Droplet', 'Z0mbie': 'False Husk', 'Grandma': 'Veiled Hound',
+    'Sudul': 'Sixfold', 'Blind': 'Dusk Cantor', 'Wizz': 'Ember Chirurgeon',
+    'Slimer': 'Pitch Mound', 'Chomp': 'Forked Maw', 'Caw': 'Glasswing',
+    'Magrat': 'Verdigris Hex', 'Gytha': 'Copper Hex', 'Agnes': 'Soot Hex',
+    'Tarantus': 'Silk Regent', 'Rotten': 'Blight Crown', 'Hexia': 'Mirror Fiend',
+    'Madness': 'Red Masque', 'Inevitable': 'Dusk Clock', 'The Hand': 'Ash Sovereign',
+    'Caw Egg': 'Glasswing Shell',
+}
 # These are gameplay traits. The source has additional presentation and power-estimate traits.
 TRAITS = {
     'Bones': [('burst',1)], 'Log':[('fleeKind',1)], 'Archer':[('back',1)], 'Sniper':[('back',1)],
@@ -130,12 +139,13 @@ def build(source, reference):
     file = content/'type/blob/monster/MonsterTypeBlobBasic.java'
     text = file.read_text(encoding='utf8')
     raw = list(re.finditer(r'new MTBill\(EntSize\.(\w+)\)\s*\.name\("([^"]+)"\)',text))
-    assert len(raw) == len(DISPLAY) == 71
+    assert len(raw) == 71
+    assert set(DISPLAY) <= {entry[2] for entry in raw}
     tables = template_tables(content)
     notes = read_tables(reference)
     roster = []
     expressions = {}
-    for i,(entry,name) in enumerate(zip(raw,DISPLAY)):
+    for i,entry in enumerate(raw):
         size, source_name = entry.groups()
         block = text[entry.end():text.index('.bEntType()',entry.end())]
         hp = int(re.search(r'\.hp\((\d+)\)',block)[1])
@@ -158,7 +168,7 @@ def build(source, reference):
         traits, raw_traits = hp_filters(source_name,block)
         cap = re.search(r'\.max\((\d+)\)',block)
         minimum = re.search(r'\.min\((\d+)\)',block)
-        roster.append(dict(id=f'foe-{i+1:02d}',name=name.strip(),hp=hp,size=size,
+        roster.append(dict(id=f'foe-{i+1:02d}',name=DISPLAY.get(source_name,source_name),hp=hp,size=size,
                            maxPerFight=int(cap[1]) if cap else 1 if '.makeUnique()' in block else 5000,
                            minPerFight=int(minimum[1]) if minimum else 0,
                            icon='☠' if source_name=='Bones' else {'small':'❖','reg':'◭','big':'▣','huge':'♛'}[size],
@@ -197,7 +207,7 @@ def build(source, reference):
 
 
 def documentation(data):
-    rows = ['# Enemy source mapping','','The campaign uses original enemy presentation and encounter formations.',
+    rows = ['# Enemy source mapping','','Generic enemies share their source labels. Inspect any distinct counterpart’s die to see its source name.',
             'Reference HP, die order, and effects are audited against the local Java definitions and Analysis.md. Each entry also has a [campaign lineup witness](enemy-placements.json).',
             'Sides are listed in die order with their printed pips and source keywords.', '', '| Cinderbound enemy | Source enemy | HP | Printed sides | Traits | Source pools |', '| --- | --- | --- | --- | --- | --- |']
     for r in data['enemies']:

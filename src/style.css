@@ -257,6 +257,7 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
 }
 .inspect-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
 .inspect-header h2 { font-size:1.03rem; color:var(--accent-light); }
+.inspect-source { color:var(--muted); font-size:.82rem; }
 .inspect-close {
   min-height:34px; width:36px; border:1px solid var(--line); border-radius:6px; padding:0;
   background:var(--night); font-size:1.3rem; line-height:1;

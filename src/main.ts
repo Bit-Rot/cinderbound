@@ -333,7 +333,8 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]; prev
     });
     enemyDie.dataset.rolledSlot=String(foe.rolled);
     enemyDie.append(faceBadge(face??{kind:'blank',pips:0},true));
-    inspectDie(enemyDie,{name:foe.name,faces,rolled:foe.rolled,enemy:true});
+    const origin = foe.id ? enemyById[foe.id]?.source.monster : undefined;
+    inspectDie(enemyDie,{name:foe.name,sourceName:origin===foe.name ? undefined : origin,faces,rolled:foe.rolled,enemy:true});
     enemies.append(el('div','enemy-row',enemyDie,node));
   }
 

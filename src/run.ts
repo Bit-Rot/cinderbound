@@ -1,5 +1,5 @@
 import { IMPRINTS, ITEMS, events, imprintAliases, imprintById, itemById, startingParty } from './content.ts';
-import { assignEncounters } from './enemies.ts';
+import { assignEncounters, enemyById } from './enemies.ts';
 import { health, maximum } from './equipment.ts';
 import { battleEnded, canEndTurn, combatDie, context, enemyPhase, hasEnemies, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
@@ -59,6 +59,10 @@ export function loadRun(raw: string | null): Run | null {
     assignEncounters(value.map.rooms,value.seed,value.act);
     const fight=value.phase==='fight' ? value.fight : null;
     if (fight) {
+      for (const foe of fight.foes) {
+        const definition = foe.id && enemyById[foe.id];
+        if (definition) foe.name = definition.name;
+      }
       const draft=planned(fight,fightContext(value));
       if (battleEnded(draft)) {
         value.fight=draft;

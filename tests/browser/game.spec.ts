@@ -213,11 +213,11 @@ test('enemy dice show the rolled slot and open without consuming the selected ac
   await page.locator('[data-focus="die-0"]').click();
   const target=page.locator('.enemy.legal').first();
   await expect(target).toBeVisible();
-  const enemyDie=page.getByRole('button',{name:/Inspect Coal Nibbler die/});
+  const enemyDie=page.getByRole('button',{name:/Inspect Rat die/});
   const rolled=String(fixture.fight!.foes[0].rolled);
   await expect(enemyDie).toHaveAttribute('data-rolled-slot',rolled);
   if(isMobile) await enemyDie.tap(); else await enemyDie.press('Enter');
-  const inspector=page.getByRole('dialog',{name:'Coal Nibbler die faces'});
+  const inspector=page.getByRole('dialog',{name:'Rat die faces'});
   await expect(inspector).toBeVisible();
   await expect(inspector.locator('.inspect-face')).toHaveCount(6);
   await expect(inspector.locator('.rolled-face')).toHaveAttribute('data-slot',rolled);
@@ -347,24 +347,24 @@ test('Boned summons an inspectable enemy on a roll and previews a manual summon'
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await page.getByRole('button',{name:'Roll dice'}).click();
-  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toBeVisible();
-  const inspect=page.getByRole('button',{name:'Inspect Grave Rattle die',exact:true});
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toBeVisible();
+  const inspect=page.getByRole('button',{name:'Inspect Bones die',exact:true});
   await inspect.click();
-  const chart=page.getByRole('dialog',{name:'Grave Rattle die faces'});
+  const chart=page.getByRole('dialog',{name:'Bones die faces'});
   await expect(chart.locator('.inspect-face')).toHaveCount(6);
   await expect(chart.getByRole('button',{name:'Left · Damage 4'})).toBeVisible();
   await expect(chart.getByRole('button',{name:'Rightmost · Damage 3'})).toBeVisible();
   await chart.getByRole('button',{name:'Close die faces'}).click();
   await page.getByRole('button',{name:'Done rolling'}).click();
   await page.locator('[data-focus="die-0"]').click();
-  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(2);
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
   await page.reload();
   await page.getByRole('button',{name:'Continue'}).click();
-  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(2);
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(2);
   await page.getByRole('button',{name:'Undo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Grave Rattle · Summoned',exact:true})).toHaveCount(1);
+  await expect(page.getByRole('button',{name:'Bones · Summoned',exact:true})).toHaveCount(1);
   await page.getByRole('button',{name:'End turn',exact:true}).click();
-  await expect(page.getByRole('button',{name:/^Grave Rattle · Attack [34]/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Bones · Attack [34]/})).toBeVisible();
 });
 
 test('four enemy rows fit mobile and healing arrows point to the enemy side',async({page})=>{
@@ -383,7 +383,12 @@ test('four enemy rows fit mobile and healing arrows point to the enemy side',asy
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await expect(page.locator('.enemy-row')).toHaveCount(4);
-  await expect(page.getByRole('button',{name:/^Inspect Ember Chirurgeon.*Heal 3/})).toBeVisible();
+  const healer=page.getByRole('button',{name:/^Inspect Ember Chirurgeon.*Heal 3/});
+  await expect(healer).toBeVisible();
+  await healer.click();
+  const inspection=page.getByRole('dialog',{name:'Ember Chirurgeon die faces'});
+  await expect(inspection.getByText('Slice & Dice · Wizz',{exact:true})).toBeVisible();
+  await inspection.getByRole('button',{name:'Close die faces'}).click();
   await expect(page.locator('.intent-arrows')).toHaveAttribute('data-links',/0:foe-1/);
   const enemies=(await page.locator('.enemy-list').boundingBox())!;
   const controls=(await page.locator('.turnbar').boundingBox())!;
@@ -404,7 +409,7 @@ test('an attack on everyone previews allies spawned earlier in the enemy turn',a
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
   await expect(page.locator('.enemy-row')).toHaveCount(2);
-  await expect(page.getByRole('button',{name:/^Blight Courier.*Grave Rattle/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Carrier.*Bones/})).toBeVisible();
   await expect(page.locator('.intent-arrows')).toHaveAttribute('data-links',/1:foe-0/);
 });
 

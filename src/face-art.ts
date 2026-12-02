@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import { bones } from './enemies.ts';
 import type { DisplayFace, Tag } from './types.ts';
 
 // Image IDs come from Reedmark's editor library.
@@ -101,7 +102,7 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   selfHeal: {image:'heart',text:'The user regains HP equal to the resolved pips.'},
   vitality: {image:'heart',text:'Increase maximum HP by the resolved pips for this fight.'},
   possessed: {image:'target',text:'This face targets as though it belongs to the other side.'},
-  boned: { image: 'skull', text: 'Summon an enemy Grave Rattle when this face is used.' },
+  boned: { image: 'skull', text: 'Summon '+bones.name+' when this face is used.' },
   damageEffect: { image: 'sword', text: 'Deal damage to the target equal to the resolved pips.' },
   shieldEffect: { image: 'shield', text: 'Give the target Block equal to the resolved pips.' },
 };

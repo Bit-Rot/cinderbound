@@ -2,7 +2,7 @@
   "enemies": [
     {
       "id": "foe-01",
-      "name": "Grave Rattle",
+      "name": "Bones",
       "hp": 4,
       "size": "small",
       "maxPerFight": 4,
@@ -105,7 +105,7 @@
     },
     {
       "id": "foe-02",
-      "name": "Driftwood",
+      "name": "Log",
       "hp": 3,
       "size": "small",
       "maxPerFight": 2,
@@ -208,7 +208,7 @@
     },
     {
       "id": "foe-03",
-      "name": "Ash Bow",
+      "name": "Archer",
       "hp": 2,
       "size": "small",
       "maxPerFight": 4,
@@ -309,7 +309,7 @@
     },
     {
       "id": "foe-04",
-      "name": "Holloweye",
+      "name": "Sniper",
       "hp": 3,
       "size": "small",
       "maxPerFight": 4,
@@ -420,7 +420,7 @@
     },
     {
       "id": "foe-05",
-      "name": "Dusk Wraith",
+      "name": "Shade",
       "hp": 5,
       "size": "small",
       "maxPerFight": 2,
@@ -553,7 +553,7 @@
     },
     {
       "id": "foe-06",
-      "name": "Coal Nibbler",
+      "name": "Rat",
       "hp": 3,
       "size": "small",
       "maxPerFight": 5000,
@@ -649,7 +649,7 @@
     },
     {
       "id": "foe-07",
-      "name": "Lantern Spark",
+      "name": "Wisp",
       "hp": 5,
       "size": "small",
       "maxPerFight": 5,
@@ -872,7 +872,7 @@
     },
     {
       "id": "foe-09",
-      "name": "Flint Stinger",
+      "name": "Imp",
       "hp": 4,
       "size": "small",
       "maxPerFight": 5000,
@@ -990,7 +990,7 @@
     },
     {
       "id": "foe-10",
-      "name": "Thread Crawler",
+      "name": "Spider",
       "hp": 4,
       "size": "small",
       "maxPerFight": 5000,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "foe-11",
-      "name": "Wax Dart",
+      "name": "Bee",
       "hp": 2,
       "size": "small",
       "maxPerFight": 5000,
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "foe-12",
-      "name": "Ossuary",
+      "name": "Grave",
       "hp": 3,
       "size": "small",
       "maxPerFight": 4,
@@ -1311,7 +1311,7 @@
     },
     {
       "id": "foe-13",
-      "name": "False Glimmer",
+      "name": "Illusion",
       "hp": 1,
       "size": "small",
       "maxPerFight": 4,
@@ -1437,7 +1437,7 @@
     },
     {
       "id": "foe-14",
-      "name": "Lockbox",
+      "name": "Chest",
       "hp": 5,
       "size": "small",
       "maxPerFight": 1,
@@ -1559,7 +1559,7 @@
     },
     {
       "id": "foe-15",
-      "name": "Briar Hook",
+      "name": "Thorn",
       "hp": 2,
       "size": "small",
       "maxPerFight": 2,
@@ -1697,7 +1697,7 @@
     },
     {
       "id": "foe-16",
-      "name": "Soot Grifter",
+      "name": "Goblin",
       "hp": 5,
       "size": "reg",
       "maxPerFight": 2,
@@ -1820,7 +1820,7 @@
     },
     {
       "id": "foe-17",
-      "name": "Iron Hyena",
+      "name": "Gnoll",
       "hp": 3,
       "size": "reg",
       "maxPerFight": 5000,
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "foe-18",
-      "name": "Mire Husk",
+      "name": "Zombie",
       "hp": 10,
       "size": "reg",
       "maxPerFight": 3,
@@ -2219,7 +2219,7 @@
     },
     {
       "id": "foe-20",
-      "name": "Glass Hound",
+      "name": "Wolf",
       "hp": 6,
       "size": "reg",
       "maxPerFight": 5000,
@@ -2431,7 +2431,7 @@
     },
     {
       "id": "foe-22",
-      "name": "Copper Coil",
+      "name": "Snake",
       "hp": 5,
       "size": "reg",
       "maxPerFight": 4,
@@ -2557,7 +2557,7 @@
     },
     {
       "id": "foe-23",
-      "name": "Prism Sentinel",
+      "name": "Quartz",
       "hp": 7,
       "size": "reg",
       "maxPerFight": 5000,
@@ -2788,7 +2788,7 @@
     },
     {
       "id": "foe-25",
-      "name": "Ash Zealot",
+      "name": "Fanatic",
       "hp": 13,
       "size": "reg",
       "maxPerFight": 4,
@@ -2914,7 +2914,7 @@
     },
     {
       "id": "foe-26",
-      "name": "Cinder Saber",
+      "name": "Saber",
       "hp": 10,
       "size": "reg",
       "maxPerFight": 5000,
@@ -3025,7 +3025,7 @@
     },
     {
       "id": "foe-27",
-      "name": "Gate Lookout",
+      "name": "Militia",
       "hp": 7,
       "size": "reg",
       "maxPerFight": 2,
@@ -3128,7 +3128,7 @@
     },
     {
       "id": "foe-28",
-      "name": "Blight Courier",
+      "name": "Carrier",
       "hp": 10,
       "size": "reg",
       "maxPerFight": 5000,
@@ -3246,7 +3246,7 @@
     },
     {
       "id": "foe-29",
-      "name": "Road Marauder",
+      "name": "Bandit",
       "hp": 8,
       "size": "reg",
       "maxPerFight": 5000,
@@ -3359,7 +3359,7 @@
     },
     {
       "id": "foe-30",
-      "name": "Powder Cask",
+      "name": "Barrel",
       "hp": 6,
       "size": "reg",
       "maxPerFight": 1,
@@ -3462,7 +3462,7 @@
     },
     {
       "id": "foe-31",
-      "name": "Clinker Guard",
+      "name": "Golem",
       "hp": 2,
       "size": "reg",
       "maxPerFight": 5000,
@@ -3585,7 +3585,7 @@
     },
     {
       "id": "foe-32",
-      "name": "Mana Well",
+      "name": "Fountain",
       "hp": 6,
       "size": "reg",
       "maxPerFight": 1,
@@ -3688,7 +3688,7 @@
     },
     {
       "id": "foe-33",
-      "name": "Ash Marshal",
+      "name": "Warchief",
       "hp": 6,
       "size": "reg",
       "maxPerFight": 1,
@@ -4175,7 +4175,7 @@
     },
     {
       "id": "foe-37",
-      "name": "Moon Jackal",
+      "name": "Alpha",
       "hp": 13,
       "size": "big",
       "maxPerFight": 5000,
@@ -4283,7 +4283,7 @@
     },
     {
       "id": "foe-38",
-      "name": "Kiln Ogre",
+      "name": "Ogre",
       "hp": 10,
       "size": "big",
       "maxPerFight": 5000,
@@ -4412,7 +4412,7 @@
     },
     {
       "id": "foe-39",
-      "name": "Furnace Jinx",
+      "name": "Demon",
       "hp": 12,
       "size": "big",
       "maxPerFight": 5000,
@@ -4659,7 +4659,7 @@
     },
     {
       "id": "foe-41",
-      "name": "Vault Echo",
+      "name": "Ghost",
       "hp": 6,
       "size": "big",
       "maxPerFight": 5000,
@@ -4794,7 +4794,7 @@
     },
     {
       "id": "foe-42",
-      "name": "Iron Tusk",
+      "name": "Boar",
       "hp": 7,
       "size": "big",
       "maxPerFight": 5000,
@@ -4899,7 +4899,7 @@
     },
     {
       "id": "foe-43",
-      "name": "Splinter Husk",
+      "name": "Spiker",
       "hp": 13,
       "size": "big",
       "maxPerFight": 1,
@@ -5008,7 +5008,7 @@
     },
     {
       "id": "foe-44",
-      "name": "Shard Bastion",
+      "name": "Slate",
       "hp": 5,
       "size": "big",
       "maxPerFight": 5000,
@@ -5117,7 +5117,7 @@
     },
     {
       "id": "foe-45",
-      "name": "Mossback",
+      "name": "Troll",
       "hp": 15,
       "size": "big",
       "maxPerFight": 5000,
@@ -5761,7 +5761,7 @@
     },
     {
       "id": "foe-50",
-      "name": "Gaze Adder",
+      "name": "Basilisk",
       "hp": 12,
       "size": "big",
       "maxPerFight": 2,
@@ -5896,7 +5896,7 @@
     },
     {
       "id": "foe-51",
-      "name": "Fivefold Maw",
+      "name": "Hydra",
       "hp": 20,
       "size": "big",
       "maxPerFight": 2,
@@ -6021,7 +6021,7 @@
     },
     {
       "id": "foe-52",
-      "name": "Kiln Eye",
+      "name": "Cyclops",
       "hp": 15,
       "size": "big",
       "maxPerFight": 2,
@@ -6148,7 +6148,7 @@
     },
     {
       "id": "foe-53",
-      "name": "Briar Regent",
+      "name": "Bramble",
       "hp": 11,
       "size": "big",
       "maxPerFight": 2,
@@ -6271,7 +6271,7 @@
     },
     {
       "id": "foe-54",
-      "name": "Hollow Wail",
+      "name": "Banshee",
       "hp": 10,
       "size": "big",
       "maxPerFight": 1,
@@ -6404,7 +6404,7 @@
     },
     {
       "id": "foe-55",
-      "name": "Pitch Matriarch",
+      "name": "Slime Queen",
       "hp": 13,
       "size": "huge",
       "maxPerFight": 1,
@@ -6532,7 +6532,7 @@
     },
     {
       "id": "foe-56",
-      "name": "Ossuary Regent",
+      "name": "Lich",
       "hp": 20,
       "size": "huge",
       "maxPerFight": 5000,
@@ -6669,7 +6669,7 @@
     },
     {
       "id": "foe-57",
-      "name": "Mossback Elder",
+      "name": "Troll King",
       "hp": 20,
       "size": "huge",
       "maxPerFight": 1,
@@ -6800,7 +6800,7 @@
     },
     {
       "id": "foe-58",
-      "name": "Obsidian Bastion",
+      "name": "Basalt",
       "hp": 35,
       "size": "huge",
       "maxPerFight": 1,
@@ -7309,7 +7309,7 @@
     },
     {
       "id": "foe-62",
-      "name": "Crown Drake",
+      "name": "Dragon",
       "hp": 40,
       "size": "huge",
       "maxPerFight": 5000,
@@ -7435,7 +7435,7 @@
     },
     {
       "id": "foe-63",
-      "name": "Mana Leech",
+      "name": "Baron",
       "hp": 25,
       "size": "huge",
       "maxPerFight": 1,
@@ -7581,7 +7581,7 @@
     },
     {
       "id": "foe-64",
-      "name": "Gilded Vault",
+      "name": "Sarcophagus",
       "hp": 15,
       "size": "huge",
       "maxPerFight": 5000,
@@ -7720,7 +7720,7 @@
     },
     {
       "id": "foe-65",
-      "name": "Iron Carillon",
+      "name": "Bell",
       "hp": 21,
       "size": "huge",
       "maxPerFight": 1,
@@ -8373,7 +8373,7 @@
     },
     {
       "id": "foe-70",
-      "name": "Briar Kernel",
+      "name": "Seed",
       "hp": 1,
       "size": "small",
       "maxPerFight": 5000,
@@ -8487,7 +8487,7 @@
     },
     {
       "id": "foe-71",
-      "name": "Drake Shell",
+      "name": "Dragon Egg",
       "hp": 6,
       "size": "reg",
       "maxPerFight": 5000,

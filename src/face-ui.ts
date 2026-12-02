@@ -6,7 +6,7 @@ import type { DisplayFace, Tag } from './types.ts';
 export const netOrder = [2, 0, 1, 4, 5, 3];
 type DieInspection = {
   name: string; faces: readonly (DisplayFace | undefined)[]; rolled?: number;
-  title?: string; edits?: readonly number[]; hover?: boolean; enemy?: boolean;
+  title?: string; sourceName?: string; edits?: readonly number[]; hover?: boolean; enemy?: boolean;
 };
 const dice = new WeakMap<HTMLElement, DieInspection>();
 const faces = new WeakMap<HTMLElement, DisplayFace>();
@@ -286,7 +286,9 @@ export class FaceInspector {
       chart.append(tile);
     }
     select(active);
-    this.panel.replaceChildren(el('div','inspect-header',el('h2','',die.title ?? die.name+'’s die'),close),chart,detail);
+    const heading = el('div','',el('h2','',die.title ?? die.name+'’s die'),
+      ...(die.sourceName ? [el('p','inspect-source','Slice & Dice · '+die.sourceName)] : []));
+    this.panel.replaceChildren(el('div','inspect-header',heading,close),chart,detail);
     anchor.setAttribute('aria-expanded','true');
     anchor.setAttribute('aria-controls',this.panel.id);
     this.present(anchor,true);

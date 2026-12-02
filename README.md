@@ -42,7 +42,7 @@ Edit the [scoring settings](catalogue/face-balance.json) and run `npm run balanc
 
 The campaign has 74 enemy counterparts, including three sigils on optional late Act III elite paths. [Enemy mapping](catalogue/enemy-mapping.md) records source HP, dice, traits, and zone memberships. [Campaign placements](catalogue/enemy-placements.json) gives a seeded starting lineup for every enemy. The map assigns a deterministic encounter to each combat room, including the boss shown at the top.
 
-Enemy intents show the rolled action and its targets, including healing and summons. The board holds four active enemies and fills openings from the reinforcement queue. Summons get a rolled action on the next turn. Boned summons a Grave Rattle, the Bones counterpart.
+Enemy intents show the rolled action and its targets, including healing and summons. The board holds four active enemies and fills openings from the reinforcement queue. Summons get a rolled action on the next turn. Boned summons Bones. A distinct counterpart’s die inspection shows its Slice & Dice source name.
 
 Use `py scripts/catalogue.py <SnD Analysis directory> <SnD Reference directory> --check` for imprint sources, `node scripts/check-enemy-sources.ts <SnD Analysis directory> <SnD Reference directory>` for the enemy catalogue, and `node scripts/audit-enemy-encounters.ts` for campaign coverage. The local reference files are optional for building and playing.
 

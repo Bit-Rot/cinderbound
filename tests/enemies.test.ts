@@ -274,6 +274,15 @@ test('spell damage stops before dice-only HP, and Vitality adds empty HP after h
   assert.equal(healed.max,8);
 });
 
+test('a saved encounter uses the current name and preserves its rolled die',()=>{
+  const {run,fight}=fixture(['Rat']);
+  fight.foes[0].name='Coal Nibbler';
+  const loaded=loadRun(JSON.stringify(run))!.fight!.foes[0];
+  assert.equal(loaded.name,def('Rat').source.monster);
+  assert.equal(loaded.rolled,fight.foes[0].rolled);
+  assert.deepEqual(loaded.dice,fight.foes[0].dice);
+});
+
 test('legacy maps gain stable encounter assignments while an active die and queue are retained',()=>{
   const {run,fight}=fixture(['Rat']);
   delete fight.foes[0].id;
