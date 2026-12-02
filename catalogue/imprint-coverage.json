@@ -1,9 +1,11 @@
 [
   {
     "hero": "Fighter",
+    "tier": 1,
     "line": 72,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 22,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -99,9 +101,11 @@
   },
   {
     "hero": "Brigand",
+    "tier": 1,
     "line": 73,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 26,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -205,9 +209,11 @@
   },
   {
     "hero": "Lazy",
+    "tier": 1,
     "line": 74,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 30,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -295,9 +301,18 @@
   },
   {
     "hero": "Ruffian",
+    "tier": 1,
     "line": 75,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 32,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -395,9 +410,30 @@
   },
   {
     "hero": "Hoarder",
+    "tier": 1,
     "line": 76,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 36,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Guilt"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Death"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -501,9 +537,24 @@
   },
   {
     "hero": "Berserker",
+    "tier": 2,
     "line": 82,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 43,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -603,9 +654,11 @@
   },
   {
     "hero": "Brute",
+    "tier": 2,
     "line": 83,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 50,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -709,9 +762,11 @@
   },
   {
     "hero": "Collector",
+    "tier": 2,
     "line": 84,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 56,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -819,9 +874,11 @@
   },
   {
     "hero": "Gladiator",
+    "tier": 2,
     "line": 85,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 64,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -925,9 +982,11 @@
   },
   {
     "hero": "Soldier",
+    "tier": 2,
     "line": 86,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 69,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1023,9 +1082,11 @@
   },
   {
     "hero": "Whirl",
+    "tier": 2,
     "line": 87,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 73,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1127,9 +1188,11 @@
   },
   {
     "hero": "Scrapper",
+    "tier": 2,
     "line": 88,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 77,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1229,9 +1292,11 @@
   },
   {
     "hero": "Sinew",
+    "tier": 2,
     "line": 89,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 80,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1334,9 +1399,36 @@
   },
   {
     "hero": "Barbarian",
+    "tier": 3,
     "line": 95,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 87,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Death"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -1440,9 +1532,11 @@
   },
   {
     "hero": "Brawler",
+    "tier": 3,
     "line": 96,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 93,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1548,9 +1642,11 @@
   },
   {
     "hero": "Curator",
+    "tier": 3,
     "line": 97,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 99,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1658,9 +1754,11 @@
   },
   {
     "hero": "Leader",
+    "tier": 3,
     "line": 98,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 103,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1758,9 +1856,11 @@
   },
   {
     "hero": "Veteran",
+    "tier": 3,
     "line": 99,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 105,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1856,9 +1956,11 @@
   },
   {
     "hero": "Bash",
+    "tier": 3,
     "line": 100,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 108,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -1962,9 +2064,11 @@
   },
   {
     "hero": "Eccentric",
+    "tier": 3,
     "line": 101,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 110,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2060,9 +2164,11 @@
   },
   {
     "hero": "Captain",
+    "tier": 3,
     "line": 102,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 113,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2164,9 +2270,11 @@
   },
   {
     "hero": "Wanderer",
+    "tier": 3,
     "line": 103,
     "sourceFile": "HeroTypeBlobYellow.java",
     "sourceLine": 133,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2270,9 +2378,11 @@
   },
   {
     "hero": "Thief",
+    "tier": 1,
     "line": 113,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 31,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2368,9 +2478,11 @@
   },
   {
     "hero": "Scoundrel",
+    "tier": 1,
     "line": 114,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 32,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2460,9 +2572,11 @@
   },
   {
     "hero": "Lost",
+    "tier": 1,
     "line": 115,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 35,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2567,9 +2681,18 @@
   },
   {
     "hero": "Dabble",
+    "tier": 1,
     "line": 116,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 40,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -2663,9 +2786,24 @@
   },
   {
     "hero": "Clumsy",
+    "tier": 1,
     "line": 117,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 44,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Direct self-damage"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Direct self-damage"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -2769,9 +2907,18 @@
   },
   {
     "hero": "Dabbler",
+    "tier": 2,
     "line": 123,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 53,
+    "balanceExclusions": [
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -2865,9 +3012,11 @@
   },
   {
     "hero": "Gambler",
+    "tier": 2,
     "line": 124,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 59,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -2959,9 +3108,11 @@
   },
   {
     "hero": "Ranger",
+    "tier": 2,
     "line": 125,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 67,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3071,9 +3222,11 @@
   },
   {
     "hero": "Rogue",
+    "tier": 2,
     "line": 126,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 73,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3179,9 +3332,11 @@
   },
   {
     "hero": "Trapper",
+    "tier": 2,
     "line": 127,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 77,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3281,9 +3436,11 @@
   },
   {
     "hero": "Spellblade",
+    "tier": 2,
     "line": 128,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 80,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3387,9 +3544,11 @@
   },
   {
     "hero": "Ninja",
+    "tier": 2,
     "line": 129,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 99,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3493,9 +3652,18 @@
   },
   {
     "hero": "Juggler",
+    "tier": 2,
     "line": 130,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 105,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Direct self-damage"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -3599,9 +3767,11 @@
   },
   {
     "hero": "Ludus",
+    "tier": 3,
     "line": 136,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 113,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3697,9 +3867,11 @@
   },
   {
     "hero": "Assassin",
+    "tier": 3,
     "line": 137,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 121,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -3803,9 +3975,18 @@
   },
   {
     "hero": "Dancer",
+    "tier": 3,
     "line": 138,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 127,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -3908,9 +4089,11 @@
   },
   {
     "hero": "Fencer",
+    "tier": 3,
     "line": 139,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 132,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4010,9 +4193,11 @@
   },
   {
     "hero": "Sharpshot",
+    "tier": 3,
     "line": 140,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 136,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4119,9 +4304,18 @@
   },
   {
     "hero": "Venom",
+    "tier": 3,
     "line": 141,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 140,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -4222,9 +4416,18 @@
   },
   {
     "hero": "Roulette",
+    "tier": 3,
     "line": 142,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 143,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Death"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -4330,9 +4533,18 @@
   },
   {
     "hero": "Dabblest",
+    "tier": 3,
     "line": 143,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 149,
+    "balanceExclusions": [
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -4426,9 +4638,11 @@
   },
   {
     "hero": "Agent",
+    "tier": 3,
     "line": 144,
     "sourceFile": "HeroTypeBlobOrange.java",
     "sourceLine": 155,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4535,9 +4749,11 @@
   },
   {
     "hero": "Defender",
+    "tier": 1,
     "line": 154,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 24,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4633,9 +4849,11 @@
   },
   {
     "hero": "Buckle",
+    "tier": 1,
     "line": 155,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 28,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4733,9 +4951,11 @@
   },
   {
     "hero": "Squire",
+    "tier": 1,
     "line": 156,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 34,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -4839,9 +5059,18 @@
   },
   {
     "hero": "Alloy",
+    "tier": 1,
     "line": 157,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 40,
+    "balanceExclusions": [
+      {
+        "slot": 3,
+        "effects": [
+          "Heal and Shield"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -4945,9 +5174,11 @@
   },
   {
     "hero": "Wallop",
+    "tier": 1,
     "line": 158,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 51,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5045,9 +5276,11 @@
   },
   {
     "hero": "Knight",
+    "tier": 2,
     "line": 164,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 55,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5149,9 +5382,11 @@
   },
   {
     "hero": "Armorer",
+    "tier": 2,
     "line": 165,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 62,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5257,9 +5492,11 @@
   },
   {
     "hero": "Bard",
+    "tier": 2,
     "line": 166,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 68,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5359,9 +5596,18 @@
   },
   {
     "hero": "Cleric",
+    "tier": 2,
     "line": 167,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 75,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal and Shield"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -5457,9 +5703,11 @@
   },
   {
     "hero": "Guardian",
+    "tier": 2,
     "line": 168,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 82,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5561,9 +5809,11 @@
   },
   {
     "hero": "Pilgrim",
+    "tier": 2,
     "line": 169,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 86,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5663,9 +5913,11 @@
   },
   {
     "hero": "Monk",
+    "tier": 2,
     "line": 170,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 89,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5771,9 +6023,11 @@
   },
   {
     "hero": "Warden",
+    "tier": 2,
     "line": 171,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 95,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -5869,9 +6123,18 @@
   },
   {
     "hero": "Keeper",
+    "tier": 3,
     "line": 177,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 102,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Self Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -5976,9 +6239,24 @@
   },
   {
     "hero": "Paladin",
+    "tier": 3,
     "line": 178,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 108,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal and Shield"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6080,9 +6358,24 @@
   },
   {
     "hero": "Prince",
+    "tier": 3,
     "line": 179,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 114,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal and Shield"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6176,9 +6469,11 @@
   },
   {
     "hero": "Stalwart",
+    "tier": 3,
     "line": 180,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 127,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -6286,9 +6581,11 @@
   },
   {
     "hero": "Poet",
+    "tier": 3,
     "line": 181,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 140,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -6390,9 +6687,24 @@
   },
   {
     "hero": "Valkyrie",
+    "tier": 3,
     "line": 182,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 148,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Revive"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6490,9 +6802,11 @@
   },
   {
     "hero": "Stoic",
+    "tier": 3,
     "line": 183,
     "sourceFile": "HeroTypeBlobGrey.java",
     "sourceLine": 152,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -6598,9 +6912,36 @@
   },
   {
     "hero": "Healer",
+    "tier": 1,
     "line": 193,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 26,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6692,9 +7033,36 @@
   },
   {
     "hero": "Gardener",
+    "tier": 1,
     "line": 194,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 33,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6787,9 +7155,30 @@
   },
   {
     "hero": "Acolyte",
+    "tier": 1,
     "line": 195,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 45,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6887,9 +7276,36 @@
   },
   {
     "hero": "Mystic",
+    "tier": 1,
     "line": 196,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 52,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -6987,9 +7403,24 @@
   },
   {
     "hero": "Splint",
+    "tier": 1,
     "line": 197,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 59,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7093,9 +7524,18 @@
   },
   {
     "hero": "Druid",
+    "tier": 2,
     "line": 203,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 67,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7195,9 +7635,26 @@
   },
   {
     "hero": "Herbalist",
+    "tier": 2,
     "line": 204,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 79,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal",
+          "Regen"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal",
+          "Regen"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7300,9 +7757,31 @@
   },
   {
     "hero": "Medic",
+    "tier": 2,
     "line": 205,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 92,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal",
+          "Regen"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7396,9 +7875,48 @@
   },
   {
     "hero": "Priestess",
+    "tier": 2,
     "line": 206,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 99,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7496,9 +8014,30 @@
   },
   {
     "hero": "Vampire",
+    "tier": 2,
     "line": 207,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 111,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7594,9 +8133,42 @@
   },
   {
     "hero": "Enchanter",
+    "tier": 2,
     "line": 208,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 118,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Self Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7700,9 +8272,30 @@
   },
   {
     "hero": "Disciple",
+    "tier": 2,
     "line": 209,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 125,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Revive"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7798,9 +8391,36 @@
   },
   {
     "hero": "Fey",
+    "tier": 2,
     "line": 210,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 132,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -7904,9 +8524,38 @@
   },
   {
     "hero": "Doctor",
+    "tier": 3,
     "line": 216,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 145,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal",
+          "Regen"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal",
+          "Regen"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8006,9 +8655,48 @@
   },
   {
     "hero": "Forsaken",
+    "tier": 3,
     "line": 217,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 154,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8104,9 +8792,42 @@
   },
   {
     "hero": "Prophet",
+    "tier": 3,
     "line": 218,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 166,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8206,9 +8927,30 @@
   },
   {
     "hero": "Shaman",
+    "tier": 3,
     "line": 219,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 173,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8308,9 +9050,30 @@
   },
   {
     "hero": "Witch",
+    "tier": 3,
     "line": 220,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 182,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8408,9 +9171,24 @@
   },
   {
     "hero": "Wraith",
+    "tier": 3,
     "line": 221,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 189,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Self Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8511,9 +9289,48 @@
   },
   {
     "hero": "Surgeon",
+    "tier": 3,
     "line": 222,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 201,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8611,9 +9428,24 @@
   },
   {
     "hero": "Fate",
+    "tier": 3,
     "line": 223,
     "sourceFile": "HeroTypeBlobRed.java",
     "sourceLine": 208,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal and Shield"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal and Shield"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8715,9 +9547,11 @@
   },
   {
     "hero": "Mage",
+    "tier": 1,
     "line": 233,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 28,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -8811,9 +9645,24 @@
   },
   {
     "hero": "Prodigy",
+    "tier": 1,
     "line": 234,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 35,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Direct self-damage"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -8914,9 +9763,24 @@
   },
   {
     "hero": "Meddler",
+    "tier": 1,
     "line": 235,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 44,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -9022,9 +9886,11 @@
   },
   {
     "hero": "Student",
+    "tier": 1,
     "line": 236,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 56,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9118,9 +9984,11 @@
   },
   {
     "hero": "Initiate",
+    "tier": 1,
     "line": 237,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 63,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9226,9 +10094,48 @@
   },
   {
     "hero": "Cultist",
+    "tier": 1,
     "line": 238,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 70,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -9332,9 +10239,11 @@
   },
   {
     "hero": "Caldera",
+    "tier": 2,
     "line": 244,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 90,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9435,9 +10344,11 @@
   },
   {
     "hero": "Evoker",
+    "tier": 2,
     "line": 245,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 99,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9527,9 +10438,11 @@
   },
   {
     "hero": "Glacia",
+    "tier": 2,
     "line": 246,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 106,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9632,9 +10545,11 @@
   },
   {
     "hero": "Jester",
+    "tier": 2,
     "line": 247,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 115,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9736,9 +10651,11 @@
   },
   {
     "hero": "Sparky",
+    "tier": 2,
     "line": 248,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 124,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -9842,9 +10759,18 @@
   },
   {
     "hero": "Myco",
+    "tier": 2,
     "line": 249,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 138,
+    "balanceExclusions": [
+      {
+        "slot": 5,
+        "effects": [
+          "Revive"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -9948,9 +10874,11 @@
   },
   {
     "hero": "Seer",
+    "tier": 2,
     "line": 250,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 150,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10055,9 +10983,36 @@
   },
   {
     "hero": "Fiend",
+    "tier": 2,
     "line": 251,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 157,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -10159,9 +11114,24 @@
   },
   {
     "hero": "Artificer",
+    "tier": 3,
     "line": 257,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 170,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -10268,9 +11238,11 @@
   },
   {
     "hero": "Weaver",
+    "tier": 3,
     "line": 258,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 177,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10372,9 +11344,11 @@
   },
   {
     "hero": "Sorcerer",
+    "tier": 3,
     "line": 259,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 184,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10476,9 +11450,11 @@
   },
   {
     "hero": "Chronos",
+    "tier": 3,
     "line": 260,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 196,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10580,9 +11556,30 @@
   },
   {
     "hero": "Warlock",
+    "tier": 3,
     "line": 261,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 203,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -10681,9 +11678,11 @@
   },
   {
     "hero": "Ace",
+    "tier": 3,
     "line": 262,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 210,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10781,9 +11780,18 @@
   },
   {
     "hero": "Ghast",
+    "tier": 3,
     "line": 263,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 217,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Death"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -10885,9 +11893,11 @@
   },
   {
     "hero": "Wizard",
+    "tier": 3,
     "line": 264,
     "sourceFile": "HeroTypeBlobBlue.java",
     "sourceLine": 237,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -10996,9 +12006,36 @@
   },
   {
     "hero": "Tinder",
+    "tier": 1,
     "line": 274,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 49,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Direct self-damage"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Direct self-damage"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11098,9 +12135,11 @@
   },
   {
     "hero": "Reflection",
+    "tier": 1,
     "line": 275,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 54,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -11199,9 +12238,11 @@
   },
   {
     "hero": "Housecat",
+    "tier": 1,
     "line": 276,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 59,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -11295,9 +12336,18 @@
   },
   {
     "hero": "Primrose",
+    "tier": 1,
     "line": 277,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 69,
+    "balanceExclusions": [
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11399,9 +12449,48 @@
   },
   {
     "hero": "Spade",
+    "tier": 1,
     "line": 278,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 80,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Revive"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Revive"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11491,9 +12580,24 @@
   },
   {
     "hero": "Pockets",
+    "tier": 1,
     "line": 279,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 85,
+    "balanceExclusions": [
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 4,
+        "effects": [
+          "Self Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11597,9 +12701,18 @@
   },
   {
     "hero": "Presence",
+    "tier": 2,
     "line": 285,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 94,
+    "balanceExclusions": [
+      {
+        "slot": 2,
+        "effects": [
+          "Self Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11708,9 +12821,24 @@
   },
   {
     "hero": "Spine",
+    "tier": 2,
     "line": 286,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 99,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -11804,9 +12932,11 @@
   },
   {
     "hero": "Granite",
+    "tier": 2,
     "line": 287,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 104,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -11904,9 +13034,11 @@
   },
   {
     "hero": "Statue",
+    "tier": 2,
     "line": 288,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 108,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -11996,9 +13128,11 @@
   },
   {
     "hero": "Mimic",
+    "tier": 2,
     "line": 289,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 110,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -12088,9 +13222,11 @@
   },
   {
     "hero": "Sphere",
+    "tier": 2,
     "line": 290,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 119,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -12186,9 +13322,24 @@
   },
   {
     "hero": "Coffin",
+    "tier": 2,
     "line": 291,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 130,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -12294,9 +13445,11 @@
   },
   {
     "hero": "Alien",
+    "tier": 2,
     "line": 292,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 135,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -12402,9 +13555,11 @@
   },
   {
     "hero": "Tainted",
+    "tier": 3,
     "line": 298,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 158,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -12510,9 +13665,11 @@
   },
   {
     "hero": "Luggage",
+    "tier": 3,
     "line": 299,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 163,
+    "balanceExclusions": [],
     "slots": [
       {
         "slot": 0,
@@ -12604,9 +13761,30 @@
   },
   {
     "hero": "Vessel",
+    "tier": 3,
     "line": 300,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 176,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Death"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Death"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -12700,9 +13878,24 @@
   },
   {
     "hero": "Jumble",
+    "tier": 3,
     "line": 301,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 181,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -12796,9 +13989,24 @@
   },
   {
     "hero": "Dice",
+    "tier": 3,
     "line": 302,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 186,
+    "balanceExclusions": [
+      {
+        "slot": 4,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Heal"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -12896,9 +14104,24 @@
   },
   {
     "hero": "Robot",
+    "tier": 3,
     "line": 303,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 191,
+    "balanceExclusions": [
+      {
+        "slot": 3,
+        "effects": [
+          "Heal"
+        ]
+      },
+      {
+        "slot": 5,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,
@@ -13007,9 +14230,36 @@
   },
   {
     "hero": "Twin",
+    "tier": 3,
     "line": 304,
     "sourceFile": "HeroTypeBlobGreen.java",
     "sourceLine": 198,
+    "balanceExclusions": [
+      {
+        "slot": 0,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 1,
+        "effects": [
+          "Self Heal"
+        ]
+      },
+      {
+        "slot": 2,
+        "effects": [
+          "Pain"
+        ]
+      },
+      {
+        "slot": 3,
+        "effects": [
+          "Pain"
+        ]
+      }
+    ],
     "slots": [
       {
         "slot": 0,

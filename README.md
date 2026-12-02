@@ -30,7 +30,11 @@ Imprints write up to two fixed slots on a chosen die. Common imprints use Right 
 
 ## Catalogue
 
-The catalogue contains 208 imprints drawn from 128 designed Slice & Dice heroes. The [source mapping](catalogue/imprint-mapping.md) lists the original slots, templates, printed pips, actions, and keywords for each imprint. [Character coverage](catalogue/imprint-coverage.json) accounts for all 768 source slots. [Archived pairs](catalogue/retired-imprint-chunks.json) identify excluded effects and record blank-only, padding, or dynamic cases. Authored blanks can overwrite a slot in a live pair. Some faces have zero printed pips because effects such as Charged and Echo supply the value in play.
+The game has 175 imprint templates, each with four levels. Battles, elites, shops, and the Etcher offer level 2 in Act I, level 3 in Act II, and level 4 in Act III. Level 1 is available in the data. Each version keeps its template's actions, targeting, keywords, and written slots. Fixed effects such as Stun can be identical at several levels.
+
+The [source mapping](catalogue/imprint-mapping.md) traces 208 exact source imprints to the original character kits. [Character coverage](catalogue/imprint-coverage.json) accounts for all 768 source slots, and [archived pairs](catalogue/retired-imprint-chunks.json) record excluded, blank-only, and padding cases.
+
+Edit the [scoring settings](catalogue/face-balance.json) and run `npm run balance:imprints` to regenerate the live catalogue and [balance report](catalogue/imprint-balance-report.json). Use `npm run balance:imprints -- --check` to verify the tracked outputs. The command uses the checked-in source records. For each action, the scoring settings give its value per pip and its pip cap. A cap of zero marks a fixed action. The report gives the measured source tier values, applied slot budgets, and each version's score, gaps, and starter-die comparisons. Full dice containing any banned effects are left out of the source averages. Their eligible pairs can still become imprints.
 
 ## Enemies and encounters
 

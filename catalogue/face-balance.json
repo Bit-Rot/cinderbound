@@ -1,14 +1,5 @@
 {
-  "starterSlots": [
-    4,
-    3,
-    2,
-    2,
-    1,
-    0
-  ],
-  "imprintMultiplier": 2,
-  "extraValuePerAdditionalSlot": 1,
+  "pairTolerance": 0.75,
   "kinds": {
     "hit": [
       1,
@@ -39,20 +30,20 @@
       3
     ],
     "refresh": [
-      4,
-      1
+      0,
+      0
     ],
     "cleanse": [
       1,
       5
     ],
     "redirect": [
-      2,
-      1
+      0,
+      0
     ],
     "dodge": [
-      4,
-      1
+      0,
+      0
     ],
     "reroll": [
       3,
@@ -63,31 +54,57 @@
       9
     ],
     "stun": [
-      3,
-      1
+      0,
+      0
     ],
     "undying": [
-      4,
-      1
+      0,
+      0
     ],
     "taunt": [
-      1,
+      0,
       6
     ],
     "grant": [
       0,
       0
+    ],
+    "blank": [
+      0,
+      0
+    ],
+    "keyword": [
+      0,
+      9
     ]
   },
-  "multipliers": {
+  "fixedActions": {
+    "refresh": 4,
+    "redirect": 2,
+    "dodge": 4,
+    "stun": 3,
+    "taunt": 2,
+    "undying": 4
+  },
+  "keywordCaps": {
+    "damageEffect": 9,
+    "shieldEffect": 9,
+    "poison": 3,
+    "cleanse": 5
+  },
+  "coverage": {
     "group": 2.1,
     "cleave": 1.65,
+    "descend": 1.3
+  },
+  "activation": {
     "cantrip": 2,
     "once": 0.82,
     "exert": 0.82,
-    "lock": 0.92,
-    "heavy": 0.95,
-    "light": 0.95,
+    "doubleUse": 1.7,
+    "quadUse": 2.8
+  },
+  "conditional": {
     "opening": 1.35,
     "finish": 1.25,
     "full": 1.4,
@@ -97,56 +114,64 @@
     "focus": 1.25,
     "inspired": 1.28,
     "trio": 1.3,
-    "doubleUse": 1.7,
-    "quadUse": 2.8,
-    "hyperUse": 1.6
+    "armoured": 1.4,
+    "first": 1.25,
+    "terminal": 1.05
   },
-  "fixedAdjustments": {
-    "growth": 0.8,
-    "decay": -0.8,
-    "follow": 0.7,
+  "maxConditionalMultiplier": 2.5,
+  "expectedPips": {
     "charged": 1.1,
     "armored": 1.45,
-    "execute": 0.8,
-    "cleanse": 0.7,
-    "pierce": 0.6,
-    "guardHigh": 0.6,
-    "stagger": 0.7,
-    "fresh": 0.6,
     "spite": 0.8,
-    "onRescue": 0.5,
-    "copyPips": 2.5,
-    "copycat": 1.2,
-    "duplicate": 2.2,
-    "rampage": 1.3,
-    "ranged": 0.35,
     "era": 1.4,
     "defy": 1.5,
-    "plague": 1.2,
-    "shifter": 0.75,
-    "inflictPain": 1.3,
-    "inflictExert": 1.6,
-    "inflictSingleUse": 1.3,
-    "mandatory": -0.25,
-    "stasis": -0.15,
-    "retaliate": 0.45
+    "plague": 1.2
   },
-  "perPipAdjustments": {
-    "selfBlock": 0.8,
-    "dual": 0.8,
-    "poison": 1.3,
+  "priorDiePips": 2.5,
+  "targeting": {
+    "heavy": 0.95,
+    "light": 0.95
+  },
+  "targetedPerPip": {
     "weak": 0.8,
     "mark": 0.75,
-    "charge": 1.5,
+    "poison": 1.3,
     "retaliate": 0.55,
     "smith": 0.8,
     "permaBoost": 1.2,
     "fierce": 0.5,
-    "selfCleanse": 0.5
+    "cleanse": 0.65,
+    "damageEffect": 1,
+    "shieldEffect": 1
   },
-  "maximumBudgetDeviation": 2,
-  "minimumImprintValue": 1,
-  "maximumSlotDeviation": 3.1,
+  "untargetedPerPip": {
+    "selfBlock": 0.8,
+    "charge": 1.5,
+    "selfCleanse": 0.5,
+    "dual": 0.8
+  },
+  "targetedFlat": {
+    "ranged": 0.35,
+    "retaliate": 0.45,
+    "inflictPain": 1.3,
+    "inflictExert": 1.6,
+    "inflictSingleUse": 1.3,
+    "pierce": 0.6,
+    "stagger": 0.7
+  },
+  "perActivation": {
+    "growth": 0.8,
+    "decay": -0.8,
+    "copycat": 1.2,
+    "duplicate": 2.2,
+    "rampage": 1.3,
+    "shifter": 0.75,
+    "onRescue": 0.5,
+    "mandatory": -0.25,
+    "stasis": -0.15,
+    "lock": -0.25,
+    "boned": -2
+  },
   "grantValues": {
     "selfBlock": 4.3,
     "opening": 4.5,
@@ -156,5 +181,6 @@
     "wounded": 1.2,
     "cleanse": 2.6,
     "selfCleanse": 2
-  }
+  },
+  "extraGrantWeight": 0.5
 }

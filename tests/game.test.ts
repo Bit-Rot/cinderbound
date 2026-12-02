@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
+import exactSource from '../src/imprints.json' with { type: 'json' };
+import { IMPRINTS, ITEMS, f, imprintAliases, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
 import { availableFace, combatDie, combatEnemyDie, enemyPhase, enemyTargets, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
 import { bones, enemyRoster, encounter } from '../src/enemies.ts';
@@ -12,18 +13,21 @@ import {
   act, applyImprint, buy, camp, commit, fightContext, holdDie, imprintDraft, imprintPreview, loadRun,
   moveGear, newRun, rollDice, setActions, travel, treat, undo,
 } from '../src/run.ts';
-import { kinds, tags } from '../src/types.ts';
-import type { EnemyFace, Face, Rarity, Tag } from '../src/types.ts';
+import { imprintId, kinds, tags } from '../src/types.ts';
+import type { EnemyFace, Face, Rarity, SourceImprint, Tag } from '../src/types.ts';
+
+const sourceImprints = exactSource as SourceImprint[];
+const sourceImprintById = Object.fromEntries(sourceImprints.map(imprint => [imprint.id, imprint]));
 
 test('all authored catalogue entries are audited and supported by the live schema', () => {
   const rows=readFileSync(new URL('../catalogue-audit.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
-  const ids=new Set([...IMPRINTS,...ITEMS].map(item=>item.id));
-  assert.equal(ids.size,IMPRINTS.length+ITEMS.length);
+  const ids=new Set([...sourceImprints,...ITEMS].map(item=>item.id));
+  assert.equal(ids.size,sourceImprints.length+ITEMS.length);
   assert.ok(ITEMS.length<428);
-  assert.ok(IMPRINTS.length>128);
+  assert.ok(sourceImprints.length>128);
   assert.equal(rows.filter(row=>row.startsWith('Items.md,')).length,470);
   for(const id of ids) assert.equal(rows.filter(row=>row.includes(','+id+',adapted,')).length,1);
-  assert.equal(new Set(IMPRINTS.map(imprint=>JSON.stringify(imprint.edits))).size,IMPRINTS.length);
+  assert.equal(new Set(sourceImprints.map(imprint=>JSON.stringify(imprint.edits))).size,sourceImprints.length);
   const slots=(indices:number[])=>indices.forEach(slot=>assert.ok(Number.isInteger(slot)&&slot>=0&&slot<6));
   const validateFace=(face:Face)=>{
     assert.ok(kinds.includes(face.kind));
@@ -96,7 +100,7 @@ test('elite and regular offer probabilities use the same catalogue',()=>{
     const draw=rng('offers'+elite);
     const counts={common:0,uncommon:0,rare:0};
     for(let i=0;i<10000;i++){
-      const offers=imprintDraft(draw,elite);
+      const offers=imprintDraft(draw,elite,0);
       assert.equal(new Set(offers).size,3);
       for(const id of offers)counts[imprintById[id].rarity]++;
     }
@@ -106,7 +110,7 @@ test('elite and regular offer probabilities use the same catalogue',()=>{
 
 test('overlap clears only the affected upgrades and places the full imprint',()=>{
   const run=newRun('imprint');
-  const pattern=IMPRINTS.find(entry=>entry.edits.length===2)!;
+  const pattern=IMPRINTS.find(entry=>entry.level===2&&entry.edits.length===2)!;
   run.phase='reward';
   run.reward={imprints:[pattern.id],item:null};
   const hero=run.heroes[0];
@@ -228,10 +232,10 @@ const sourceToKind = {
 } as const;
 const faceFor = (hero:string,slot:number) => {
   const id=coverage.find(entry=>entry.hero===hero)!.slots[slot].imprint!;
-  return imprintById[id].edits.find(edit=>edit.slot===slot)!.face;
+  return sourceImprintById[id].edits.find(edit=>edit.slot===slot)!.face;
 };
 
-test('every live imprint exactly matches independently checked source slots',()=>{
+test('the raw imprint catalogue exactly matches independently checked source slots',()=>{
   const archive = JSON.parse(readFileSync(new URL('../catalogue/retired-imprint-chunks.json',import.meta.url),'utf8')) as
     {hero:string;rarity:Rarity;reason:string;blockers:Record<string,string[]>;slots:SourceSlot[]}[];
   const names = new Set<string>();
@@ -261,7 +265,7 @@ test('every live imprint exactly matches independently checked source slots',()=
           continue;
         }
         assert.ok(slot.authored && slot.template && slot.template!=='blankUnset');
-        const imprint=imprintById[slot.imprint];
+        const imprint=sourceImprintById[slot.imprint];
         assert.equal(imprint.rarity,rarity);
         const face=imprint.edits.find(edit=>edit.slot===slot.slot)!.face;
         assert.equal(face.kind,sourceToKind[slot.action as keyof typeof sourceToKind],hero);
@@ -281,8 +285,8 @@ test('every live imprint exactly matches independently checked source slots',()=
     }
   }
   assert.equal(names.size,128);
-  assert.equal(referenced.size,IMPRINTS.length);
-  for (const imprint of IMPRINTS) assert.deepEqual([...referenced.get(imprint.id)!].sort(),imprint.edits.map(edit=>edit.slot));
+  assert.equal(referenced.size,sourceImprints.length);
+  for (const imprint of sourceImprints) assert.deepEqual([...referenced.get(imprint.id)!].sort(),imprint.edits.map(edit=>edit.slot));
   assert.deepEqual(archive.find(row=>row.hero==='Coffin'&&row.rarity==='common')?.blockers,{right:['Pain'],rightmost:['Pain']});
   assert.equal(archive.find(row=>row.hero==='Hoarder'&&row.rarity==='rare')?.slots[1].decision,'excluded');
   assert.equal(archive.find(row=>row.hero==='Statue'&&row.rarity==='common')?.reason,'blank-only');
@@ -601,17 +605,12 @@ test('existing saves resume after a final reroll or a queued finisher',()=>{
   assert.equal(loaded?.gold,15);
 });
 
-test('starter dice keep their existing slot budgets',()=>{
-  const model=JSON.parse(readFileSync(new URL('../catalogue/face-balance.json',import.meta.url),'utf8'));
-  for(const hero of newRun('slot-budget').heroes){
-    hero.faces.forEach((face,slot)=>{
-      const estimate=face.kind==='blank' ? 0 : model.kinds[face.kind][0]*face.pips
-        +(face.tags ?? []).reduce((value,tag)=>value+(model.fixedAdjustments[tag] ?? 0)
-          +(model.perPipAdjustments[tag] ?? 0)*face.pips,0);
-      assert.ok(Math.abs(estimate-model.starterSlots[slot])<=.5,hero.name+' slot '+slot);
-    });
-    assert.equal(hero.faces[5].kind,'blank');
-  }
+test('starter dice keep their existing printed pips',()=>{
+  const party=newRun('slot-budget').heroes;
+  assert.deepEqual(party.map(hero=>hero.faces.map(face=>face.pips)),[
+    [4,3,2,2,1,0], [4,3,2,2,1,0], [4,3,1,2,1,0], [4,2,2,2,1,0], [2,1,1,2,1,0],
+  ]);
+  assert.ok(party.every(hero=>hero.faces[5].kind==='blank'));
 });
 
 test('authored zero pips survive application and loading and use their conditional values',()=>{
@@ -621,12 +620,13 @@ test('authored zero pips survive application and loading and use their condition
   assert.deepEqual(weaver,f('charge',0,'charged'));
   assert.deepEqual(sparky,f('hit',0,'charged','once'));
   assert.deepEqual(reflection,f('hit',0,'copyPips','once'));
-  const reward=newRun('weaver-draft');
-  const id=coverage.find(h=>h.hero==='Weaver')!.slots[0].imprint!;
+  const reward=newRun('echo-draft');
+  const oldId=coverage.find(h=>h.hero==='Reflection')!.slots[1].imprint!;
+  const id=imprintId(imprintAliases[oldId],2);
   reward.phase='reward';
   reward.reward={imprints:[id],item:null};
   assert.ok(applyImprint(reward,id,0));
-  assert.deepEqual(loadRun(JSON.stringify(reward))?.heroes[0].faces[0],weaver);
+  assert.deepEqual(loadRun(JSON.stringify(reward))?.heroes[0].faces[1],reflection);
   const {run,fight,ctx}=keywordFight(weaver,sparky,reflection);
   assert.ok(act(run,{source:0,target:0}));
   assert.equal(planned(fight,ctx).charge,0);
@@ -697,7 +697,7 @@ test('Bones deaths chain through adjacent enemies and fill the open slots',()=>{
 
 test('old runs keep installed faces and get current offers in pending drafts',()=>{
   const run=newRun('pending-catalogue');
-  const valid=IMPRINTS[0].id;
+  const valid=IMPRINTS.find(imprint=>imprint.level===2)!.id;
   const retired='imprint-193';
   assert.ok(!imprintById[retired]);
   run.phase='reward';

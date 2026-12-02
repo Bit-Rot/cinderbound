@@ -1,26 +1,17 @@
-import imprints from './imprints.json' with { type: 'json' };
+import imprints from './levelled-imprints.json' with { type: 'json' };
 import items from './equipment.json' with { type: 'json' };
-import type { Face, Hero, Imprint, Item } from './types.ts';
+import { imprintId, imprintLevels, type Imprint, type ImprintCatalogue, type Item } from './types.ts';
 
-export const IMPRINTS = imprints as Imprint[];
+const { templates, aliases } = imprints as unknown as ImprintCatalogue;
+export const IMPRINTS: Imprint[] = templates.flatMap(template => imprintLevels.map((level, index) => ({
+  id: imprintId(template.id, level), templateId: template.id, name: template.name, rarity: template.rarity, level,
+  edits: template.edits.map(({ slot, face }, i) => ({ slot, face: { ...face, pips: template.pips[index][i] } })),
+})));
+export const imprintAliases: Record<string, string> = aliases;
 export const ITEMS = items as Item[];
 export const imprintById = Object.fromEntries(IMPRINTS.map(item => [item.id, item]));
 export const itemById = Object.fromEntries(ITEMS.map(item => [item.id, item]));
-export const f = (kind: Face['kind'], pips = 0, ...tags: NonNullable<Face['tags']>): Face => tags.length ? { kind, pips, tags } : { kind, pips };
-
-const starters = [
-  ['Iona', 'Vanguard', '⚔', '#f28b66', 17, [f('hit', 4), f('hit', 3), f('hit', 2), f('block', 2), f('hit', 1), f('blank')]],
-  ['Vale', 'Scout', '◈', '#e9bf70', 14, [f('hit', 4), f('hit', 3), f('hit', 2), f('mark', 2), f('weak', 1), f('blank')]],
-  ['Neris', 'Warden', '⬡', '#8ed0c4', 19, [f('block', 4), f('block', 3), f('block', 1, 'retaliate'), f('hit', 2), f('block', 1), f('blank')]],
-  ['Orin', 'Artificer', '✷', '#a5b7e5', 15, [f('hit', 4), f('boost', 2), f('block', 2), f('hit', 2), f('block', 1), f('blank')]],
-  ['Sable', 'Channeler', '✦', '#c0a0dc', 14, [f('charge', 2), f('hit', 1, 'charge'), f('charge', 1), f('block', 2), f('hit', 1), f('blank')]],
-] as const;
-export function startingParty(): Hero[] {
-  return starters.map(([name, role, icon, color, max, faces], i) => ({
-    id: 'hero-' + i, name, role, icon, color, max, wounds: 0, faces: [...faces],
-    equipment: [null, null, null], upgrades: [0, 0, 0, 0, 0, 0],
-  }));
-}
+export { f, startingParty } from './starting-party.ts';
 
 export const events = [
   { name: 'Signal Fire', body: 'A courier left a sealed cache beneath the coals.', a: 'Take 20 gold', b: 'Warm the party for 2 HP each' },

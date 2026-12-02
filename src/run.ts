@@ -1,16 +1,22 @@
-import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
+import { IMPRINTS, ITEMS, events, imprintAliases, imprintById, itemById, startingParty } from './content.ts';
 import { assignEncounters } from './enemies.ts';
 import { health, maximum } from './equipment.ts';
 import { battleEnded, canEndTurn, combatDie, context, enemyPhase, hasEnemies, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
-import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
+import { imprintId, imprintLevels, type Hero, type ImprintLevel, type Move, type Rank, type Rarity, type Room, type Run } from './types.ts';
 
 export const saveKey = 'cinderbound/v2';
 export const prices = { imprint: 30, item: 55, treatment: 20 };
-const poolByRarity = Object.fromEntries(['common','uncommon','rare'].map(rarity => [
-  rarity, IMPRINTS.filter(imprint => imprint.rarity === rarity).map(imprint => imprint.id),
-])) as Record<Rarity, string[]>;
+const rarityBands = ['common', 'uncommon', 'rare'] as const;
+const actLevels = [2, 3, 4] as const;
+const imprintPools = Object.fromEntries(imprintLevels.map(level => {
+  const atLevel = IMPRINTS.filter(imprint => imprint.level === level);
+  const byRarity = Object.fromEntries(rarityBands.map(rarity => [
+    rarity, atLevel.filter(imprint => imprint.rarity === rarity).map(imprint => imprint.id),
+  ])) as Record<Rarity, string[]>;
+  return [level, { all: atLevel.map(imprint => imprint.id), byRarity }];
+})) as Record<ImprintLevel, { all: string[]; byRarity: Record<Rarity, string[]> }>;
 
 export function newRun(seed: string): Run {
   return {
@@ -20,14 +26,27 @@ export function newRun(seed: string): Run {
 }
 function refreshDraft(run: Run): void {
   function refresh(prior: string[], pool: 'reward' | 'shop') {
-    const existing = (id: string) => Object.hasOwn(imprintById,id);
-    const missing = prior.filter(id => !existing(id)).length;
-    if (!missing) return prior;
-    const available = IMPRINTS.map(imprint => imprint.id).filter(id => !prior.includes(id));
-    const draw = rng(run.seed+'/source-draft/'+pool+'/'+run.act+'/'+run.room+'/'+run.rng);
-    const replacements = sample(available,missing,draw);
-    let next = 0;
-    return prior.map(id => existing(id) ? id : replacements[next++]);
+    const level = actLevels[run.act];
+    const { all, byRarity } = imprintPools[level];
+    const used = new Set<string>();
+    // Reserve surviving offers before drawing replacements for retired or merged IDs.
+    const offers = prior.map(id => {
+      const templateId = imprintById[id]?.templateId ?? imprintAliases[id];
+      const match = templateId ? imprintById[imprintId(templateId, level)] : undefined;
+      if (!match || used.has(match.id)) return { id: undefined, rarity: match?.rarity };
+      used.add(match.id);
+      return { id: match.id, rarity: match.rarity };
+    });
+    const draw = rng(run.seed+'/levelled-draft/'+pool+'/'+run.act+'/'+run.room+'/'+run.rng);
+    return offers.flatMap(offer => {
+      if (offer.id) return [offer.id];
+      const sameRarity = offer.rarity ? byRarity[offer.rarity].filter(id => !used.has(id)) : [];
+      const available = sameRarity.length ? sameRarity : all.filter(id => !used.has(id));
+      if (!available.length) return [];
+      const id = available[draw(available.length)];
+      used.add(id);
+      return [id];
+    });
   }
   if (run.reward) run.reward.imprints = refresh(run.reward.imprints,'reward');
   if (run.shop) run.shop.imprints = refresh(run.shop.imprints,'shop');
@@ -56,7 +75,8 @@ export const choices = (run: Run): string[] => run.room ? currentRoom(run)?.next
 export const fightContext = (run: Run) => context(run.heroes,run.seed,run.act,run.room ?? '');
 export const currentEvent = (run: Run) => events[(currentRoom(run)?.content ?? 0) % events.length];
 
-export function imprintDraft(draw: (n: number) => number, elite: boolean): string[] {
+export function imprintDraft(draw: (n: number) => number, elite: boolean, act: number): string[] {
+  const poolByRarity = imprintPools[actLevels[act]].byRarity;
   const picks: string[] = [];
   for (let i = 0; i < 3; i++) {
     const chance = draw(100);
@@ -85,7 +105,7 @@ export function travel(run: Run, id: string): boolean {
   else if (room.type === 'shop') {
     run.phase = 'shop';
     const draw = rewardDraw(run);
-    run.shop = { imprints: imprintDraft(draw,false), items: sample(ITEMS,2,draw).map(item => item.id), treated: false };
+    run.shop = { imprints: imprintDraft(draw,false,run.act), items: sample(ITEMS,2,draw).map(item => item.id), treated: false };
   } else {
     run.phase = 'fight';
     run.fight = startFight(fightContext(run), room.type, room.content, room.floor, room.encounterId);
@@ -133,7 +153,7 @@ function winFight(run: Run, rank: Rank): void {
   run.gold += rank === 'elite' ? 30 : 15;
   const item = rank === 'elite' ? ITEMS[draw(ITEMS.length)].id : null;
   if (item) run.inventory.push(item);
-  run.reward = { imprints: imprintDraft(draw, rank === 'elite'), item };
+  run.reward = { imprints: imprintDraft(draw, rank === 'elite', run.act), item };
   run.phase = 'reward';
   addNote(run, rank === 'elite' ? 'Elite defeated' : 'Battle won');
 }
@@ -211,6 +231,7 @@ export function imprintPreview(hero: Hero, id: string): Hero | null {
 }
 
 export function applyImprint(run: Run, id: string, hero: number): boolean {
+  if (imprintById[id]?.level !== actLevels[run.act]) return false;
   const reward = run.phase === 'reward' && run.reward?.imprints.includes(id);
   const shop = run.phase === 'shop' && run.shop?.imprints.includes(id) && run.gold >= prices.imprint;
   const target = (reward || shop) && run.heroes[hero] && imprintPreview(run.heroes[hero],id);
@@ -265,7 +286,7 @@ export function chooseEvent(run: Run, first: boolean): boolean {
   } else if (event === events[1] && first) {
     if (run.gold < 10) return false;
     run.gold -= 10;
-    run.reward = { imprints: imprintDraft(rewardDraw(run), false), item: null };
+    run.reward = { imprints: imprintDraft(rewardDraw(run), false, run.act), item: null };
     run.phase = 'reward';
     return true;
   } else if (event === events[2] && first) {

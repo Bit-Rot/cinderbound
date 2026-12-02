@@ -204,14 +204,19 @@ def notes_slot(text):
 
 def analysis_rows(path):
     rows = {}
+    tier = None
     for line, text in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
         if text.startswith('## Extras'):
             break
+        heading = re.fullmatch(r'### \w+ tier (\d+)', text)
+        if heading:
+            tier = int(heading[1])
         if not text.startswith('| **'):
             continue
         row = cells(text)
         if len(row) >= 9 and row[1].isdigit():
-            rows[row[0].strip('*')] = (line,row[2:8])
+            assert tier in (1, 2, 3), (line, tier)
+            rows[row[0].strip('*')] = (line,tier,row[2:8])
     return rows
 
 
@@ -238,7 +243,7 @@ def verified_inventory(reference, source):
     assert len(heroes) == 128 and set(heroes) == set(notes), (set(heroes)-set(notes),set(notes)-set(heroes))
     inventory = []
     discrepancies = []
-    for hero,(note_line,note_slots) in notes.items():
+    for hero,(note_line,tier,note_slots) in notes.items():
         file, line, authored = heroes[hero]
         slots = []
         for index,(expr,note) in enumerate(zip(authored,note_slots)):
@@ -257,7 +262,9 @@ def verified_inventory(reference, source):
                         slot['sourcePips'] is not None and slot['sourcePips'] not in pips):
                     discrepancies.append((hero,SLOTS[index],'DiceFaces.md',name,keywords,pips))
             slots.append(record)
-        inventory.append(dict(hero=hero,line=note_line,sourceFile=file,sourceLine=line,slots=slots))
+        blockers = [dict(slot=slot['slot'], effects=effects) for slot in slots if (effects := exclusion(slot))]
+        inventory.append(dict(hero=hero,tier=tier,line=note_line,sourceFile=file,sourceLine=line,
+                              balanceExclusions=blockers,slots=slots))
     if discrepancies:
         raise ValueError('Resolve source discrepancies before generating imprints:\n'
                          + '\n'.join(map(str,discrepancies)))

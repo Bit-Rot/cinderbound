@@ -16,7 +16,16 @@ export type Face = {
 export type Rarity = 'common' | 'uncommon' | 'rare';
 export type Rank = 'normal' | 'elite' | 'boss';
 
-export type Imprint = { id: string; name: string; rarity: Rarity; edits: { slot: number; face: Face }[] };
+export const imprintLevels = [1, 2, 3, 4] as const;
+export type ImprintLevel = typeof imprintLevels[number];
+export const imprintId = (templateId: string, level: ImprintLevel) => templateId + '-l' + level;
+export type SourceImprint = { id: string; name: string; rarity: Rarity; edits: { slot: number; face: Face }[] };
+export type Imprint = SourceImprint & { templateId: string; level: ImprintLevel };
+export type ImprintTemplate = {
+  id: string; name: string; rarity: Rarity; edits: { slot: number; face: Omit<Face, 'pips'> }[];
+  pips: [number[], number[], number[], number[]];
+};
+export type ImprintCatalogue = { templates: ImprintTemplate[]; aliases: Record<string, string> };
 export type Spell = { face: Face; cost: number; once?: boolean; alt?: Face };
 export type Moment = 'start' | 'turn' | 'roll' | 'damage' | 'block' | 'kill' | 'down' | 'cast' | 'blank' | 'end';
 export type GearEffect =

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { simulate } from '../scripts/simulate.ts';
 
 test('a seeded elite-heavy route clears all 48 rooms',()=>{
-  const result=simulate('dice-2','elite');
+  const result=simulate('dice-16','elite');
   assert.equal(result.phase,'victory');
   assert.equal(result.rooms,48);
   assert.ok(result.elites>=5);

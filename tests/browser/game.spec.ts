@@ -1,11 +1,13 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { f, imprintById, IMPRINTS, ITEMS } from '../../src/content.ts';
+import { f, imprintAliases, imprintById, IMPRINTS, ITEMS } from '../../src/content.ts';
 import { enemyRoster } from '../../src/enemies.ts';
 import { startFight } from '../../src/fight.ts';
 import { choices, fightContext, newRun, prices, rollDice, saveKey, setActions, travel } from '../../src/run.ts';
-import type { Run } from '../../src/types.ts';
+import { imprintId, type Run } from '../../src/types.ts';
 
 const path = process.env.CINDERBOUND_URL ? './' : '/';
+const actOneOffers = IMPRINTS.filter(imprint=>imprint.level===2);
+const actOneImprint = (legacyId: string) => imprintById[imprintId(imprintAliases[legacyId], 2)];
 
 const enemyId=(source:string)=>enemyRoster.find(enemy=>enemy.source.monster===source)!.id;
 const startingLine=(run:Run,...sources:string[])=> {
@@ -234,8 +236,8 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
   fixture.phase='reward';
   fixture.heroes[0].upgrades.fill(1);
   fixture.inventory=[ITEMS[0].id];
-  const imprint=imprintById['imprint-tainted-rare'];
-  fixture.reward={imprints:[imprint.id,...IMPRINTS.slice(8,10).map(entry=>entry.id)],item:ITEMS[0].id};
+  const imprint=actOneImprint('imprint-tainted-rare');
+  fixture.reward={imprints:[imprint.id,...actOneOffers.filter(entry=>entry.id!==imprint.id).slice(8,10).map(entry=>entry.id)],item:ITEMS[0].id};
   await saved(page,fixture);
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
@@ -287,7 +289,7 @@ test('inspect and confirm a multi-face imprint, then transfer gear',async({page,
 
 test('dragging a shop imprint previews the changes and applies it on drop',async({page,isMobile,browserName})=>{
   const fixture=newRun('imprint-drag');
-  const imprint=IMPRINTS.find(entry=>entry.edits.length===2)!;
+  const imprint=actOneOffers.find(entry=>entry.edits.length===2)!;
   fixture.phase='shop';
   fixture.gold=prices.imprint+10;
   fixture.shop={items:[],imprints:[imprint.id],treated:false};
@@ -335,7 +337,7 @@ test('dragging a shop imprint previews the changes and applies it on drop',async
 
 test('Boned summons an inspectable enemy on a roll and previews a manual summon',async({page})=>{
   const fixture=newRun('boned-ui');
-  fixture.heroes[0].faces.fill(imprintById['imprint-meddler-common'].edits[0].face);
+  fixture.heroes[0].faces.fill(actOneImprint('imprint-meddler-common').edits[0].face);
   travel(fixture,choices(fixture)[0]);
   await saved(page,fixture);
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -408,7 +410,7 @@ test('shop treatment and equipment can be purchased',async({page})=>{
   fixture.phase='shop';
   fixture.gold=100;
   fixture.heroes[0].wounds=6;
-  fixture.shop={items:[ITEMS[0].id],imprints:IMPRINTS.slice(0,3).map(entry=>entry.id),treated:false};
+  fixture.shop={items:[ITEMS[0].id],imprints:actOneOffers.slice(0,3).map(entry=>entry.id),treated:false};
   await saved(page,fixture);
   await page.goto(path);
   await page.getByRole('button',{name:'Continue'}).click();
