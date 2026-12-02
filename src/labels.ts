@@ -3,8 +3,10 @@ export const icon: Record<Kind, string> = {
   hit:'⚔',block:'⬟',charge:'✦',mark:'◎',poison:'◆',weak:'▽',boost:'✸',
   refresh:'↻',cleanse:'✧',redirect:'↪',dodge:'◒',reroll:'⟳',kill:'⚔',stun:'▽',undying:'⬟',taunt:'↪',grant:'✸',blank:'·',
 };
+export const manaName = 'Mana';
+
 export const kindName: Record<Kind, string> = {
-  hit:'Damage',block:'Block',charge:'Charge',mark:'Vulnerable',poison:'Poison',weak:'Weaken',boost:'Boost',
+  hit:'Damage',block:'Block',charge:manaName,mark:'Vulnerable',poison:'Poison',weak:'Weaken',boost:'Boost',
   refresh:'Refresh',cleanse:'Cleanse',redirect:'Intercept',dodge:'Dodge',reroll:'Reroll',kill:'Kill ≤',stun:'Stun',undying:'Undying',taunt:'Redirect',grant:'Grant',blank:'Blank',
 };
 export const tagName: Record<Tag, string> = {
@@ -54,6 +56,6 @@ export function effectText(effect: GearEffect): string {
     case 'copy': return (effect.typesOnly ? 'Copy face type' : 'Copy face') + ' · ' + (effect.neighbor === -1 ? 'Above · ' : effect.neighbor === 1 ? 'Below · ' : '') + slotNames[effect.from] + ' → ' + slotNames[effect.to];
     case 'borrow': return 'Borrow first eligible effect · ' + (effect.neighbor === -1 ? 'Hero above' : 'Hero below');
     case 'trigger': return moments[effect.when] + ' · ' + faceText(effect.face) + ' · Once per ' + effect.limit;
-    case 'spell': return 'Spell · ' + faceText(effect.spell.face) + (effect.spell.alt ? ' / ' + faceText(effect.spell.alt) : '') + ' · ' + effect.spell.cost + ' Charge' + (effect.spell.once ? ' · Single Cast' : '');
+    case 'spell': return 'Spell · ' + faceText(effect.spell.face) + (effect.spell.alt ? ' / ' + faceText(effect.spell.alt) : '') + ' · ' + effect.spell.cost + ' ' + manaName + (effect.spell.once ? ' · Single Cast' : '');
   }
 }

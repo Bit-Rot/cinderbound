@@ -30,10 +30,23 @@ function refreshDraft(run: Run): void {
   if (run.shop) run.shop.imprints=run.shop.imprints.filter(id=>Object.hasOwn(imprintById,id));
 }
 
+function repairZeroPipFaces(heroes: Hero[]) {
+  const shardLeft = imprintById['imprint-167']?.edits.find(edit => edit.slot === 0)?.face;
+  for (const hero of heroes) {
+    hero.faces = hero.faces.map((face,slot) => {
+      if (face.pips !== 0 || face.kind === 'blank' || face.kind === 'grant') return face;
+      // Shard Sigil was the only left-side zero-mana recipe in prior catalogues.
+      if (slot === 0 && face.kind === 'charge' && shardLeft) return {...shardLeft};
+      return {...face,pips:1};
+    });
+  }
+}
+
 export function loadRun(raw: string | null): Run | null {
   try {
     const value = raw && JSON.parse(raw) as Run;
     if (!value || value.version !== 2 || !value.heroes || !value.map || typeof value.seed !== 'string') return null;
+    repairZeroPipFaces(value.heroes);
     const fight=value.phase==='fight' ? value.fight : null;
     if (fight) {
       const draft=planned(fight,fightContext(value));

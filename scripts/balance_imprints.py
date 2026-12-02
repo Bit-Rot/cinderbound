@@ -34,9 +34,9 @@ def tune(edits):
         if kind == 'blank':
             yield face, 0
             return
-        weight, cap = MODEL['kinds'][kind]
-        fixed = kind in ('grant','stun','undying','dodge','refresh') or kind == 'charge' and 'charged' in face.get('tags',[]) and face['pips'] == 0
-        for pips in [face['pips']] if fixed else range(0 if face['pips']==0 else 1,cap+1):
+        _, cap = MODEL['kinds'][kind]
+        pip_values = [0] if kind == 'grant' else range(1,cap+1)
+        for pips in pip_values:
             fitted = {**face,'pips':pips}
             yield fitted, face_value(fitted)
 

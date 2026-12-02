@@ -191,7 +191,7 @@ def adapt_spell(key):
         spell['once'] = True
     if key == 'burstic':
         spell['alt'] = face('block', 3)
-    return [{'op':'spell','spell':spell}], 'charge spell'
+    return [{'op':'spell','spell':spell}], 'mana spell'
 
 def gear_effect(name, text, tier):
     low = text.lower()
@@ -376,6 +376,10 @@ def build(reference):
 def source_face(record):
     original = record['sourceFace'].lower()
     keys = record['sourceKeywords']
+    if 'doubles stored mana' in original:
+        # The reference describes this keyword inline, outside the usual braces.
+        keys = sorted(set(keys) | {'charged'})
+        record['sourceKeywords'] = keys
     unknown = set(keys) - SOURCE_KEYWORDS.keys() - BASE_KEYWORDS.keys()
     assert not unknown, (record, unknown)
     tags = [SOURCE_KEYWORDS[key] for key in keys if key in SOURCE_KEYWORDS]
@@ -458,7 +462,20 @@ def tune_imprints(imprints,audit,coverage):
             row[2:]=['','excluded','retired: '+reason+' ('+item_id+')']
             continue
 
-        source = [dict(slot=record['slot'],face=source_face(record)) for record in records]
+        source = []
+        playable = []
+        for record in records:
+            original = source_face(record)
+            if original['kind'] == 'blank':
+                # Keep the source slot in the audit without overwriting a usable face with a blank.
+                record.update(decision='blank',sourceKind='blank',face=original)
+                del record['imprint']
+            else:
+                playable.append(record)
+                source.append(dict(slot=record['slot'],face=original))
+        if not playable:
+            row[2:]=['','excluded','blank source faces']
+            continue
         edits, balance = tune(source)
         key = json.dumps(edits,sort_keys=True)
         recipe = seen.get(key)
@@ -473,8 +490,8 @@ def tune_imprints(imprints,audit,coverage):
             balanced.append(recipe)
             balance_by_id[new_id] = balance
             disposition = 'adapted'
-        row[2:4] = [recipe['id'],disposition]
-        for record, edit, original in zip(records,recipe['edits'],source):
+        row[2:] = [recipe['id'],disposition,'slots: '+', '.join(record['position'] for record in playable)]
+        for record, edit, original in zip(playable,recipe['edits'],source):
             record.update(decision=disposition,imprint=recipe['id'],face=edit['face'],sourceKind=original['face']['kind'],keywordAudit={
                 key:edit['face']['kind'] if key in BASE_KEYWORDS or key == edit['face']['kind'] else SOURCE_KEYWORDS[key]
                 for key in record['sourceKeywords']

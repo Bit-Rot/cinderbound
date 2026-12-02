@@ -6,7 +6,7 @@ import type { Face, Kind, Tag } from './types.ts';
 export const effects: Record<Kind, { image: string; text: string }> = {
   hit: { image: 'sword', text: 'Deal damage to an enemy. Block absorbs damage before HP is lost.' },
   block: { image: 'shield', text: 'Give an ally Block against incoming damage.' },
-  charge: { image: 'lightning', text: 'Gain Charge equal to the resolved pips.' },
+  charge: { image: 'lightning', text: 'Gain mana equal to the resolved pips.' },
   mark: { image: 'target', text: 'The target takes this much extra damage from each hit this turn.' },
   poison: { image: 'drop', text: 'Apply Poison equal to the resolved pips.' },
   weak: { image: 'broken_sword', text: 'Reduce the target’s pips this turn by the resolved pips.' },
@@ -25,7 +25,7 @@ export const effects: Record<Kind, { image: string; text: string }> = {
 };
 
 export const keywords: Record<Tag, { image: string; text: string }> = {
-  cantrip: { image: 'sparkle', text: 'Automatically uses this face each time it rolls face-up, with a random legal target. The die can still be used manually.' },
+  cantrip: { image: 'sparkle', text: 'Uses this face on a random legal target each time it rolls face-up. You can still use the die manually.' },
   selfBlock: { image: 'buckler', text: 'The user gains Block equal to the resolved pips.' },
   cleave: { image: 'crossed_swords', text: 'Also affects legal targets directly beside the chosen target.' },
   group: { image: 'wave', text: 'Affects every legal target at once. Effects aimed at the user still affect only the user.' },
@@ -37,7 +37,7 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   wounded: { image: 'sword_drop', text: 'Double pips if the user would die this turn.' },
   follow: { image: 'chain', text: 'Gains 2 pips if the previous action had the same base effect.' },
   pair: { image: 'dice', text: 'Double pips when they match the previous die used this turn.' },
-  charged: { image: 'gem', text: 'Gains 1 pip for each Charge you currently have.' },
+  charged: { image: 'gem', text: 'Gain 1 pip for each point of mana you have.' },
   armored: { image: 'armor', text: 'Gain 1 pip per point of current Block on the user.' },
   reckless: { image: 'bomb', text: 'The user takes damage equal to the resolved pips. Block can absorb it.' },
   exert: { image: 'sleep', text: 'The user’s die is blank through the end of the next turn.' },
@@ -47,11 +47,11 @@ export const keywords: Record<Tag, { image: string; text: string }> = {
   poison: { image: 'drop', text: 'Apply Poison equal to the resolved pips.' },
   weak: { image: 'broken_sword', text: 'Reduce the target’s pips this turn by the resolved pips.' },
   mark: { image: 'target', text: 'The target takes this much extra damage from each hit this turn.' },
-  charge: { image: 'lightning', text: 'Gain Charge equal to the resolved pips.' },
+  charge: { image: 'lightning', text: 'Gain mana equal to the resolved pips.' },
   cleanse: { image: 'cross_plus', text: 'Reduce the target’s negative effects by the resolved pips.' },
   pierce: { image: 'spear', text: 'Damage from this face ignores enemy Block.' },
   retaliate: { image: 'thorns', text: 'Deal damage equal to the resolved pips to each enemy attacking the target.' },
-  channel: { image: 'moon', text: 'Store this face’s Charge for the start of the next turn.' },
+  channel: { image: 'moon', text: 'Gain this face’s mana at the start of the next turn.' },
   heavy: { image: 'hammer', text: 'You can only target eligible units with the highest current HP.' },
   light: { image: 'feather', text: 'You can only target eligible units with the lowest current HP.' },
   stagger: { image: 'hammer_crack', text: 'An affected enemy skips its action if its remaining HP is at most twice the resolved pips.' },

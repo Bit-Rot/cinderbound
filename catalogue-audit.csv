@@ -202,7 +202,7 @@ Characters.md,291,imprint-192,adapted,"slots: left, middle, top"
 Characters.md,291,,excluded,retired: Pain or self-damage (imprint-193)
 Characters.md,292,imprint-194,adapted,"slots: left, middle, top"
 Characters.md,292,imprint-195,adapted,"slots: bottom, right"
-Characters.md,298,imprint-196,adapted,"slots: left, middle, top"
+Characters.md,298,imprint-196,adapted,"slots: middle, top"
 Characters.md,298,imprint-197,adapted,"slots: bottom, right, rightmost"
 Characters.md,299,imprint-198,adapted,"slots: left, middle"
 Characters.md,300,,excluded,retired: Self-kill (source Death or Guilt) (imprint-199)
@@ -242,7 +242,7 @@ Items.md,71,,excluded,curse
 Items.md,79,gear-001,adapted,position and effect tuning
 Items.md,80,,excluded,combat healing or healing-dependent
 Items.md,81,gear-003,adapted,keyword on existing faces
-Items.md,82,gear-004,adapted,charge spell
+Items.md,82,gear-004,adapted,mana spell
 Items.md,83,gear-005,adapted,reads a blank roll
 Items.md,84,,excluded,combat healing or healing-dependent
 Items.md,85,gear-007,adapted,face movement
@@ -251,15 +251,15 @@ Items.md,87,,excluded,joke or no effect
 Items.md,88,,excluded,combat healing or healing-dependent
 Items.md,89,gear-010,adapted,capacity and position
 Items.md,90,gear-011,adapted,keyword on existing faces
-Items.md,91,gear-012,adapted,charge spell
-Items.md,92,gear-013,adapted,charge spell
+Items.md,91,gear-012,adapted,mana spell
+Items.md,92,gear-013,adapted,mana spell
 Items.md,93,,excluded,combat healing or healing-dependent
-Items.md,94,gear-015,adapted,charge spell
-Items.md,95,gear-016,adapted,charge spell
+Items.md,94,gear-015,adapted,mana spell
+Items.md,95,gear-016,adapted,mana spell
 Items.md,96,gear-017,adapted,simplifies an existing face
 Items.md,97,,excluded,curse
 Items.md,98,gear-018,adapted,three-piece loadout synergy
-Items.md,99,gear-019,adapted,charge spell
+Items.md,99,gear-019,adapted,mana spell
 Items.md,100,gear-020,adapted,conditional face upgrade
 Items.md,101,gear-021,adapted,bounded gear borrowing
 Items.md,102,gear-022,adapted,keyword on existing faces
@@ -287,8 +287,8 @@ Items.md,123,,excluded,combat healing or healing-dependent
 Items.md,124,,excluded,joke or no effect
 Items.md,125,,excluded,joke or no effect
 Items.md,126,gear-040,adapted,bounded maximum HP
-Items.md,127,gear-041,adapted,charge spell
-Items.md,128,gear-042,adapted,charge spell
+Items.md,127,gear-041,adapted,mana spell
+Items.md,128,gear-042,adapted,mana spell
 Items.md,129,,excluded,joke or no effect
 Items.md,130,gear-043,adapted,boosts matching existing faces
 Items.md,131,gear-044,adapted,blank-roll trigger
@@ -301,7 +301,7 @@ Items.md,137,gear-050,adapted,boosts matching existing faces
 Items.md,138,gear-051,adapted,conditional face upgrade
 Items.md,139,gear-052,adapted,cleans up an existing face
 Items.md,140,gear-053,adapted,position and effect tuning
-Items.md,141,gear-054,adapted,charge spell
+Items.md,141,gear-054,adapted,mana spell
 Items.md,142,,excluded,combat healing or healing-dependent
 Items.md,143,gear-056,adapted,bounded gear borrowing
 Items.md,144,gear-057,adapted,boosts matching existing faces
@@ -309,7 +309,7 @@ Items.md,145,,excluded,joke or no effect
 Items.md,146,,excluded,potion
 Items.md,147,gear-058,adapted,blank-roll trigger
 Items.md,148,gear-059,adapted,keyword on existing faces
-Items.md,149,gear-060,adapted,charge spell
+Items.md,149,gear-060,adapted,mana spell
 Items.md,150,gear-061,adapted,position and effect tuning
 Items.md,151,,excluded,joke or no effect
 Items.md,152,gear-062,adapted,position and effect tuning
@@ -412,7 +412,7 @@ Items.md,255,gear-155,adapted,live face copy
 Items.md,256,gear-156,adapted,boosts matching existing faces
 Items.md,257,gear-157,adapted,boosts matching existing faces
 Items.md,258,gear-158,adapted,boosts matching existing faces
-Items.md,259,gear-159,adapted,charge spell
+Items.md,259,gear-159,adapted,mana spell
 Items.md,260,gear-160,adapted,boosts matching existing faces
 Items.md,261,gear-161,adapted,position and effect tuning
 Items.md,262,gear-162,adapted,keyword on existing faces
@@ -455,16 +455,16 @@ Items.md,298,gear-198,adapted,bounded combat trigger
 Items.md,299,gear-199,adapted,boosts matching existing faces
 Items.md,300,,excluded,combat healing or healing-dependent
 Items.md,301,gear-201,adapted,three-piece loadout synergy
-Items.md,302,gear-202,adapted,charge spell
+Items.md,302,gear-202,adapted,mana spell
 Items.md,303,gear-203,adapted,boosts matching existing faces
 Items.md,304,gear-204,adapted,boosts matching existing faces
 Items.md,305,gear-205,adapted,boosts matching existing faces
 Items.md,306,gear-206,adapted,conditional face upgrade
 Items.md,307,gear-207,adapted,boosts matching existing faces
-Items.md,308,gear-208,adapted,charge spell
+Items.md,308,gear-208,adapted,mana spell
 Items.md,309,gear-209,adapted,bounded maximum HP
-Items.md,310,gear-210,adapted,charge spell
-Items.md,311,gear-211,adapted,charge spell
+Items.md,310,gear-210,adapted,mana spell
+Items.md,311,gear-211,adapted,mana spell
 Items.md,312,,excluded,combat healing or healing-dependent
 Items.md,313,gear-213,adapted,bounded combat trigger
 Items.md,314,gear-214,adapted,position and effect tuning
@@ -485,7 +485,7 @@ Items.md,328,gear-228,adapted,keyword on existing faces
 Items.md,329,gear-229,adapted,boosts matching existing faces
 Items.md,330,gear-230,adapted,boosts matching existing faces
 Items.md,331,gear-231,adapted,three-piece loadout synergy
-Items.md,332,gear-232,adapted,charge spell
+Items.md,332,gear-232,adapted,mana spell
 Items.md,333,gear-233,adapted,reallocates an existing pip
 Items.md,334,gear-234,adapted,position and effect tuning
 Items.md,335,gear-235,adapted,keyword on existing faces
@@ -555,7 +555,7 @@ Items.md,405,,excluded,combat healing or healing-dependent
 Items.md,406,gear-299,adapted,bounded combat trigger
 Items.md,407,gear-300,adapted,position and effect tuning
 Items.md,408,gear-301,adapted,blank-roll trigger
-Items.md,409,gear-302,adapted,charge spell
+Items.md,409,gear-302,adapted,mana spell
 Items.md,410,gear-303,adapted,conditional face upgrade
 Items.md,411,gear-304,adapted,reallocates an existing pip
 Items.md,412,gear-305,adapted,boosts matching existing faces
@@ -590,7 +590,7 @@ Items.md,440,gear-333,adapted,keyword on existing faces
 Items.md,441,gear-334,adapted,boosts matching existing faces
 Items.md,442,gear-335,adapted,keyword on existing faces
 Items.md,443,,excluded,combat healing or healing-dependent
-Items.md,444,gear-337,adapted,charge spell
+Items.md,444,gear-337,adapted,mana spell
 Items.md,445,gear-338,adapted,conditional face upgrade
 Items.md,446,gear-339,adapted,keyword on existing faces
 Items.md,447,gear-340,adapted,position and effect tuning
@@ -598,7 +598,7 @@ Items.md,448,gear-341,adapted,reads a blank roll
 Items.md,449,gear-342,adapted,keyword on existing faces
 Items.md,450,gear-343,adapted,boosts matching existing faces
 Items.md,451,gear-344,adapted,keyword on existing faces
-Items.md,452,gear-345,adapted,charge spell
+Items.md,452,gear-345,adapted,mana spell
 Items.md,453,gear-346,adapted,position and effect tuning
 Items.md,454,gear-347,adapted,keyword on existing faces
 Items.md,455,,excluded,combat healing or healing-dependent
@@ -638,7 +638,7 @@ Items.md,488,gear-381,adapted,bounded maximum HP
 Items.md,489,gear-382,adapted,position and effect tuning
 Items.md,490,gear-383,adapted,position and effect tuning
 Items.md,491,gear-384,adapted,keyword on existing faces
-Items.md,499,gear-385,adapted,charge spell
+Items.md,499,gear-385,adapted,mana spell
 Items.md,500,gear-386,adapted,face movement
 Items.md,501,,excluded,combat healing or healing-dependent
 Items.md,502,gear-388,adapted,position and effect tuning
@@ -669,7 +669,7 @@ Items.md,526,gear-411,adapted,keyword on existing faces
 Items.md,527,gear-412,adapted,boosts matching existing faces
 Items.md,528,gear-413,adapted,bounded maximum HP
 Items.md,529,gear-414,adapted,keyword on existing faces
-Items.md,530,gear-415,adapted,charge spell
+Items.md,530,gear-415,adapted,mana spell
 Items.md,531,gear-416,adapted,keyword on existing faces
 Items.md,532,,excluded,combat healing or healing-dependent
 Items.md,533,gear-418,adapted,keyword on existing faces

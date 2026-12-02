@@ -34,7 +34,11 @@ test('all authored catalogue entries are audited and supported by the live schem
     const used=imprint.edits.map(edit=>edit.slot);
     assert.equal(new Set(used).size,used.length);
     slots(used);
-    for(const edit of imprint.edits)validateFace(edit.face);
+    for(const {face} of imprint.edits) {
+      validateFace(face);
+      assert.notEqual(face.kind,'blank',imprint.name);
+      assert.ok(face.kind==='grant' ? face.tags?.length : face.pips>0,imprint.name);
+    }
   }
   const run=newRun('validation');
   for(const item of ITEMS) {
@@ -598,6 +602,35 @@ test('starter dice and imprint recipes follow their corresponding slot budgets',
       });
     assert.equal(Boolean(audit.exception),outOfBand,imprint.name);
   }
+});
+
+test('Shard Sigil generates mana from empty and restores old zero-pip copies in saves',()=>{
+  const imprint=imprintById['imprint-167'];
+  const left=imprint.edits.find(edit=>edit.slot===0)!.face;
+  assert.equal(imprint.name,'Shard Sigil');
+  assert.deepEqual(left,f('charge',4,'charged'));
+  const run=newRun('old-shard-sigil');
+  const hero=run.heroes[0];
+  hero.faces[0]=f('charge',0);
+  hero.faces[3]=f('hit',0,'charged','once');
+  hero.faces[4]=f('grant',0,'growth');
+  hero.upgrades[0]=1;
+  travel(run,run.map.starts[0]);
+  rollDice(run);
+  setActions(run);
+  run.fight!.rolled[0]=0;
+  const repair=loadRun(JSON.stringify(run))!;
+  assert.deepEqual(repair.heroes[0].faces[0],left);
+  assert.deepEqual(repair.heroes[0].faces[3],f('hit',1,'charged','once'));
+  assert.deepEqual(repair.heroes[0].faces[4],hero.faces[4]);
+  assert.deepEqual(repair.heroes[0].faces[5],hero.faces[5]);
+  assert.equal(repair.heroes[0].upgrades[0],1);
+  assert.deepEqual(loadRun(JSON.stringify(repair)),repair);
+  const battle=repair.fight!;
+  assert.ok(act(repair,{source:0,target:0}));
+  assert.equal(planned(battle,fightContext(repair)).charge,5);
+  battle.charge=2;
+  assert.equal(planned(battle,fightContext(repair)).charge,9);
 });
 
 test('old runs keep installed faces and get current offers in pending drafts',()=>{

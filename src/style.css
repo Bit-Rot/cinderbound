@@ -284,9 +284,9 @@ button[aria-pressed="true"],.selected { border-color:var(--accent-light)!importa
   grid-row:3; justify-self:center; min-height:20px; padding:3px 9px;
   background:#141119cf; border-radius:6px; color:var(--accent-light); text-align:center; font-size:.92rem; font-weight:550;
 }
-.charge { display:flex; align-items:center; gap:4px; color:#f7d489; padding:0 5px; }
+.mana { display:flex; align-items:center; gap:4px; color:#f7d489; padding:0 5px; white-space:nowrap; }
 .spells { display:flex; align-items:center; gap:4px; overflow-x:auto; min-width:0; padding:2px; scrollbar-width:thin; scrollbar-color:var(--line) var(--night); }
-.spells .charge { margin-inline-start:auto; }
+.spells .mana { margin-inline-start:auto; }
 .spells > :last-child { margin-inline-end:auto; }
 .spell {
   flex:none; border:1px solid var(--line); background:var(--panel); border-radius:6px;

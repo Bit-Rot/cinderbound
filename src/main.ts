@@ -6,7 +6,7 @@ import { diceFaces, health, maximum } from './equipment.ts';
 import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
 import { availableFace, canEndTurn, combatDie, combatEnemyDie, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
 import { mountIntentArrows } from './intent-arrows.ts';
-import { effectText, faceText, slotNames } from './labels.ts';
+import { effectText, faceText, manaName, slotNames } from './labels.ts';
 import {
   act, applyImprint, buy, camp, canEquip, canUndo, choices, chooseEvent, commit, currentEvent, currentRoom, fightContext,
   holdDie, imprintPreview, loadRun, moveGear, newRun, prices, rollDice, saveKey, setActions, skip, travel, treat, undo,
@@ -364,8 +364,10 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
   const advance=rolling
     ? button('Done rolling',()=>change(()=>setActions(state)),{disabled:!hasRoll&&rerollable,id:'use-dice'})
     : button('End turn',()=>change(()=>commit(state)),{cls:'button primary',id:'end-turn',disabled:!canEndTurn(plan,ctx)});
-  const spells=el('div','spells',el('strong','charge',symbol('✦'),String(plan.charge)));
-  spells.setAttribute('aria-label','Spells and charge');
+  const mana=el('strong','mana',symbol('✦'),manaName+' '+plan.charge);
+  mana.title='Up to 3 unspent mana carries over between turns.';
+  const spells=el('div','spells',mana);
+  spells.setAttribute('aria-label','Spells and mana');
   for (const spell of ctx.spells) {
     for (const [alt,face] of [[false,spell.face],[true,spell.alt]] as const) {
       if (!face) continue;
@@ -377,7 +379,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
         aim(chosen ? null : {source:spell.hero,face,spell:spell.id,alt},plan);
       },{
         cls:'spell',pressed:chosen,
-        label:spell.name+' · '+(exhausted?'Spent':faceText(face)+' · '+spell.cost+' Charge'),id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
+        label:spell.name+' · '+(exhausted?'Spent':faceText(face)+' · '+spell.cost+' '+manaName),id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
       });
       describeFace(spellButton,shownFace);
       spellButton.append(faceBadge(shownFace,true),el('span','spell-name',spell.name),...(!exhausted?[el('span','spell-cost',String(spell.cost))]:[]));

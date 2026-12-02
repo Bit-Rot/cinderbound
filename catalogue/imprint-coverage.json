@@ -9732,15 +9732,22 @@
         "slot": 0,
         "position": "left",
         "sourcePips": 0,
-        "sourceKeywords": [],
+        "sourceKeywords": [
+          "charged"
+        ],
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 5
+          "pips": 4,
+          "tags": [
+            "charged"
+          ]
         },
         "sourceKind": "charge",
         "imprint": "imprint-167",
-        "keywordAudit": {}
+        "keywordAudit": {
+          "charged": "charged"
+        }
       },
       {
         "slot": 1,
@@ -11703,7 +11710,7 @@
         "sourceKeywords": [
           "stasis"
         ],
-        "decision": "adapted",
+        "decision": "blank",
         "face": {
           "kind": "blank",
           "pips": 0,
@@ -11711,11 +11718,7 @@
             "stasis"
           ]
         },
-        "sourceKind": "blank",
-        "imprint": "imprint-196",
-        "keywordAudit": {
-          "stasis": "stasis"
-        }
+        "sourceKind": "blank"
       },
       {
         "slot": 1,

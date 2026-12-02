@@ -81,6 +81,8 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   const fixture=newRun('inspect-fixture');
   fixture.heroes[0].faces[0]=f('hit',3,'selfBlock');
   fixture.heroes[0].faces[1]=f('hit',4,'charge');
+  fixture.heroes[0].faces[2]=f('hit',2,'cantrip');
+  fixture.heroes[0].faces[3]=f('charge',2);
   fixture.heroes[0].upgrades[0]=1;
   travel(fixture,choices(fixture)[0]);
   rollDice(fixture);
@@ -92,6 +94,8 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   await page.getByRole('button',{name:'Continue'}).click();
   const die=page.locator('[data-focus="die-0"]');
   const chart=page.getByRole('dialog',{name:'Iona die faces'});
+  await expect(page.getByLabel('Spells and mana').getByText('Mana 0')).toBeVisible();
+  await expect(page.getByRole('button',{name:'Kindle · Damage 2 · 2 Mana'})).toBeVisible();
   if (isMobile) await longPress(page,browserName,die,chart);
   else await die.hover();
   await expect(chart).toBeVisible();
@@ -104,7 +108,12 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   await expect(alternate.locator('.face-image')).toHaveAttribute('src',/sword_flame\.webp$/);
   await expect(chart.getByText('The user gains Block equal to the resolved pips', {exact:false})).toBeVisible();
   if (isMobile) await alternate.tap(); else await alternate.hover();
-  await expect(chart.getByText('Gain Charge equal to the resolved pips', {exact:false})).toBeVisible();
+  await expect(chart.getByText('Gain mana equal to the resolved pips.', {exact:true})).toBeVisible();
+  await chart.getByRole('button',{name:'Bottom · Mana 2'}).click();
+  await expect(chart.getByText('Mana 2',{exact:true})).toBeVisible();
+  await chart.getByRole('button',{name:'Top · Damage 2 · Cantrip'}).click();
+  await expect(chart.getByText('Cantrip',{exact:true})).toBeVisible();
+  await expect(chart.getByText('Auto',{exact:true})).toHaveCount(0);
   await expect.poll(()=>alternate.locator('.face-image').evaluate((node: HTMLImageElement)=>node.complete&&node.naturalWidth>0)).toBeTruthy();
   if (browserName==='chromium') await page.screenshot({path:'out/'+info.project.name+'-die-inspection.png'});
   await chart.getByRole('button',{name:'Close die faces'}).click();
