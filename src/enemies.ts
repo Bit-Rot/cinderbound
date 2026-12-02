@@ -9,7 +9,7 @@ function damage(monster: Source['monster'], template: Source['template'], pips: 
 const blank: EnemyFace = { kind:'blank', pips:0, source:{monster:'Slimelet',template:'blank',pips:0} };
 const twice = (face: EnemyFace): [EnemyFace,EnemyFace] => [face,face];
 
-type EnemyDef = { name: string; icon: string; hp: number; dice: EnemyDie };
+type EnemyDef = { name: string; icon: string; hp: number; dice: EnemyDie; backRow?: boolean };
 const enemy = (name: string, icon: string, hp: number, ...dice: EnemyDie): EnemyDef => ({name,icon,hp,dice});
 
 const rat = (pips:number,value:number) => damage('Rat','nip',pips,value);
@@ -43,9 +43,9 @@ const choir = enemy('Dusk Cantor','❖',11,...twice(damage('Blind','dmgAll',2,2,
 const blade = enemy('Cinder Blade','▣',17,...twice(stomp(1)),...twice(sword(3)),...twice(stomp(1)));
 
 const normal: EnemyDef[][][] = [
-  [[skulker],[ember,skulker],[pike,ember],[skulker,skulker,ember]],
-  [[hound,glass],[husk],[husk,glass],[hound,hound,glass]],
-  [[stalker,choir],[blade,choir],[stalker,stalker,choir],[blade,blade]],
+  [[skulker],[ember,skulker],[pike,ember],[skulker,skulker,{...ember,backRow:true}]],
+  [[hound,glass],[husk],[husk,{...glass,backRow:true}],[hound,hound,glass]],
+  [[stalker,choir],[blade,choir],[stalker,stalker,{...choir,backRow:true}],[blade,blade]],
 ];
 const elite: EnemyDef[][][] = [
   [[enemy('Scrap Jury','♜',19,...twice(punch(5)),...twice(punch(5)),...twice(spike(2))),ember],

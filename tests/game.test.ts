@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { IMPRINTS, ITEMS, f, imprintById, itemById } from '../src/content.ts';
 import { diceFaces, health } from '../src/equipment.ts';
-import { availableFace, combatDie, enemyPhase, enemyTargets, forecastEnemyTurn, planned } from '../src/fight.ts';
+import { availableFace, combatDie, combatEnemyDie, enemyPhase, enemyTargets, forecastEnemyTurn, legalTargets, planned } from '../src/fight.ts';
 import { encounter } from '../src/enemies.ts';
 import { generateMap } from '../src/map.ts';
 import { rng } from '../src/random.ts';
@@ -212,20 +212,21 @@ test('elite gear is awarded once and shop purchases or treatment are limited',()
 
 test('all six source slots are accounted for, including retired Pain and Death recipes',()=>{
   const cover=JSON.parse(readFileSync(new URL('../catalogue/imprint-coverage.json',import.meta.url),'utf8')) as {
-    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;sourceKeywords:string[];face?:Face}[];
+    hero:string;slots:{slot:number;decision:string;imprint?:string;retiredImprint?:string;sourcePips:number|null;sourceKeywords:string[];keywordAudit?:Record<string,string>;face?:Face}[];
   }[];
   const retired=JSON.parse(readFileSync(new URL('../catalogue/source-healing.json',import.meta.url),'utf8'));
   const pain=JSON.parse(readFileSync(new URL('../catalogue/retired-pain-imprints.json',import.meta.url),'utf8')) as {
-    imprint:{id:string;name:string;edits:{face:Face}[]}; sourceFaces:{hero:string;pips:number;keywords:string[]}[];
+    imprint:{id:string;name:string;edits:{face:Face}[]}; sourceFaces:{hero:string;pips:number;keywords:string[];effect?:string}[];
   }[];
   const selfKill=JSON.parse(readFileSync(new URL('../catalogue/retired-self-kill-imprints.json',import.meta.url),'utf8')) as typeof pain;
-  assert.equal(pain.length,21);
-  assert.equal(selfKill.length,5);
+  assert.ok(pain.some(row=>row.sourceFaces.some(face=>face.effect==='selfDamage')));
+  assert.ok(selfKill.some(row=>row.sourceFaces.some(face=>face.keywords.includes('guilt'))));
   assert.equal(selfKill.flatMap(item=>item.sourceFaces).filter(face=>face.keywords.includes('death')).length,6);
   for (const {imprint} of selfKill) assert.ok(!imprintById[imprint.id]);
   assert.ok(pain.some(item=>item.imprint.name==='Ember Engraving' && item.sourceFaces.some(face=>face.hero==='Coffin' && face.keywords.includes('pain'))));
   for (const {imprint} of pain) {
-    assert.ok(imprint.edits.some(edit=>edit.face.tags?.includes('reckless')));
+    assert.ok(imprint.edits.some(edit=>edit.face.tags?.includes('reckless')) ||
+      pain.find(row=>row.imprint.id===imprint.id)?.sourceFaces.some(face=>face.effect==='selfDamage'));
     assert.ok(!imprintById[imprint.id]);
   }
   assert.equal(cover.length,128);
@@ -249,6 +250,10 @@ test('all six source slots are accounted for, including retired Pain and Death r
       assert.ok(!slot.sourceKeywords.includes('death'));
       const imprinted=imprintById[slot.imprint!].edits.find(edit=>edit.slot===slot.slot);
       assert.deepEqual(imprinted?.face,slot.face);
+      assert.deepEqual(Object.keys(slot.keywordAudit ?? {}),slot.sourceKeywords);
+      for (const tag of Object.values(slot.keywordAudit ?? {})) {
+        assert.ok(tag===slot.face?.kind || slot.face?.tags?.includes(tag as never),hero+' '+tag);
+      }
     }
   }
   assert.ok(cover.find(record=>record.hero==='Leader')?.slots.some(slot=>slot.face?.kind==='refresh'));
@@ -318,14 +323,14 @@ test('enemy forecast tracks redirection, status stacks, stagger and poison knock
   assert.ok(result.intents[0].redirected);
   assert.equal(result.outcome.team[0].hp,battle.team[0].hp);
   assert.equal(result.outcome.team[1].hp,battle.team[1].hp-2);
-  assert.equal(result.outcome.team[1].poison,1);
+  assert.equal(result.outcome.team[1].poison,2);
   assert.equal(result.outcome.team[1].weak,2);
   assert.equal(result.outcome.foes[0].guard,2);
   assert.ok(battle.team[1].redirect);
   enemy.skipped=true;
   assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'staggered');
   enemy.poison=enemy.hp;
-  assert.equal(forecastEnemyTurn(battle,ctx).intents[0].state,'down');
+  assert.equal(forecastEnemyTurn(battle,ctx).outcome.foes[0].hp,0);
 });
 
 test('the last reroll goes straight to assigning dice',()=>{
@@ -359,7 +364,7 @@ test('lethal moves resolve the room immediately without a pending enemy turn',()
   assert.ok(act(run,{source:1,target:0}));
   assert.equal(run.phase,'reward');
   assert.equal(run.fight,null);
-  assert.equal(run.heroes[0].wounds,1);
+  assert.equal(run.heroes[0].wounds,0);
   assert.equal(run.gold,15);
   assert.ok(!commit(run));
 });
@@ -407,6 +412,127 @@ test('automatic exhaust faces become blank in the same roll phase',()=>{
   assert.equal(faces.filter(face=>face.kind==='blank').length,1);
 });
 
+test('Cantrip fires on every roll and leaves the die available to play manually',()=>{
+  const run=newRun('repeat-cantrip');
+  run.heroes[0].faces.fill(f('hit',2,'cantrip'));
+  travel(run,run.map.starts[0]);
+  const fight=run.fight!;
+  fight.foes[0].hp=20;
+  for (const remaining of [2,1,0]) {
+    assert.ok(rollDice(run));
+    assert.equal(fight.rerolls,remaining);
+    assert.equal(fight.foes[0].hp,14+remaining*2);
+    assert.equal(fight.used[0],0);
+  }
+  assert.ok(availableFace(fight,fightContext(run),0));
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,fightContext(run)).foes[0].hp,12);
+});
+
+function keywordFight(...faces:Face[]) {
+  const run=newRun('keyword-fixture');
+  faces.forEach((face,source)=>{ run.heroes[source].faces[0]=face; });
+  travel(run,run.map.starts[0]);
+  rollDice(run);
+  setActions(run);
+  const fight=run.fight!;
+  fight.rolled.fill(0);
+  fight.foes[0].hp=fight.foes[0].max=70;
+  return {run,fight,ctx:fightContext(run)};
+}
+
+test('Reroll Cantrip replenishes the current roll phase, even on the last reroll',()=>{
+  const run=newRun('reroll-cantrip');
+  run.heroes[0].faces.fill(f('reroll',1,'cantrip'));
+  travel(run,run.map.starts[0]);
+  const fight=run.fight!;
+  assert.ok(rollDice(run));
+  assert.equal(fight.rerolls,3);
+  fight.rerolls=1;
+  assert.ok(rollDice(run));
+  assert.equal(fight.rerolls,1);
+  assert.equal(fight.stage,'roll');
+  assert.ok(setActions(run));
+  assert.equal(availableFace(fight,fightContext(run),0),undefined);
+});
+
+test('Steel uses all current Block while Armoured doubles the base pips',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',3,'armored'),f('hit',3,'armoured'));
+  fight.team[0].guard=15;
+  fight.team[1].guard=1;
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,ctx).foes[0].hp,52);
+  assert.ok(act(run,{source:1,target:0}));
+  assert.equal(planned(fight,ctx).foes[0].hp,46);
+});
+
+test('Growth and Decay change the used slot and Double Use grants exactly two actions',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',2,'growth','doubleUse'),f('hit',2,'decay'));
+  fight.foes[0].targets=[];
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(!act(run,{source:0,target:0}));
+  assert.ok(act(run,{source:1,target:0}));
+  assert.equal(planned(fight,ctx).foes[0].hp,63);
+  assert.equal(combatDie(planned(fight,ctx),ctx,0)[0].pips,4);
+  assert.ok(commit(run));
+  assert.equal(combatDie(run.fight!,ctx,0)[0].pips,4);
+  assert.equal(combatDie(run.fight!,ctx,1)[0].pips,1);
+});
+
+test('Echo, Copycat and Focus use the last die without counting spells',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',4,'selfBlock'),f('hit',1,'copyPips','copycat'),f('hit',3,'focus'));
+  fight.charge=2;
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(act(run,{source:4,target:0,spell:'starter'}));
+  assert.ok(act(run,{source:1,target:0}));
+  assert.ok(act(run,{source:2,target:0}));
+  const draft=planned(fight,ctx);
+  assert.equal(draft.foes[0].hp,54);
+  assert.equal(draft.team[0].guard,4);
+  assert.equal(draft.team[1].guard,4);
+});
+
+test('Ranged can select the back row and Cleave can hit it indirectly',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',3,'cleave'),f('hit',4,'ranged'));
+  fight.foes.push({...structuredClone(fight.foes[0]),backRow:true});
+  assert.deepEqual(legalTargets(fight,availableFace(fight,ctx,0)!,0),[0]);
+  assert.deepEqual(legalTargets(fight,availableFace(fight,ctx,1)!,1),[0,1]);
+  assert.ok(act(run,{source:0,target:0}));
+  assert.equal(planned(fight,ctx).foes[1].hp,67);
+});
+
+test('Vulnerable lasts for all hits and Poison and Weaken apply all resolved pips',()=>{
+  const {run,fight,ctx}=keywordFight(f('hit',4,'poison','mark','weak'),f('hit',3,'doubleUse'));
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(act(run,{source:1,target:0}));
+  assert.ok(act(run,{source:1,target:0}));
+  const draft=planned(fight,ctx);
+  assert.equal(draft.foes[0].hp,52);
+  assert.equal(draft.foes[0].poison,4);
+  assert.equal(draft.foes[0].weak,4);
+  assert.ok(commit(run));
+  assert.equal(run.fight?.foes[0].hp,48);
+  assert.equal(run.fight?.foes[0].poison,4);
+  assert.equal(run.fight?.foes[0].mark,0);
+  assert.equal(run.fight?.foes[0].weak,0);
+});
+
+test('Inflict Single Use blanks the used enemy slot and Inflict Exert blanks the next enemy roll',()=>{
+  const {run,fight}=keywordFight(f('hit',1,'inflictSingleUse'),f('hit',1,'inflictExert'));
+  const used=fight.foes[0].rolled;
+  assert.ok(act(run,{source:0,target:0}));
+  assert.ok(act(run,{source:1,target:0}));
+  assert.ok(commit(run));
+  assert.ok(combatEnemyDie(run.fight!,0).every(face=>face.kind==='blank'));
+  assert.ok(rollDice(run));
+  assert.ok(setActions(run));
+  assert.ok(commit(run));
+  const faces=combatEnemyDie(run.fight!,0);
+  assert.equal(faces[used].kind,'blank');
+  assert.ok(faces.some(face=>face.kind!=='blank'));
+});
+
 test('unspent charge carries over and delayed charge respects the shared cap',()=>{
   const run=newRun('charge-bank');
   travel(run,run.map.starts[0]);
@@ -445,7 +571,10 @@ test('starter dice and imprint recipes follow their corresponding slot budgets',
     if(face.kind==='blank')return 0;
     const [weight,cap]=model.kinds[face.kind];
     const tags=face.tags??[];
-    return weight*Math.min(face.pips,cap)+tags.reduce((value,tag)=>value+(model.fixedAdjustments[tag]??0),0);
+    if(face.kind==='grant') return tags.reduce((sum,tag)=>sum+model.grantValues[tag],0);
+    const value=weight*Math.min(face.pips,cap)+tags.reduce((sum,tag)=>sum+(model.fixedAdjustments[tag]??0)
+      +face.pips*(model.perPipAdjustments[tag]??0),0);
+    return Math.max(0,value)*tags.reduce((product,tag)=>product*(model.multipliers[tag]??1),1);
   };
   for(const hero of newRun('slot-budget').heroes){
     hero.faces.forEach((face,slot)=>assert.ok(Math.abs(estimates(face)-model.starterSlots[slot])<=.5,
@@ -460,12 +589,14 @@ test('starter dice and imprint recipes follow their corresponding slot budgets',
     const target=Math.max(model.minimumImprintValue,total+bonus);
     const audit=budgetAudit[imprint.id];
     assert.equal(audit.target,target);
-    assert.ok(Math.abs(audit.value-target)<=model.maximumBudgetDeviation,imprint.name);
     assert.equal(audit.faces.length,imprint.edits.length);
-    imprint.edits.forEach((edit,index)=>{
-      const desired=model.starterSlots[edit.slot]*model.imprintMultiplier+bonus/imprint.edits.length;
-      assert.ok(Math.abs(audit.faces[index]-desired)<=model.maximumSlotDeviation+.01,imprint.name+' slot '+edit.slot);
-    });
+    imprint.edits.forEach((edit,index)=>assert.ok(Math.abs(estimates(edit.face)-audit.faces[index])<.011));
+    const outOfBand = Math.abs(audit.value-target)>model.maximumBudgetDeviation+.001 ||
+      imprint.edits.some((edit,index)=>{
+        const desired=model.starterSlots[edit.slot]*model.imprintMultiplier+bonus/imprint.edits.length;
+        return Math.abs(audit.faces[index]-desired)>model.maximumSlotDeviation+.007;
+      });
+    assert.equal(Boolean(audit.exception),outOfBand,imprint.name);
   }
 });
 

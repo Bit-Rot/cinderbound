@@ -28,6 +28,12 @@ export function health(heroes: Hero[], hero: number): number {
   return Math.max(1, maximum(heroes, hero) - heroes[hero].wounds);
 }
 
+function replaceFace(current: Face, replacement: Face): Face {
+  return current.tags?.includes('enduring')
+    ? f(replacement.kind,replacement.pips,...new Set([...(replacement.tags ?? []),...current.tags]))
+    : replacement;
+}
+
 export function diceFaces(heroes: Hero[]): Face[][] {
   const dice = heroes.map(hero => hero.faces.map((face, slot) => face.kind === 'blank'
     ? face : { ...face, pips: Math.min(9, face.pips + hero.upgrades[slot]) }));
@@ -38,7 +44,7 @@ export function diceFaces(heroes: Hero[]): Face[][] {
       if (effect.op === 'face') {
         if (effect.filled && slots.some(slot => slot === null)) continue;
         faces.forEach((face, slot) => {
-          if (face.kind === 'blank' || (effect.slots && !effect.slots.includes(slot)) ||
+          if (face.kind === 'blank' || face.tags?.includes('stasis') || (effect.slots && !effect.slots.includes(slot)) ||
               (effect.kind && face.kind !== effect.kind) || face.pips < (effect.minPips ?? 0)) return;
           const tags = (face.tags ?? []).filter(tag => effect.remove !== 'all' && tag !== effect.remove);
           if (effect.tag && !tags.includes(effect.tag)) tags.push(effect.tag);
@@ -48,15 +54,17 @@ export function diceFaces(heroes: Hero[]): Face[][] {
         const source = effect.neighbor ? dice[index + effect.neighbor] ?? dice[index - effect.neighbor] : faces;
         const snapshot = [...source];
         const copied = snapshot[effect.from];
-        faces[effect.to] = effect.typesOnly ? { ...faces[effect.to], kind: copied.kind } : copied;
+        const current = faces[effect.to];
+        if (current.tags?.includes('stasis')) continue;
+        faces[effect.to] = effect.typesOnly ? { ...current, kind: copied.kind } : replaceFace(current,copied);
       } else if (effect.op === 'swap') {
         const snapshot = [...faces];
         effect.slots.forEach((target, i) => {
           const from = effect.slots[(i + effect.slots.length - 1) % effect.slots.length];
-          faces[target] = snapshot[from];
+          if (!faces[target].tags?.includes('stasis')) faces[target] = replaceFace(faces[target],snapshot[from]);
         });
       } else if (effect.op === 'pipShift') {
-        if (faces[effect.from].kind !== 'blank' && faces[effect.to].kind !== 'blank' && faces[effect.from].pips > 1) {
+        if (!faces[effect.from].tags?.includes('stasis') && !faces[effect.to].tags?.includes('stasis') && faces[effect.from].kind !== 'blank' && faces[effect.to].kind !== 'blank' && faces[effect.from].pips > 1) {
           faces[effect.from] = { ...faces[effect.from], pips: faces[effect.from].pips - 1 };
           faces[effect.to] = { ...faces[effect.to], pips: Math.min(9, faces[effect.to].pips + 1) };
         }

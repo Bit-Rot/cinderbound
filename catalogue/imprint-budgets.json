@@ -19,19 +19,19 @@
   },
   "imprint-003": {
     "target": 20.0,
-    "value": 19.36,
+    "value": 19.34,
     "faces": [
       7.38,
-      7.38,
-      4.6
+      6.56,
+      5.4
     ]
   },
   "imprint-004": {
     "target": 8.0,
-    "value": 8.6,
+    "value": 8.4,
     "faces": [
-      4.6,
-      3,
+      5.4,
+      2,
       1
     ]
   },
@@ -51,22 +51,13 @@
       3
     ]
   },
-  "imprint-008": {
-    "target": 20.0,
-    "value": 20.17,
-    "faces": [
-      8.6,
-      6.65,
-      4.92
-    ]
-  },
   "imprint-012": {
     "target": 20.0,
-    "value": 19.95,
+    "value": 20.0,
     "faces": [
-      8.6,
-      6.6,
-      4.75
+      9.0,
+      7.2,
+      3.8
     ]
   },
   "imprint-013": {
@@ -74,42 +65,42 @@
     "value": 6.8,
     "faces": [
       3.8,
-      3.0
+      3
     ]
   },
   "imprint-014": {
     "target": 20.0,
-    "value": 20.4,
+    "value": 19.96,
     "faces": [
-      8.6,
-      7,
+      8.96,
+      6.2,
       4.8
     ]
   },
   "imprint-015": {
     "target": 8.0,
-    "value": 7.95,
+    "value": 8.15,
     "faces": [
-      4.6,
-      1.65,
-      1.7
+      3.6,
+      3.3,
+      1.25
     ]
   },
   "imprint-016": {
     "target": 20.0,
-    "value": 19.4,
+    "value": 20.25,
     "faces": [
-      8.4,
-      6.4,
-      4.6
+      8.1,
+      6.75,
+      5.4
     ]
   },
   "imprint-017": {
     "target": 7.0,
     "value": 6.6,
     "faces": [
-      4.6,
-      2
+      3.6,
+      3
     ]
   },
   "imprint-020": {
@@ -131,27 +122,27 @@
   },
   "imprint-022": {
     "target": 20.0,
-    "value": 20.2,
+    "value": 20.05,
     "faces": [
       8.8,
       6.8,
-      4.6
+      4.45
     ]
   },
   "imprint-023": {
     "target": 4.0,
-    "value": 3.6,
+    "value": 4.45,
     "faces": [
-      3.6
+      4.45
     ]
   },
   "imprint-024": {
     "target": 20.0,
-    "value": 19.68,
+    "value": 20.01,
     "faces": [
-      7.75,
+      8.91,
       7,
-      4.92
+      4.1
     ]
   },
   "imprint-025": {
@@ -164,149 +155,150 @@
   },
   "imprint-028": {
     "target": 20.0,
-    "value": 20.0,
+    "value": 19.95,
     "faces": [
-      8.6,
-      6.6,
-      4.8
+      8.45,
+      7.2,
+      4.3
     ]
   },
   "imprint-029": {
     "target": 7.0,
-    "value": 6.6,
+    "value": 7.1,
     "faces": [
-      4.8,
+      5.3,
       1.8
     ]
   },
   "imprint-030": {
     "target": 20.0,
-    "value": 20.3,
+    "value": 19.5,
     "faces": [
-      8.4,
-      6.8,
+      8.1,
+      6.3,
       5.1
     ]
   },
   "imprint-031": {
     "target": 8.0,
-    "value": 8.8,
+    "value": 9.85,
     "faces": [
-      4.6,
-      2.6,
-      1.6
+      5.0,
+      2.45,
+      2.4
     ]
   },
   "imprint-032": {
     "target": 20.0,
-    "value": 18.6,
+    "value": 18.2,
     "faces": [
-      5.6,
-      7,
+      4,
+      8.2,
       6
-    ]
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-033": {
     "target": 7.0,
-    "value": 6.6,
+    "value": 6.8,
     "faces": [
-      4,
-      2.6
+      5,
+      1.8
     ]
   },
   "imprint-036": {
     "target": 20.0,
-    "value": 19.73,
+    "value": 19.58,
     "faces": [
       7.38,
-      7.6,
+      7.45,
       4.75
     ]
   },
   "imprint-038": {
     "target": 8.0,
-    "value": 8.6,
+    "value": 8,
     "faces": [
       4,
       3,
-      1.6
+      1
     ]
   },
   "imprint-039": {
     "target": 20.0,
-    "value": 19.8,
+    "value": 20.43,
     "faces": [
-      8.7,
-      6.1,
+      8.75,
+      6.68,
       5
     ]
   },
   "imprint-040": {
     "target": 7.0,
-    "value": 6.8,
+    "value": 7.23,
     "faces": [
-      4,
-      2.8
+      5,
+      2.23
     ]
   },
   "imprint-041": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 20.1,
     "faces": [
-      8.6,
-      6.7,
-      4.6
+      8.5,
+      7.2,
+      4.4
     ]
   },
   "imprint-042": {
     "target": 7.0,
-    "value": 7.3,
+    "value": 6.6,
     "faces": [
-      4.6,
-      2.7
+      4.4,
+      2.2
     ]
   },
   "imprint-043": {
     "target": 18.0,
-    "value": 18.6,
+    "value": 18.35,
     "faces": [
-      8.6,
+      8.35,
       7,
       3
     ]
   },
   "imprint-044": {
     "target": 15.0,
-    "value": 14.9,
+    "value": 15.4,
     "faces": [
       8.4,
-      6.5
+      7.0
     ]
   },
   "imprint-045": {
     "target": 20.0,
-    "value": 19.8,
+    "value": 20.8,
     "faces": [
-      8.2,
-      6.8,
-      4.8
+      9.55,
+      6.25,
+      5.0
     ]
   },
   "imprint-046": {
     "target": 7.0,
-    "value": 7.8,
+    "value": 7.75,
     "faces": [
-      3.8,
+      3.75,
       4
     ]
   },
   "imprint-047": {
     "target": 16.0,
-    "value": 15,
+    "value": 16.5,
     "faces": [
-      7,
-      4,
-      4
+      6,
+      5.25,
+      5.25
     ]
   },
   "imprint-048": {
@@ -317,31 +309,13 @@
       1
     ]
   },
-  "imprint-049": {
-    "target": 20.0,
-    "value": 20.55,
-    "faces": [
-      9.1,
-      6.5,
-      4.95
-    ]
-  },
-  "imprint-050": {
-    "target": 8.0,
-    "value": 8.85,
-    "faces": [
-      4.95,
-      2.6,
-      1.3
-    ]
-  },
   "imprint-051": {
     "target": 20.0,
-    "value": 20,
+    "value": 20.25,
     "faces": [
-      9,
+      8,
       7,
-      4
+      5.25
     ]
   },
   "imprint-052": {
@@ -363,46 +337,47 @@
   },
   "imprint-054": {
     "target": 20.0,
-    "value": 19.23,
+    "value": 19.63,
     "faces": [
-      9.0,
-      5.94,
-      4.29
+      8.57,
+      7.18,
+      3.88
     ]
   },
   "imprint-055": {
     "target": 7.0,
-    "value": 6.89,
+    "value": 6.23,
     "faces": [
-      4.29,
-      2.6
+      3.88,
+      2.35
     ]
   },
   "imprint-056": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 19.35,
     "faces": [
-      8.8,
-      6.5,
+      8.75,
+      6,
       4.6
     ]
   },
   "imprint-057": {
     "target": 8.0,
-    "value": 9.18,
+    "value": 8.3,
     "faces": [
-      4.6,
-      1.3,
-      3.28
-    ]
+      2.3,
+      2,
+      4
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-058": {
     "target": 20.0,
-    "value": 18.8,
+    "value": 19.0,
     "faces": [
-      6.7,
-      5.6,
-      6.5
+      8.0,
+      4,
+      7.0
     ]
   },
   "imprint-059": {
@@ -415,54 +390,46 @@
   },
   "imprint-060": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 20.1,
     "faces": [
-      8.7,
-      6.6,
-      4.6
+      8.2,
+      6.9,
+      5.0
     ]
   },
   "imprint-061": {
     "target": 8.0,
-    "value": 8.6,
+    "value": 8.5,
     "faces": [
-      4.6,
-      2,
-      2
+      5.0,
+      1.75,
+      1.75
     ]
   },
   "imprint-062": {
     "target": 20.0,
-    "value": 20.4,
+    "value": 19.9,
     "faces": [
-      9,
-      6.7,
-      4.7
+      8.5,
+      6.2,
+      5.2
     ]
   },
   "imprint-063": {
     "target": 7.0,
-    "value": 7.7,
+    "value": 8.2,
     "faces": [
-      3.7,
+      4.2,
       4
     ]
   },
   "imprint-064": {
     "target": 20.0,
-    "value": 19.5,
+    "value": 20,
     "faces": [
-      9.1,
-      6.5,
-      3.9
-    ]
-  },
-  "imprint-065": {
-    "target": 7.0,
-    "value": 6.5,
-    "faces": [
-      3.9,
-      2.6
+      8,
+      6,
+      6
     ]
   },
   "imprint-067": {
@@ -476,106 +443,107 @@
   },
   "imprint-068": {
     "target": 20.0,
-    "value": 20.4,
+    "value": 20.17,
     "faces": [
-      8.8,
-      6.6,
-      5.0
+      8.75,
+      6.9,
+      4.52
     ]
   },
   "imprint-069": {
     "target": 7.0,
-    "value": 8.0,
+    "value": 7.17,
     "faces": [
-      4.0,
+      3.17,
       4
     ]
   },
   "imprint-071": {
     "target": 8.0,
-    "value": 9.18,
+    "value": 9,
     "faces": [
-      3.9,
-      2,
-      3.28
-    ]
+      4,
+      1,
+      4
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-072": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 19.8,
     "faces": [
-      9.6,
+      8.4,
       6.3,
-      4
+      5.1
     ]
   },
   "imprint-073": {
     "target": 7.0,
-    "value": 8,
+    "value": 7.4,
     "faces": [
-      4,
+      3.4,
       4
     ]
   },
   "imprint-074": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 19.7,
     "faces": [
-      6.7,
-      7.6,
-      5.6
+      8.0,
+      6.35,
+      5.35
     ]
   },
   "imprint-075": {
     "target": 7.0,
     "value": 6.9,
     "faces": [
-      4.6,
-      2.3
+      4.35,
+      2.55
     ]
   },
   "imprint-076": {
     "target": 18.0,
-    "value": 19.0,
+    "value": 18.0,
     "faces": [
-      8.6,
-      5.2,
-      5.2
+      8.1,
+      4.95,
+      4.95
     ]
   },
   "imprint-078": {
     "target": 8.0,
-    "value": 8.5,
+    "value": 8.95,
     "faces": [
-      5.2,
-      1.65,
+      4,
+      3.3,
       1.65
     ]
   },
   "imprint-079": {
     "target": 20.0,
-    "value": 19,
+    "value": 19.75,
     "faces": [
+      8.75,
       6,
-      7,
-      6
+      5
     ]
   },
   "imprint-081": {
     "target": 20.0,
-    "value": 19.98,
+    "value": 19.8,
     "faces": [
-      7.38,
-      7,
-      5.6
+      8.45,
+      5.6,
+      5.75
     ]
   },
   "imprint-082": {
     "target": 7.0,
-    "value": 6.6,
+    "value": 7.55,
     "faces": [
-      4.6,
-      2
+      4.75,
+      2.8
     ]
   },
   "imprint-083": {
@@ -589,9 +557,9 @@
   },
   "imprint-085": {
     "target": 20.0,
-    "value": 20.25,
+    "value": 20.05,
     "faces": [
-      8.6,
+      8.4,
       6.65,
       5
     ]
@@ -605,62 +573,63 @@
   },
   "imprint-087": {
     "target": 20.0,
-    "value": 19.2,
+    "value": 20.4,
     "faces": [
-      8.7,
-      7.7,
-      2.8
+      8.75,
+      6.25,
+      5.4
     ]
   },
   "imprint-088": {
     "target": 8.0,
-    "value": 6.8,
+    "value": 8.4,
     "faces": [
-      2.8,
-      3,
+      5.4,
+      2,
       1
     ]
   },
   "imprint-089": {
     "target": 20.0,
-    "value": 20.65,
+    "value": 19.8,
     "faces": [
-      8.7,
-      7,
+      8.2,
+      6.65,
       4.95
     ]
   },
   "imprint-090": {
     "target": 3.0,
-    "value": 3.0,
+    "value": 3.7,
     "faces": [
       1.7,
-      1.3
+      2
     ]
   },
   "imprint-091": {
     "target": 20.0,
-    "value": 19.3,
+    "value": 16.0,
     "faces": [
-      5.6,
-      7.6,
-      6.1
-    ]
+      4,
+      9.0,
+      3
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-092": {
     "target": 7.0,
-    "value": 6.3,
+    "value": 6.6,
     "faces": [
-      4.5,
-      1.8
+      3,
+      3.6
     ]
   },
   "imprint-093": {
     "target": 20.0,
-    "value": 20.12,
+    "value": 19.82,
     "faces": [
-      8.6,
-      6.6,
+      8.45,
+      6.45,
       4.92
     ]
   },
@@ -682,37 +651,37 @@
   },
   "imprint-096": {
     "target": 8.0,
-    "value": 8.15,
+    "value": 8.55,
     "faces": [
       4.95,
-      1.6,
-      1.6
+      1.8,
+      1.8
     ]
   },
   "imprint-097": {
     "target": 20.0,
-    "value": 19.3,
+    "value": 20.2,
     "faces": [
-      9.1,
-      3.9,
-      6.3
+      10,
+      6,
+      4.2
     ]
   },
   "imprint-098": {
     "target": 7.0,
-    "value": 6.8,
+    "value": 6.2,
     "faces": [
       4.2,
-      2.6
+      2
     ]
   },
   "imprint-099": {
     "target": 16.0,
-    "value": 16.54,
+    "value": 15.31,
     "faces": [
       6.7,
-      4.92,
-      4.92
+      4.3,
+      4.3
     ]
   },
   "imprint-100": {
@@ -726,60 +695,62 @@
   },
   "imprint-101": {
     "target": 4.0,
-    "value": 4.4,
+    "value": 4.05,
     "faces": [
-      4.4
+      4.05
     ]
   },
   "imprint-102": {
     "target": 20.0,
-    "value": 18.9,
+    "value": 12.3,
     "faces": [
-      5.6,
-      5.6,
-      7.7
-    ]
+      4,
+      4,
+      4.3
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-103": {
     "target": 8.0,
-    "value": 9.1,
+    "value": 10.3,
     "faces": [
-      4.6,
-      3.0,
-      1.5
-    ]
+      4.3,
+      3,
+      3
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-104": {
     "target": 20.0,
-    "value": 19.5,
+    "value": 20.75,
     "faces": [
-      9.7,
-      7,
-      2.8
+      8.7,
+      6.65,
+      5.4
     ]
   },
   "imprint-105": {
     "target": 7.0,
-    "value": 5.8,
+    "value": 7.4,
     "faces": [
-      2.8,
-      3
+      5.4,
+      2.0
     ]
   },
   "imprint-108": {
     "target": 20.0,
-    "value": 20.6,
+    "value": 19.3,
     "faces": [
-      9,
-      7,
-      4.6
+      8.2,
+      6.65,
+      4.45
     ]
   },
   "imprint-109": {
     "target": 4.0,
-    "value": 3.6,
+    "value": 4.45,
     "faces": [
-      3.6
+      4.45
     ]
   },
   "imprint-110": {
@@ -800,10 +771,10 @@
   },
   "imprint-112": {
     "target": 15.0,
-    "value": 14.7,
+    "value": 15.16,
     "faces": [
-      8.7,
-      6
+      8.96,
+      6.2
     ]
   },
   "imprint-113": {
@@ -817,36 +788,36 @@
   },
   "imprint-114": {
     "target": 8.0,
-    "value": 7.77,
+    "value": 7.47,
     "faces": [
       4.95,
-      2,
+      1.7,
       0.82
     ]
   },
   "imprint-115": {
     "target": 20.0,
-    "value": 19.2,
+    "value": 20.9,
     "faces": [
-      7.8,
+      10.5,
       6.3,
-      5.1
+      4.1
     ]
   },
   "imprint-116": {
     "target": 7.0,
-    "value": 6.7,
+    "value": 7.1,
     "faces": [
-      4.1,
-      2.6
+      5.1,
+      2
     ]
   },
   "imprint-117": {
     "target": 20.0,
-    "value": 20.1,
+    "value": 19.46,
     "faces": [
-      8.6,
-      7.5,
+      8.96,
+      6.5,
       4
     ]
   },
@@ -859,122 +830,123 @@
   },
   "imprint-119": {
     "target": 20.0,
-    "value": 18.1,
+    "value": 19.2,
     "faces": [
-      6.1,
-      4.4,
-      7.6
-    ]
+      3,
+      9.0,
+      7.2
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-120": {
     "target": 8.0,
-    "value": 9.2,
+    "value": 9.0,
     "faces": [
-      3.6,
-      2.8,
-      2.8
+      5.4,
+      1.8,
+      1.8
     ]
   },
   "imprint-121": {
     "target": 15.0,
-    "value": 13.8,
+    "value": 15.75,
     "faces": [
-      7.8,
-      6
+      8.75,
+      7.0
     ]
   },
   "imprint-122": {
     "target": 8.0,
-    "value": 6,
+    "value": 8.75,
     "faces": [
-      6
+      8.75
     ]
   },
   "imprint-123": {
     "target": 10.0,
-    "value": 10,
+    "value": 10.5,
     "faces": [
-      6,
-      2,
-      2
+      7.0,
+      1.75,
+      1.75
     ]
   },
   "imprint-124": {
     "target": 2.0,
-    "value": 2,
+    "value": 1.75,
     "faces": [
-      2
+      1.75
     ]
   },
   "imprint-125": {
     "target": 18.0,
-    "value": 16.07,
+    "value": 18.65,
     "faces": [
-      6.4,
-      6.4,
-      3.28
+      8.61,
+      7.17,
+      2.87
     ]
   },
   "imprint-126": {
     "target": 20.0,
-    "value": 19.6,
+    "value": 20.85,
     "faces": [
       8.8,
       6.8,
-      4
+      5.25
     ]
   },
   "imprint-127": {
     "target": 4.0,
-    "value": 4,
+    "value": 3.5,
     "faces": [
-      4
+      3.5
     ]
   },
   "imprint-128": {
     "target": 18.0,
-    "value": 16.59,
+    "value": 17.64,
     "faces": [
-      6,
-      6,
-      4.59
+      8.75,
+      7.0,
+      1.89
     ]
   },
   "imprint-129": {
     "target": 1,
-    "value": 2.3,
+    "value": 1.5,
     "faces": [
-      2.3
+      1.5
     ]
   },
   "imprint-130": {
     "target": 6.0,
-    "value": 6,
+    "value": 5.25,
     "faces": [
-      6
+      5.25
     ]
   },
   "imprint-132": {
     "target": 6.0,
-    "value": 5.9,
+    "value": 4.5,
     "faces": [
-      5.9
+      4.5
     ]
   },
   "imprint-133": {
     "target": 9.0,
-    "value": 8,
+    "value": 8.75,
     "faces": [
-      4,
-      4
+      3.5,
+      5.25
     ]
   },
   "imprint-134": {
     "target": 15.0,
-    "value": 15.2,
+    "value": 14.4,
     "faces": [
-      8.6,
-      6.6
+      9.0,
+      5.4
     ]
   },
   "imprint-135": {
@@ -994,192 +966,187 @@
   },
   "imprint-138": {
     "target": 13.0,
-    "value": 11.6,
+    "value": 12.35,
     "faces": [
-      6,
-      5.6
+      8.75,
+      3.6
     ]
   },
   "imprint-139": {
     "target": 12.0,
-    "value": 13.2,
+    "value": 13.25,
     "faces": [
-      4,
-      4,
-      5.2
-    ]
+      1.75,
+      3.5,
+      8
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-140": {
     "target": 12.0,
-    "value": 12.2,
+    "value": 12.61,
     "faces": [
-      3.28,
-      4.92,
+      4.3,
+      4.3,
       4
     ]
   },
   "imprint-141": {
     "target": 20.0,
-    "value": 18,
+    "value": 21.0,
     "faces": [
-      6,
-      6,
-      6
+      8.75,
+      7.0,
+      5.25
     ]
   },
   "imprint-142": {
     "target": 16.0,
-    "value": 14.32,
+    "value": 15.93,
     "faces": [
-      4.92,
-      4.7,
-      4.7
-    ]
-  },
-  "imprint-143": {
-    "target": 2.0,
-    "value": 1.6,
-    "faces": [
-      1.6
+      7.17,
+      4.38,
+      4.38
     ]
   },
   "imprint-146": {
     "target": 18.0,
-    "value": 16.8,
+    "value": 16.5,
     "faces": [
-      5.6,
-      7.6,
-      3.6
-    ]
+      4,
+      7.5,
+      5.0
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-147": {
     "target": 20.0,
-    "value": 19.52,
+    "value": 20.86,
     "faces": [
-      7.8,
-      6.8,
-      4.92
+      10.5,
+      6.05,
+      4.3
     ]
   },
   "imprint-148": {
     "target": 7.0,
-    "value": 6.56,
+    "value": 7.17,
     "faces": [
-      4.92,
-      1.64
+      4.3,
+      2.87
     ]
   },
   "imprint-151": {
     "target": 20.0,
-    "value": 19.64,
+    "value": 20.2,
     "faces": [
-      8.04,
-      6,
-      5.6
+      8.2,
+      7.0,
+      5.0
     ]
   },
   "imprint-152": {
     "target": 7.0,
-    "value": 6.6,
+    "value": 6.75,
     "faces": [
-      4.6,
-      2
+      5.0,
+      1.75
     ]
   },
   "imprint-153": {
     "target": 18.0,
-    "value": 16,
+    "value": 17.5,
     "faces": [
-      6,
-      6,
-      4
+      8.75,
+      7.0,
+      1.75
     ]
   },
   "imprint-154": {
     "target": 20.0,
-    "value": 19.29,
+    "value": 20.86,
     "faces": [
-      8.69,
-      6,
-      4.6
+      8.86,
+      7.0,
+      5.0
     ]
   },
   "imprint-155": {
     "target": 8.0,
-    "value": 8.6,
+    "value": 8.5,
     "faces": [
-      4.6,
-      2,
-      2
+      5.0,
+      1.75,
+      1.75
     ]
   },
   "imprint-156": {
     "target": 20.0,
-    "value": 18.7,
+    "value": 19.05,
     "faces": [
-      7.8,
-      5.98,
-      4.92
+      8.75,
+      6,
+      4.3
     ]
   },
   "imprint-157": {
     "target": 7.0,
-    "value": 7.28,
+    "value": 8.3,
     "faces": [
-      3.28,
+      4.3,
       4
     ]
   },
   "imprint-158": {
     "target": 20.0,
-    "value": 19.6,
+    "value": 19.5,
     "faces": [
-      8.6,
-      6,
+      7.5,
+      7.0,
       5.0
     ]
   },
   "imprint-159": {
     "target": 7.0,
-    "value": 7.0,
+    "value": 6.75,
     "faces": [
       5.0,
-      2
+      1.75
     ]
   },
   "imprint-160": {
     "target": 20.0,
-    "value": 19.4,
+    "value": 20.7,
     "faces": [
-      6.8,
-      6.8,
-      5.8
+      9.7,
+      6.2,
+      4.8
     ]
   },
   "imprint-161": {
     "target": 7.0,
-    "value": 7.0,
+    "value": 7.5,
     "faces": [
-      3.8,
-      3.2
+      4.8,
+      2.7
     ]
   },
   "imprint-162": {
     "target": 20.0,
-    "value": 19.59,
+    "value": 19.65,
     "faces": [
-      6.8,
-      7.87,
-      4.92
+      7.8,
+      7.54,
+      4.3
     ]
   },
   "imprint-165": {
     "target": 16.0,
-    "value": 16.48,
+    "value": 15.25,
     "faces": [
       6.64,
-      4.92,
-      4.92
+      4.3,
+      4.3
     ]
   },
   "imprint-166": {
@@ -1191,104 +1158,97 @@
   },
   "imprint-167": {
     "target": 20.0,
-    "value": 18.72,
+    "value": 20.05,
     "faces": [
-      7.8,
-      6,
-      4.92
+      8.75,
+      7.0,
+      4.3
     ]
   },
   "imprint-168": {
     "target": 20.0,
-    "value": 18.98,
+    "value": 20.0,
     "faces": [
-      7.8,
-      5.98,
-      5.2
+      10.5,
+      6,
+      3.5
     ]
   },
   "imprint-169": {
     "target": 4.0,
-    "value": 5.2,
+    "value": 3.5,
     "faces": [
-      5.2
+      3.5
     ]
   },
   "imprint-170": {
     "target": 20.0,
-    "value": 18.38,
+    "value": 16.05,
     "faces": [
-      5.6,
-      5.98,
-      6.8
-    ]
+      4,
+      6,
+      6.05
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-171": {
     "target": 7.0,
-    "value": 6.8,
+    "value": 8.3,
     "faces": [
-      2.8,
+      4.3,
       4
     ]
   },
   "imprint-173": {
     "target": 20.0,
-    "value": 19.4,
+    "value": 20.91,
     "faces": [
-      6.7,
-      6.7,
-      6
+      9.1,
+      6.56,
+      5.25
     ]
   },
   "imprint-174": {
     "target": 7.0,
-    "value": 6,
+    "value": 7.0,
     "faces": [
-      4,
-      2
+      5.25,
+      1.75
     ]
   },
   "imprint-176": {
     "target": 7.0,
-    "value": 6.59,
+    "value": 6.18,
     "faces": [
-      4.59,
-      2
+      4.43,
+      1.75
     ]
   },
   "imprint-177": {
     "target": 20.0,
-    "value": 19.78,
+    "value": 21.02,
     "faces": [
-      7.38,
-      7.8,
-      4.6
+      9.02,
+      7.0,
+      5.0
     ]
   },
   "imprint-178": {
     "target": 8.0,
-    "value": 8.8,
+    "value": 10.0,
     "faces": [
-      3.6,
-      2.6,
-      2.6
-    ]
-  },
-  "imprint-180": {
-    "target": 7.0,
-    "value": 7.06,
-    "faces": [
-      4.6,
-      2.46
+      5.0,
+      2.5,
+      2.5
     ]
   },
   "imprint-181": {
     "target": 18.0,
-    "value": 18.04,
+    "value": 18.29,
     "faces": [
-      7.38,
-      7.38,
-      3.28
+      8.45,
+      6.97,
+      2.87
     ]
   },
   "imprint-182": {
@@ -1311,53 +1271,56 @@
   },
   "imprint-184": {
     "target": 2.0,
-    "value": 2.3,
+    "value": 1.5,
     "faces": [
-      2.3
+      1.5
     ]
   },
   "imprint-185": {
     "target": 20.0,
-    "value": 19.68,
+    "value": 19.76,
     "faces": [
-      7.38,
-      7.38,
+      8.61,
+      6.23,
       4.92
     ]
   },
   "imprint-186": {
     "target": 20.0,
-    "value": 18.8,
+    "value": 13.8,
     "faces": [
-      7.5,
-      6.1,
-      5.2
-    ]
+      3.7,
+      5.5,
+      4.6
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-187": {
     "target": 3.0,
-    "value": 3.7,
+    "value": 6.0,
     "faces": [
-      2.9,
-      0.8
-    ]
+      4.5,
+      1.5
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-188": {
     "target": 9.0,
-    "value": 9.1,
+    "value": 8,
     "faces": [
-      3.9,
-      5.2
+      4,
+      4
     ]
   },
   "imprint-189": {
     "target": 20.0,
-    "value": 18.9,
+    "value": 18.25,
     "faces": [
-      5.6,
-      7.6,
+      4,
+      8.55,
       5.7
-    ]
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-190": {
     "target": 4.0,
@@ -1368,47 +1331,50 @@
   },
   "imprint-191": {
     "target": 18.0,
-    "value": 17.02,
+    "value": 15,
     "faces": [
-      6.1,
-      5.98,
-      4.94
-    ]
+      3,
+      6,
+      6
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-192": {
     "target": 20.0,
-    "value": 20.48,
+    "value": 19.68,
     "faces": [
-      9,
+      8.2,
       6.56,
       4.92
     ]
   },
   "imprint-194": {
     "target": 20.0,
-    "value": 18.0,
+    "value": 18.8,
     "faces": [
-      6.1,
-      6.7,
-      5.2
-    ]
+      4.8,
+      8,
+      6
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-195": {
     "target": 7.0,
-    "value": 7.3,
+    "value": 7,
     "faces": [
-      5.1,
-      2.2
+      4,
+      3
     ]
   },
   "imprint-196": {
     "target": 20.0,
-    "value": 18.9,
+    "value": 10.6,
     "faces": [
-      6.7,
-      5.6,
+      0,
+      4,
       6.6
-    ]
+    ],
+    "exception": "Preserves source actions and keywords within their supported pip ranges"
   },
   "imprint-197": {
     "target": 8.0,
@@ -1438,27 +1404,27 @@
   },
   "imprint-201": {
     "target": 20.0,
-    "value": 19.9,
+    "value": 20,
     "faces": [
       9,
       7,
-      3.9
+      4
     ]
   },
   "imprint-202": {
     "target": 4.0,
-    "value": 3.9,
+    "value": 4,
     "faces": [
-      3.9
+      4
     ]
   },
   "imprint-203": {
     "target": 20.0,
-    "value": 19.68,
+    "value": 20.38,
     "faces": [
-      9.3,
-      5.46,
-      4.92
+      8.45,
+      8.4,
+      3.53
     ]
   }
 }

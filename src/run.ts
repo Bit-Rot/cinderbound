@@ -1,6 +1,6 @@
 import { IMPRINTS, ITEMS, events, imprintById, itemById, startingParty } from './content.ts';
 import { health, maximum } from './equipment.ts';
-import { battleEnded, combatDie, context, enemyPhase, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
+import { battleEnded, canEndTurn, combatDie, context, enemyPhase, nextTurn, planned, prepare, queueMove, roll, startFight } from './fight.ts';
 import { generateMap } from './map.ts';
 import { rng, sample } from './random.ts';
 import type { Hero, Move, Rank, Rarity, Room, Run } from './types.ts';
@@ -180,6 +180,7 @@ export function undo(run: Run): boolean {
 export function commit(run: Run): boolean {
   if (run.phase !== 'fight' || !run.fight || run.fight.stage !== 'act') return false;
   const ctx = fightContext(run);
+  if (!canEndTurn(planned(run.fight,ctx),ctx)) return false;
   run.fight = enemyPhase(run.fight, ctx);
   if (!assess(run,run.fight)) {
     nextTurn(run.fight,ctx);

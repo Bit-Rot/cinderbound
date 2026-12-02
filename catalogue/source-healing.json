@@ -2076,7 +2076,7 @@
           "slots": [
             2
           ],
-          "tag": "follow"
+          "tag": "focus"
         }
       ]
     }
@@ -2096,7 +2096,8 @@
           "slots": [
             5
           ],
-          "pip": 1
+          "pip": 1,
+          "tag": "inflictPain"
         }
       ]
     }
@@ -2459,7 +2460,7 @@
           "slots": [
             0
           ],
-          "tag": "echo"
+          "tag": "hyperUse"
         }
       ]
     }

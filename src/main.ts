@@ -4,7 +4,7 @@ import { bossInfo } from './enemies.ts';
 import { el } from './dom.ts';
 import { diceFaces, health, maximum } from './equipment.ts';
 import { describeFace, faceBadge, FaceInspector, inspectDie, netOrder } from './face-ui.ts';
-import { availableFace, combatDie, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
+import { availableFace, canEndTurn, combatDie, combatEnemyDie, forecastEnemyTurn, isHostile, isSelf, legalTargets, planned } from './fight.ts';
 import { mountIntentArrows } from './intent-arrows.ts';
 import { effectText, faceText, slotNames } from './labels.ts';
 import {
@@ -196,8 +196,8 @@ function mapUI() {
 
 function statusLine(unit: Unit) {
   const entries: [string,number,string][] = [
-    ['⬟',unit.guard,'Block'],['◆',unit.poison,'Poison'],['◎',unit.mark,'Mark'],['▽',unit.weak,'Weak'],
-    ['✸',unit.boost,'Boost'],
+    ['⬟',unit.guard,'Block'],['◆',unit.poison,'Poison'],['◎',unit.mark,'Vulnerable'],['▽',unit.weak,'Weaken'],
+    ['✸',unit.boost,'Boost'],['✸',unit.smith ?? 0,'Smith'],['✷',unit.permanentBoost ?? 0,'Perma Boost'],
   ];
   return el('span','unit-status',...entries.filter(([,value])=>value).map(([glyph,value,label])=>{
     const badge=el('span','',symbol(glyph),String(value));
@@ -205,7 +205,7 @@ function statusLine(unit: Unit) {
     badge.title=label+' '+value;
     return badge;
   }),...([
-    [unit.dodge,'◒','Dodge'],[unit.redirect,'↪','Intercept'],
+    [unit.dodge,'◒','Dodge'],[unit.redirect,'↪','Intercept'],[unit.undying,'⬟','Undying'],
   ] as const).filter(([active])=>active).map(([,glyph,label])=>{
     const badge=el('span','',symbol(glyph));
     badge.setAttribute('aria-label',label);
@@ -241,7 +241,7 @@ function intentLabel(intent: EnemyIntent, face?: EnemyFace) {
   const action=tags.includes('group')?'Party attack':tags.includes('cleave')?'Cleave':'Attack';
   return action+' '+intent.value+[
     tags.includes('poison')?'Poison '+intent.value:'',
-    tags.includes('weak')?'Weak '+intent.value:'',
+    tags.includes('weak')?'Weaken '+intent.value:'',
     tags.includes('selfBlock')?'Block '+intent.value:'',
   ].filter(Boolean).map(effect=>' · '+effect).join('');
 }
@@ -264,7 +264,8 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
   enemies.setAttribute('aria-label','Enemies');
   plan.foes.forEach((foe,i)=>{
     const intent=intents[i];
-    const face=foe.dice[foe.rolled];
+    const faces=combatEnemyDie(plan,i);
+    const face=faces[foe.rolled];
     const active=!!targetingFoe && targets.includes(i);
     const move=intentLabel(intent,face);
     const names=intent.targets.map(index=>state.heroes[index].name).join(', ');
@@ -279,14 +280,14 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
       cls:'unit enemy '+(active?'legal ':'')+(selectedIntent===i?'selected ':'')+(foe.hp<=0?'down':''),
       id:'enemy-'+i,
       pressed:selectedIntent===i,
-      label:foe.name+' · '+move+(aim?' · '+aim:''),
+      label:foe.name+(foe.backRow?' · Back row':'')+' · '+move+(aim?' · '+aim:''),
     });
     const intentLine=el('span','intent'+(intent.state==='attack'?'':' inactive'),
       symbol(intent.state==='attack'?'⚔':'·'),move,
       ...(aim?[el('span','target-name',aim)]:[]),
       ...(intent.redirected?[el('span','redirected',symbol('↪'),'Intercepted')]:[]));
     node.append(symbol(foe.icon,'enemy-glyph'),el('span','unit-body',
-      el('span','unit-top',el('strong','',foe.name),hpNumber(fight.foes[i],outcome.foes[i])),
+      el('span','unit-top',el('strong','',foe.name),...(foe.backRow?[el('span','role','Back row')]:[]),hpNumber(fight.foes[i],outcome.foes[i])),
       hpBar(fight.foes[i].hp,foe.max,outcome.foes[i].hp),
       intentLine,statusLine(foe),
     ));
@@ -296,7 +297,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
     });
     enemyDie.dataset.rolledSlot=String(foe.rolled);
     enemyDie.append(faceBadge(face??{kind:'blank',pips:0},true));
-    inspectDie(enemyDie,{name:foe.name,faces:foe.dice,rolled:foe.rolled,enemy:true});
+    inspectDie(enemyDie,{name:foe.name,faces,rolled:foe.rolled,enemy:true});
     enemies.append(el('div','enemy-row',enemyDie,node));
   });
 
@@ -307,10 +308,11 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
   plan.team.forEach((hero,i)=>{
     const member=state.heroes[i];
     const dieFaces=combatDie(plan,ctx,i);
-    const face=dieFaces[fight.rolled[i] ?? -1];
+    const available=availableFace(plan,ctx,i);
+    const face=rolling ? dieFaces[fight.rolled[i] ?? -1] : available ?? dieFaces[fight.rolled[i] ?? -1];
     const held=fight.locked[i];
     const loose=rolling && !!face && !held && hero.hp>0;
-    const ready=!!availableFace(plan,ctx,i);
+    const ready=!!available;
     const aiming=selected?.source===i && !selected.spell;
     const incoming=intents.filter(intent=>intent.targets.includes(i));
     const directed=intents[selectedIntent]?.targets.includes(i);
@@ -338,7 +340,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
     ));
     const die=button('',()=>{ if (canPick) pickDie(); },{
       cls:'die '+(loose?'tray-die ':'dock-die ')+(rolling&&held?'held ':'')+(aiming?'selected ':'')+(!rolling&&face&&!ready?'used':''),
-      label:member.name+' · '+(face?faceText(face):'Unrolled')+(rolling&&held?' · Locked':'')+(!rolling&&plan.used[i]?' · Spent':''),
+      label:member.name+' · '+(face?faceText(face):'Unrolled')+(rolling&&held?' · Locked':'')+(!rolling&&!ready&&plan.used[i]?' · Spent':''),
       id:'die-'+i, pressed:rolling?held:aiming,
     });
     if (!canPick) die.setAttribute('aria-disabled','true');
@@ -361,8 +363,8 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
     : button(fight.queue.length?'Undo':'Back to rolling',()=>change(()=>undo(state)),{disabled:!canUndo(fight),id:'undo'});
   const advance=rolling
     ? button('Done rolling',()=>change(()=>setActions(state)),{disabled:!hasRoll&&rerollable,id:'use-dice'})
-    : button('End turn',()=>change(()=>commit(state)),{cls:'button primary',id:'end-turn'});
-  const spells=el('div','spells',el('strong','charge',symbol('✦'),String(plan.charge)+'/3'));
+    : button('End turn',()=>change(()=>commit(state)),{cls:'button primary',id:'end-turn',disabled:!canEndTurn(plan,ctx)});
+  const spells=el('div','spells',el('strong','charge',symbol('✦'),String(plan.charge)));
   spells.setAttribute('aria-label','Spells and charge');
   for (const spell of ctx.spells) {
     for (const [alt,face] of [[false,spell.face],[true,spell.alt]] as const) {
@@ -375,7 +377,7 @@ function combatUI(fight: Fight): {board:HTMLElement; intents:EnemyIntent[]} {
         aim(chosen ? null : {source:spell.hero,face,spell:spell.id,alt},plan);
       },{
         cls:'spell',pressed:chosen,
-        label:spell.name+' · '+(exhausted?'Exhausted':faceText(face)+' · '+spell.cost+' Charge'),id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
+        label:spell.name+' · '+(exhausted?'Spent':faceText(face)+' · '+spell.cost+' Charge'),id:'spell-'+spell.id+'-'+alt,disabled:unavailable,
       });
       describeFace(spellButton,shownFace);
       spellButton.append(faceBadge(shownFace,true),el('span','spell-name',spell.name),...(!exhausted?[el('span','spell-cost',String(spell.cost))]:[]));

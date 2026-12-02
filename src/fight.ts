@@ -2,9 +2,9 @@ import { f } from './content.ts';
 import { encounter } from './enemies.ts';
 import { diceFaces, equipmentAt, health, maximum, spellsFor } from './equipment.ts';
 import { rng } from './random.ts';
-import type { Enemy, EnemyFace, EnemyIntent, Face, Fight, Hero, Moment, Move, Rank, Unit } from './types.ts';
+import type { Enemy, EnemyFace, EnemyIntent, Face, Fight, Hero, Moment, Move, Rank, Tag, Unit } from './types.ts';
 
-const hostile = new Set<Face['kind']>(['hit', 'mark', 'poison', 'weak']);
+const hostile = new Set<Face['kind']>(['hit', 'mark', 'poison', 'weak', 'kill', 'stun', 'taunt']);
 const self = new Set<Face['kind']>(['charge', 'dodge', 'reroll']);
 export const isHostile = (face: Face) => hostile.has(face.kind);
 export const isSelf = (face: Face) => self.has(face.kind);
@@ -14,8 +14,27 @@ export const battleEnded = (fight: Fight) => !fight.team.some(living) || !fight.
 
 const exhaustKey = (source: number, slot: number) => 'once/' + source + '/' + slot;
 function combatFace(fight: Fight, ctx: Context, source: number, slot: number): Face | undefined {
-  const face=ctx.dice[source]?.[slot];
-  return face && fight.spent.includes(exhaustKey(source,slot)) ? f('blank') : face;
+  const printed = ctx.dice[source]?.[slot];
+  if (!printed) return;
+  const actor = fight.team[source];
+  if (actor.skipped || fight.spent.includes(exhaustKey(source,slot))) return f('blank');
+  const face = has(printed,'stasis') ? printed : fight.duplicated ?? printed;
+  const tags = new Set(face.tags);
+  if (!has(printed,'stasis')) {
+    for (const tag of [...(has(printed,'enduring') ? printed.tags ?? [] : []), ...(actor.granted ?? []), ...(actor.inflicted ?? [])]) {
+      tags.add(tag);
+    }
+  }
+  if (tags.has('shifter')) {
+    const options: Tag[] = ['armored','charged','era','growth','once','exert','cantrip','pair','full','decay',
+      'first','defy','plague','selfBlock','selfCleanse','copycat','copyPips','spite','doubleUse','quadUse','charge'];
+    if (isHostile(face)) options.push('opening','finish','ranged','weak','mark','poison','rampage','focus','fierce');
+    if (!isSelf(face) && !isHostile(face)) options.push('retaliate','cleanse','onRescue','smith','permaBoost');
+    const choices = options.filter(tag => !tags.has(tag));
+    if (choices.length) tags.add(choices[rng(ctx.seed+'/shifter/'+ctx.room+'/'+fight.turn+'/'+source+'/'+slot)(choices.length)]);
+  }
+  const delta = face === printed && !has(printed,'stasis') ? fight.faceDelta?.[source+'/'+slot] ?? 0 : 0;
+  return f(face.kind,Math.max(0,face.pips+delta),...tags);
 }
 
 export function combatDie(fight: Fight, ctx: Context, source: number): Face[] {
@@ -39,8 +58,8 @@ export const context = (heroes: Hero[], seed: string, act: number, room: string)
 export function startFight(ctx: Context, rank: Rank, content: number, floor: number): Fight {
   const entry = ctx.heroes.map((_, hero) => health(ctx.heroes, hero));
   const team = entry.map((hp, i) => unit(hp, maximum(ctx.heroes, i)));
-  const foes: Enemy[] = encounter(ctx.act, rank, content, floor).map(({ name, icon, hp, dice }, i) => ({
-    ...unit(hp, hp), key: 'enemy-' + i, name, icon, dice,
+  const foes: Enemy[] = encounter(ctx.act, rank, content, floor).map(({ name, icon, hp, dice, backRow }, i) => ({
+    ...unit(hp, hp), key: 'enemy-' + i, name, icon, dice, ...(backRow ? {backRow} : {}),
     rolled:-1, targets:[],
   }));
   const fight: Fight = {
@@ -67,6 +86,12 @@ export function enemyTargets(face: EnemyFace, team: Unit[], draw: (count:number)
   return has(face,'cleave')?[primary,...[primary-1,primary+1].filter(index=>alive.includes(index))]:[primary];
 }
 
+export function combatEnemyDie(fight: Fight, index: number): EnemyFace[] {
+  const enemy = fight.foes[index];
+  return enemy.dice.map((face,slot) => enemy.exerted || fight.spent.includes('enemy-once/'+index+'/'+slot)
+    ? {...face,kind:'blank',pips:0,tags:undefined} : face);
+}
+
 function rollEnemy(fight: Fight, ctx: Context, enemy: Enemy, index:number) {
   if (!living(enemy)) {
     enemy.rolled=-1;
@@ -75,17 +100,21 @@ function rollEnemy(fight: Fight, ctx: Context, enemy: Enemy, index:number) {
   }
   const key=ctx.seed+'/'+ctx.act+'/'+ctx.room+'/'+fight.turn+'/'+index;
   enemy.rolled=rng(key+'/enemy-die')(6);
-  enemy.targets=enemyTargets(enemy.dice[enemy.rolled],fight.team,rng(key+'/enemy-target'));
+  enemy.targets = enemyTargets(combatEnemyDie(fight,index)[enemy.rolled],fight.team,rng(key+'/enemy-target'));
 }
 
 function beginTurn(fight: Fight, ctx: Context): void {
   fight.turn++;
-  fight.rerolls = 2 + (fight.spent.includes('next-roll') ? 1 : 0);
+  fight.rerolls = 2 + (fight.extraRerolls ?? (fight.spent.includes('next-roll') ? 1 : 0));
+  fight.extraRerolls = 0;
   fight.spent = fight.spent.filter(key => key !== 'next-roll');
   fight.charge = Math.min(3, fight.charge + fight.reserved);
   fight.reserved = 0;
   fight.stage = 'roll';
+  fight.rollAttempts = 0;
   fight.last = null;
+  fight.previous = [];
+  delete fight.duplicated;
   fight.rolled = ctx.heroes.map(() => -1);
   fight.locked = ctx.heroes.map(() => false);
   fight.used = ctx.heroes.map(() => 0);
@@ -95,6 +124,12 @@ function beginTurn(fight: Fight, ctx: Context): void {
   fight.team.forEach((hero, i) => {
     hero.guard = (combatDie(fight,ctx,i).some(face => has(face, 'guardHigh')) ? Math.min(2, hero.guard) : 0);
     hero.dodge = false;
+    hero.undying = false;
+    hero.boost = 0;
+    hero.smith = 0;
+    hero.granted = [];
+    hero.inflicted = [];
+    hero.cleansed = 0;
     hero.redirect = false;
     hero.skipped = fight.exert[i];
     fight.exert[i] = false;
@@ -102,6 +137,8 @@ function beginTurn(fight: Fight, ctx: Context): void {
   fight.foes.forEach((enemy, i) => {
     rollEnemy(fight, ctx, enemy, i);
     enemy.boost = 0;
+    enemy.inflicted = [];
+    delete enemy.interceptedBy;
   });
   ctx.heroes.forEach((_, i) => { if (!battleEnded(fight)) trigger(fight, ctx, i, 'turn'); });
 }
@@ -112,10 +149,12 @@ export function roll(fight: Fight, ctx: Context): boolean {
   if (!initial && (!fight.rerolls || !fight.team.some((hero, i) => living(hero) && !hero.skipped && !fight.locked[i]))) return false;
   if (!initial) fight.rerolls--;
   const count = initial ? 'first' : String(fight.rerolls);
+  const attempt = fight.rollAttempts ?? 0;
+  fight.rollAttempts = attempt + 1;
   for (const [index,hero] of fight.team.entries()) {
     if (battleEnded(fight)) break;
     if (!living(hero) || hero.skipped || fight.locked[index]) continue;
-    const draw = rng(ctx.seed + '/roll/' + ctx.act + '/' + ctx.room + '/' + fight.turn + '/' + count + '/' + index);
+    const draw = rng(ctx.seed + '/roll/' + ctx.act + '/' + ctx.room + '/' + fight.turn + '/' + count + '/' + index + (attempt > 2 ? '/'+attempt : ''));
     const slot = draw(6);
     fight.rolled[index] = slot;
     const face = combatFace(fight,ctx,index,slot)!;
@@ -124,14 +163,10 @@ export function roll(fight: Fight, ctx: Context): boolean {
     if (battleEnded(fight)) break;
     if (face.kind === 'blank') trigger(fight, ctx, index, 'blank');
     if (battleEnded(fight)) break;
-    const cantripKey = 'cantrip/' + fight.turn + '/' + index;
-    if (has(face, 'cantrip') && !fight.spent.includes(cantripKey) && living(fight.team[index])) {
-      const target = legalTargets(fight, face, index)[0];
-      if (target !== undefined) {
-        fight.spent.push(cantripKey);
-        if (has(face,'once')) fight.spent.push(exhaustKey(index,slot));
-        playFace(fight, ctx, face, index, target);
-      }
+    const action = actionFace(fight,face);
+    if (has(action,'cantrip') && living(fight.team[index])) {
+      const targets = legalTargets(fight,action,index);
+      if (targets.length) useDie(fight,ctx,action,index,targets[draw(targets.length)],true);
     }
   }
   return true;
@@ -148,8 +183,10 @@ export function legalTargets(fight: Fight, face: Face, source: number): number[]
   if (face.kind === 'blank') return [];
   if (isSelf(face)) return [source];
   const pool = isHostile(face) ? fight.foes : fight.team;
+  const front = isHostile(face) && fight.foes.some(enemy => living(enemy) && !enemy.backRow);
   let targets = pool.flatMap((entry, i) => {
-    const valid = living(entry);
+    const accessible = !front || has(face,'ranged') || has(face,'group') || !fight.foes[i]?.backRow;
+    const valid = living(entry) && accessible && (face.kind !== 'stun' || entry.hp <= fight.team[source].hp);
     return valid && (face.kind !== 'refresh' || i !== source) ? [i] : [];
   });
   if (targets.length && (has(face, 'heavy') || has(face, 'light'))) {
@@ -160,23 +197,41 @@ export function legalTargets(fight: Fight, face: Face, source: number): number[]
   return targets;
 }
 
-function valueFor(face: Face, fight: Fight, source: number, target: Unit): number {
+function actionFace(fight: Fight, face: Face): Face {
+  const previous = fight.previous?.at(-1);
+  if (!previous) return face;
+  return f(face.kind,has(face,'copyPips') ? previous.pips : face.pips,
+    ...new Set([...(face.tags ?? []), ...(has(face,'copycat') ? previous.tags : [])]));
+}
+
+function valueFor(face: Face, fight: Fight, source: number, target: Unit, ctx: Context): number {
   const caster = fight.team[source];
-  let pips = face.pips + caster.boost;
-  if (has(face,'growth')) pips += Math.min(2, fight.turn - 1);
-  if (has(face,'decay')) pips -= Math.min(2, fight.turn - 1);
-  if (has(face,'opening') && target.hp === target.max) pips += 2;
-  if (has(face,'finish') && target.hp * 2 <= target.max) pips += 2;
-  if (has(face,'full') && caster.hp === caster.max) pips += 1;
-  if (has(face,'wounded') && caster.hp * 2 <= caster.max) pips += 2;
-  if (has(face,'follow') && fight.last?.kind === face.kind) pips += 2;
-  if (has(face,'pair') && fight.last?.pips === face.pips) pips += 2;
+  const previous = fight.previous?.at(-1);
+  const targetIndex = (isHostile(face) ? fight.foes : fight.team).indexOf(target);
+  let pips = face.pips + caster.boost + (caster.permanentBoost ?? 0);
+  if (face.kind === 'hit' || face.kind === 'block') pips += caster.smith ?? 0;
+  pips = Math.max(0,pips - caster.weak);
+  const comparable = pips;
   if (has(face,'charged')) pips += fight.charge;
-  if (has(face,'armored')) pips += Math.min(2, caster.guard);
-  if (has(face,'spite')) pips += Math.min(2, fight.team.filter(hero => hero.hp < hero.max).length);
-  if (has(face,'fresh') && !fight.last) pips += 1;
-  if (face.kind === 'hit') pips -= caster.weak;
-  return Math.max(0, Math.min(13, pips));
+  if (has(face,'armored')) pips += caster.guard;
+  if (has(face,'spite')) pips += fight.foes.filter(enemy => living(enemy) && enemy.hp < enemy.max).length;
+  if (has(face,'era')) pips += fight.turn - 1;
+  if (has(face,'plague')) pips += [...fight.team,...fight.foes].reduce((sum,unit) => sum + unit.poison,0);
+  if (has(face,'defy')) pips += forecastEnemyTurn(fight,ctx,false).incomingDamage[source];
+  if (has(face,'opening') && target.hp === target.max) pips *= 2;
+  if (has(face,'finish') && target.hp * 2 <= target.max) pips *= 2;
+  if (has(face,'full') && caster.hp === caster.max) pips *= 2;
+  if (has(face,'armoured') && caster.guard > 0) pips *= 2;
+  if (has(face,'terminal') && target.hp === 1) pips *= 2;
+  if (has(face,'wounded') && forecastEnemyTurn(fight,ctx,false).outcome.team[source].hp === 0) pips *= 2;
+  if (has(face,'chain') && face.tags?.some(tag => previous?.tags.includes(tag))) pips *= 2;
+  if (has(face,'focus') && previous?.target === targetIndex && previous.hostile === isHostile(face)) pips *= 2;
+  if (has(face,'inspired') && previous && previous.pips > comparable) pips *= 2;
+  if (has(face,'pair') && previous?.pips === comparable) pips *= 2;
+  if (has(face,'trio') && previous?.pips === comparable && fight.previous?.at(-2)?.pips === comparable) pips *= 3;
+  if ((has(face,'fresh') || has(face,'first')) && !previous) pips *= 2;
+  if (has(face,'follow') && fight.last?.kind === face.kind) pips += 2;
+  return pips;
 }
 
 function trigger(fight: Fight, ctx: Context, source: number, when: Moment): void {
@@ -199,87 +254,144 @@ function hitHero(fight: Fight, ctx: Context, index: number, amount: number, even
   if (!living(target) || (!direct && target.dodge)) return;
   const block = direct ? 0 : Math.min(target.guard, amount);
   target.guard -= block;
-  target.hp = Math.max(0, target.hp - (amount - block));
+  target.hp = Math.max(target.undying ? 1 : 0, target.hp - (amount - block));
   if (events) {
     if (block > 0) trigger(fight, ctx, index, 'block');
     if (amount > block) trigger(fight, ctx, index, living(target) ? 'damage' : 'down');
   }
 }
 
-function playFace(fight: Fight, ctx: Context, face: Face, source: number, index: number, events = true): void {
-  const pool = isHostile(face) ? fight.foes : fight.team;
-  const legal = legalTargets(fight,face,source);
-  const indices = has(face,'group') && !isSelf(face) ? legal
-    : has(face,'cleave') ? [index, ...[index-1,index+1].filter(i => legal.includes(i))] : [index];
-  for (const target of indices) {
-    const entry = pool[target];
-    if (!entry) continue;
-    const pips = valueFor(face, fight, source, entry);
+function cleanse(unit: Unit, pips: number) {
+  unit.poison = Math.max(0,unit.poison-pips);
+  unit.weak = Math.max(0,unit.weak-pips);
+  if (pips > 0) unit.inflicted = [];
+  unit.cleansed = (unit.cleansed ?? 0) + pips;
+}
+
+const inflicted: Partial<Record<Tag,Tag>> = {inflictPain:'reckless',inflictExert:'exert',inflictSingleUse:'once'};
+
+function hitEnemy(enemy: Enemy, amount: number, pierce = false): void {
+  const damage = amount > 0 ? amount + enemy.mark : 0;
+  const block = pierce ? 0 : Math.min(enemy.guard,damage);
+  enemy.guard -= block;
+  enemy.hp = Math.max(0,enemy.hp-damage+block);
+}
+
+function playFace(fight: Fight, ctx: Context, face: Face, source: number, index: number, events = true) {
+  const actor = fight.team[source];
+  const enemySide = isHostile(face);
+  const pool = enemySide ? fight.foes : fight.team;
+  const primary = pool[index];
+  const pips = valueFor(face,fight,source,primary,ctx);
+  const adjacent = has(face,'cleave') ? [index-1,index+1] : has(face,'descend') ? [index+1] : [];
+  const indices = has(face,'group') ? legalTargets(fight,face,source)
+    : [index,...adjacent.filter(i => pool[i] && living(pool[i]))];
+  const targets = indices.map(target => ({entry:pool[target],target,hostile:enemySide}));
+  if (has(face,'everyone')) fight.team.forEach((entry,target) => {
+    if (living(entry)) targets.push({entry,target,hostile:false});
+  });
+  const dead = fight.foes.filter(enemy => !living(enemy)).length;
+  const danger = has(face,'onRescue') ? forecastEnemyTurn(fight,ctx,false).outcome.team.map(hero => !living(hero)) : undefined;
+  for (const {entry,target,hostile} of targets) {
+    const value = entry === primary ? pips : valueFor(face,fight,source,entry,ctx);
     switch (face.kind) {
-      case 'hit': {
-        const hit = has(face,'execute') && entry.hp <= pips + 1 ? entry.hp : pips;
-        const damage = hit > 0 ? hit + entry.mark : 0;
-        if (hit > 0) entry.mark = 0;
-        const block = has(face,'pierce') ? 0 : Math.min(entry.guard, damage);
-        entry.guard -= block;
-        entry.hp = Math.max(0, entry.hp - damage + block);
-        if (events && !living(entry)) trigger(fight,ctx,source,'kill');
+      case 'hit':
+        if (hostile) {
+          const hit = has(face,'execute') && entry.hp <= value + 1 ? entry.hp : value;
+          hitEnemy(fight.foes[target],hit,has(face,'pierce'));
+        } else hitHero(fight,ctx,target,value,events);
         break;
-      }
-      case 'block':
-        entry.guard += pips;
-        if (has(face,'retaliate')) for (const enemy of fight.foes.filter(foe => living(foe) && foe.targets.includes(target))) {
-          enemy.hp = Math.max(0,enemy.hp - Math.min(2,pips));
-        }
-        break;
+      case 'block': entry.guard += value; break;
       case 'charge':
-        if (has(face,'channel')) fight.reserved = Math.min(3, fight.reserved + pips);
-        else fight.charge = Math.min(3, fight.charge + pips);
+        if (has(face,'channel')) fight.reserved += value;
+        else fight.charge += value;
         break;
-      case 'mark': entry.mark = Math.max(entry.mark, pips); break;
-      case 'poison': entry.poison += pips; break;
-      case 'weak': entry.weak = Math.max(entry.weak, pips); break;
-      case 'boost': entry.boost = Math.min(3, entry.boost + pips); break;
-      case 'refresh': fight.used[target] = Math.max(0, fight.used[target] - 1); break;
-      case 'cleanse': entry.poison = Math.max(0, entry.poison - pips); entry.weak = 0; break;
-      case 'redirect': fight.team[source].redirect = true; break;
+      case 'mark': entry.mark += value; break;
+      case 'poison': entry.poison += value; break;
+      case 'weak': entry.weak += value; break;
+      case 'boost': entry.boost += value; break;
+      case 'refresh': fight.used[target] = 0; break;
+      case 'cleanse': cleanse(entry,value); break;
+      case 'redirect': actor.redirect = true; break;
+      case 'taunt': entry.interceptedBy = source; break;
       case 'dodge': entry.dodge = true; break;
-      case 'reroll': if (!fight.spent.includes('next-roll')) fight.spent.push('next-roll'); break;
+      case 'undying': entry.undying = true; break;
+      case 'reroll':
+        if (fight.stage === 'roll' && !has(face,'channel')) fight.rerolls += value;
+        else fight.extraRerolls = (fight.extraRerolls ?? 0) + value;
+        break;
+      case 'kill': if (entry.hp <= value) entry.hp = 0; break;
+      case 'stun': entry.skipped = true; break;
+      case 'grant': entry.granted = [...new Set([...(entry.granted ?? []),...(face.tags ?? [])])]; break;
       case 'blank': break;
     }
-    if (has(face,'poison') && isHostile(face)) entry.poison += Math.min(2,pips);
-    if (has(face,'weak') && isHostile(face)) entry.weak = Math.max(entry.weak, Math.min(2,pips));
-    if (has(face,'mark') && isHostile(face)) entry.mark = Math.max(entry.mark, Math.min(2,pips));
-    if (has(face,'cleanse') && !isHostile(face)) { entry.poison = 0; entry.weak = 0; }
-    if (has(face,'stagger') && isHostile(face) && entry.hp <= pips * 2) entry.skipped = true;
-    if (has(face,'onRescue') && !isHostile(face) && entry.hp <= 2) entry.guard += 2;
+    if (face.kind === 'grant') continue;
+    if (has(face,'poison') && face.kind !== 'poison') entry.poison += value;
+    if (has(face,'weak') && face.kind !== 'weak') entry.weak += value;
+    if (has(face,'mark') && face.kind !== 'mark') entry.mark += value;
+    if (has(face,'cleanse') && face.kind !== 'cleanse') cleanse(entry,value);
+    if (has(face,'smith')) entry.smith = (entry.smith ?? 0) + value;
+    if (has(face,'permaBoost')) entry.permanentBoost = (entry.permanentBoost ?? 0) + value;
+    if (has(face,'fierce') && hostile && entry.hp <= value) entry.hp = 0;
+    if (has(face,'stagger') && hostile && entry.hp <= value * 2) entry.skipped = true;
+    if (has(face,'retaliate') && !hostile) for (const enemy of fight.foes) {
+      if (living(enemy) && !enemy.skipped && (enemy.interceptedBy !== undefined ? enemy.interceptedBy === target : enemy.targets.includes(target))) hitEnemy(enemy,value);
+    }
+    for (const tag of face.tags ?? []) {
+      const effect = inflicted[tag];
+      if (effect) entry.inflicted = [...new Set([...(entry.inflicted ?? []),effect])];
+    }
+    if (events && hostile && !living(entry)) trigger(fight,ctx,source,'kill');
   }
-  const actor = fight.team[source];
-  if (has(face,'selfBlock') || has(face,'dual')) actor.guard += Math.min(face.pips,2);
-  if (has(face,'charge') && face.kind !== 'charge') fight.charge = Math.min(3, fight.charge + 1);
-  if (has(face,'reckless')) hitHero(fight,ctx,source,1,events,true);
-  if (has(face,'exert')) fight.exert[source] = true;
-  if (events && (has(face,'echo') || has(face,'execute')) &&
-      (has(face,'echo') || (pool[index] && !living(pool[index]))) && face.kind !== 'refresh') {
-    const limit = 'extra/' + fight.turn + '/' + source;
-    if (!fight.spent.includes(limit)) {
-      fight.spent.push(limit);
-      if (has(face,'echo') && pool[index] && living(pool[index])) {
-        playFace(fight,ctx,f(face.kind,Math.max(1,Math.floor(face.pips/2))),source,index,false);
-      } else if (face.kind === 'hit' && !living(pool[index])) {
-        const next = fight.foes.findIndex(living);
-        if (next >= 0) playFace(fight,ctx,f('hit',1),source,next,false);
+  if (face.kind !== 'grant') {
+    if (has(face,'selfBlock') || has(face,'dual')) actor.guard += pips;
+    if (has(face,'selfCleanse')) cleanse(actor,pips);
+    if (has(face,'charge') && face.kind !== 'charge') fight.charge += pips;
+    if (has(face,'reckless')) hitHero(fight,ctx,source,pips,events);
+    if (has(face,'exert')) fight.exert[source] = true;
+    if (has(face,'duplicate')) fight.duplicated = face;
+  }
+  if (events && (has(face,'echo') || has(face,'execute'))) {
+    const key = 'extra/'+fight.turn+'/'+source;
+    if (!fight.spent.includes(key)) {
+      const target = has(face,'echo') && living(primary) ? index : enemySide && !living(primary) ? fight.foes.findIndex(living) : -1;
+      if (target >= 0) {
+        fight.spent.push(key);
+        playFace(fight,ctx,f(face.kind,has(face,'echo') ? Math.max(1,Math.floor(face.pips/2)) : 1),source,target,false);
       }
     }
   }
+  const killed = fight.foes.filter(enemy => !living(enemy)).length > dead;
+  const saved = danger?.some(Boolean) && forecastEnemyTurn(fight,ctx,false).outcome.team
+    .some((hero,i) => danger[i] && living(hero));
+  return {pips,reuse:has(face,'rampage') && killed || saved};
+}
+
+function useDie(fight: Fight, ctx: Context, face: Face, source: number, target: number, automatic = false) {
+  const slot = fight.rolled[source];
+  const key = source+'/'+slot;
+  if (!automatic) fight.used[source]++;
+  if (face.kind !== 'grant' && has(face,'once') && !has(face,'stasis')) fight.spent.push(exhaustKey(source,slot));
+  const {pips,reuse} = playFace(fight,ctx,face,source,target);
+  const delta = Number(has(face,'growth')) - Number(has(face,'decay'));
+  if (delta && face.kind !== 'grant' && !has(face,'stasis')) {
+    fight.faceDelta ??= {};
+    const base = ctx.dice[source][slot].pips;
+    fight.faceDelta[key] = Math.max(-base,(fight.faceDelta[key] ?? 0) + delta);
+  }
+  if (reuse && !automatic) fight.used[source]--;
+  fight.last = face;
+  fight.previous = [...(fight.previous ?? []).slice(-1),{pips,tags:face.tags ?? [],target,hostile:isHostile(face)}];
 }
 
 export function availableFace(fight: Fight, ctx: Context, source: number): Face | undefined {
   const slot = fight.rolled[source];
-  if (slot < 0 || !fight.team[source] || fight.team[source].skipped || !living(fight.team[source]) || fight.used[source] > 0) return;
-  const face = combatFace(fight,ctx,source,slot);
-  if (!face || face.kind === 'blank' || has(face,'cantrip')) return;
-  return face;
+  if (slot < 0 || !fight.team[source] || !living(fight.team[source])) return;
+  const printed = combatFace(fight,ctx,source,slot);
+  if (!printed || printed.kind === 'blank' || printed.kind === 'reroll') return;
+  const face = actionFace(fight,printed);
+  const uses = has(face,'quadUse') ? 4 : has(face,'doubleUse') ? 2 : has(face,'hyperUse') ? face.pips : 1;
+  if (fight.used[source] < uses) return face;
 }
 
 function applyMove(fight: Fight, ctx: Context, move: Move): boolean {
@@ -294,14 +406,9 @@ function applyMove(fight: Fight, ctx: Context, move: Move): boolean {
     fight.charge -= spell.cost;
     fight.spells.push(spell.id);
     if (spell.once) fight.spent.push('spell/' + spell.id);
-  } else {
-    fight.used[source]++;
-    if (has(face,'once')) fight.spent.push(exhaustKey(source,fight.rolled[source]));
-  }
-  playFace(fight,ctx,face,source,target);
-  if (spell) trigger(fight,ctx,source,'cast');
-  fight.team[source].boost = 0;
-  fight.last = face;
+    playFace(fight,ctx,face,source,target);
+    trigger(fight,ctx,source,'cast');
+  } else useDie(fight,ctx,face,source,target);
   boundedLog(fight, ctx.heroes[source].name + ' · ' + (spell?.name ?? face.kind));
   return true;
 }
@@ -324,22 +431,19 @@ export function queueMove(fight: Fight, ctx: Context, move: Move): Fight | undef
   return draft;
 }
 
-export function forecastEnemyTurn(draft: Fight, ctx: Context): { outcome:Fight; intents:EnemyIntent[] } {
+export function forecastEnemyTurn(draft: Fight, ctx: Context, events = true): { outcome:Fight; intents:EnemyIntent[]; incomingDamage:number[] } {
   const outcome = structuredClone(draft);
+  const incomingDamage = outcome.team.map(() => 0);
+  // Player Weak expires after their actions. Enemy attacks can apply it for the next turn.
+  outcome.team.forEach(hero => { hero.weak = 0; });
   const intents:EnemyIntent[] = outcome.foes.map(() => ({
     targets:[],value:0,redirected:false,state:'down',
   }));
-  if (!outcome.team.some(living) || !outcome.foes.some(living)) return {outcome,intents};
-  outcome.foes.forEach(enemy => {
-    if (!living(enemy) || !enemy.poison) return;
-    enemy.hp = Math.max(0, enemy.hp - enemy.poison);
-    enemy.poison--;
-  });
-  if (!outcome.foes.some(living)) return {outcome,intents};
+  if (!outcome.team.some(living) || !outcome.foes.some(living)) return {outcome,intents,incomingDamage};
   outcome.foes.forEach((enemy,index) => {
     if (!living(enemy)) return;
     const intent=intents[index];
-    const face=enemy.dice[enemy.rolled];
+    const face=combatEnemyDie(outcome,index)[enemy.rolled];
     enemy.guard=0;
     if (enemy.skipped) intent.state='staggered';
     else if (!face || face.kind==='blank') intent.state='blank';
@@ -347,7 +451,10 @@ export function forecastEnemyTurn(draft: Fight, ctx: Context): { outcome:Fight; 
       intent.value=Math.max(0,face.pips-enemy.weak);
       intent.state='no-target';
       const single=!has(face,'group')&&!has(face,'cleave');
-      for (const aimed of enemy.targets) {
+      const redirect = enemy.interceptedBy;
+      const redirected = redirect !== undefined && living(outcome.team[redirect]);
+      const aimedAt = redirected ? [redirect] : enemy.targets;
+      for (const aimed of aimedAt) {
         if (!living(outcome.team[aimed])) continue;
         const interceptor=single?outcome.team.findIndex(hero=>hero.redirect&&living(hero)):-1;
         const target=interceptor<0?aimed:interceptor;
@@ -358,27 +465,45 @@ export function forecastEnemyTurn(draft: Fight, ctx: Context): { outcome:Fight; 
         intent.targets.push(target);
         intent.state='attack';
         const hero=outcome.team[target];
-        hitHero(outcome,ctx,target,intent.value,true);
+        if (redirected) intent.redirected = true;
+        if (hero.dodge) continue;
+        const hp = hero.hp;
+        hitHero(outcome,ctx,target,intent.value,events);
+        incomingDamage[target] += hp - hero.hp;
         if (!living(hero)) continue;
-        if (has(face,'poison')) hero.poison+=intent.value;
-        if (intent.value && has(face,'weak')) hero.weak=Math.max(hero.weak,intent.value+1);
+        if (has(face,'poison')) hero.poison+=Math.max(0,intent.value-(hero.cleansed ?? 0));
+        if (intent.value && has(face,'weak')) hero.weak+=Math.max(0,intent.value-(hero.cleansed ?? 0));
       }
       if (has(face,'selfBlock') && intent.state==='attack') enemy.guard+=intent.value;
+      if (intent.state === 'attack' && enemy.inflicted?.includes('reckless')) {
+        const block = Math.min(enemy.guard,intent.value);
+        enemy.guard -= block;
+        enemy.hp = Math.max(0,enemy.hp-intent.value+block);
+      }
+      if (intent.state === 'attack' && enemy.inflicted?.includes('once')) outcome.spent.push('enemy-once/'+index+'/'+enemy.rolled);
     }
-    enemy.skipped=false;
-    enemy.weak=Math.max(0,enemy.weak-1);
+    enemy.exerted = !!enemy.inflicted?.includes('exert') && intent.state === 'attack';
+    enemy.skipped = false;
+    enemy.weak = 0;
+    enemy.mark = 0;
   });
-  if (battleEnded(outcome)) return {outcome,intents};
+  if (!outcome.foes.some(living)) return {outcome,intents,incomingDamage};
+  for (const enemy of outcome.foes) if (living(enemy)) enemy.hp = Math.max(0,enemy.hp-enemy.poison);
+  if (battleEnded(outcome)) return {outcome,intents,incomingDamage};
   outcome.team.forEach((hero, index) => {
-    if (battleEnded(outcome)) return;
     if (hero.poison && living(hero)) {
-      hitHero(outcome,ctx,index,hero.poison,true,true);
-      hero.poison--;
+      hitHero(outcome,ctx,index,hero.poison,events,true);
     }
-    hero.weak = Math.max(0, hero.weak - 1);
-    trigger(outcome,ctx,index,'end');
+    if (events && !battleEnded(outcome)) trigger(outcome,ctx,index,'end');
   });
-  return {outcome,intents};
+  return {outcome,intents,incomingDamage};
+}
+
+export function canEndTurn(draft: Fight, ctx: Context): boolean {
+  return !draft.team.some((_,source) => {
+    const face = availableFace(draft,ctx,source);
+    return face && has(face,'mandatory') && legalTargets(draft,face,source).length > 0;
+  });
 }
 
 export function enemyPhase(fight: Fight, ctx: Context): Fight {

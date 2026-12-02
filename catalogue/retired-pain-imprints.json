@@ -34,7 +34,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Ruffian",
@@ -101,7 +101,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Hoarder",
@@ -170,7 +170,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Berserker",
@@ -219,7 +219,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Berserker",
@@ -270,7 +270,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Barbarian",
@@ -339,7 +339,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Barbarian",
@@ -367,6 +367,197 @@
         "keywords": [
           "pain"
         ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-049",
+      "name": "Cauterized Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cleave"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Pain or self-damage",
+    "sourceFaces": [
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "left",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ]
+      },
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "middle",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ],
+        "effect": "selfDamage"
+      },
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "top",
+        "pips": 1,
+        "keywords": [
+          "cleave"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-050",
+      "name": "Chiming Etching",
+      "rarity": "uncommon",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cleave"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        },
+        {
+          "slot": 5,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Pain or self-damage",
+    "sourceFaces": [
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "bottom",
+        "pips": 1,
+        "keywords": [
+          "cleave"
+        ]
+      },
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "right",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ]
+      },
+      {
+        "hero": "Clumsy",
+        "line": 117,
+        "slot": "rightmost",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ],
+        "effect": "selfDamage"
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-065",
+      "name": "Moss Etching",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "cantrip"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Pain or self-damage",
+    "sourceFaces": [
+      {
+        "hero": "Juggler",
+        "line": 130,
+        "slot": "bottom",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ]
+      },
+      {
+        "hero": "Juggler",
+        "line": 130,
+        "slot": "right",
+        "pips": 1,
+        "keywords": [
+          "cantrip"
+        ],
+        "effect": "selfDamage"
       }
     ]
   },
@@ -410,7 +601,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Dancer",
@@ -478,7 +669,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Roulette",
@@ -527,7 +718,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Forsaken",
@@ -537,6 +728,38 @@
         "keywords": [
           "pain"
         ]
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-143",
+      "name": "Clouded Sigil",
+      "rarity": "rare",
+      "edits": [
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Pain or self-damage",
+    "sourceFaces": [
+      {
+        "hero": "Prodigy",
+        "line": 234,
+        "slot": "right",
+        "pips": 2,
+        "keywords": [
+          "mandatory"
+        ],
+        "effect": "selfDamage"
       }
     ]
   },
@@ -575,7 +798,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Meddler",
@@ -642,7 +865,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Meddler",
@@ -713,7 +936,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Cultist",
@@ -762,7 +985,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Cultist",
@@ -813,7 +1036,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Fiend",
@@ -882,7 +1105,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Warlock",
@@ -949,7 +1172,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Ghast",
@@ -1017,7 +1240,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Tinder",
@@ -1044,6 +1267,58 @@
         "pips": 3,
         "keywords": [
           "mandatory"
+        ],
+        "effect": "selfDamage"
+      }
+    ]
+  },
+  {
+    "imprint": {
+      "id": "imprint-180",
+      "name": "Umber Sigil",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 3,
+          "face": {
+            "kind": "hit",
+            "pips": 3,
+            "tags": [
+              "fresh"
+            ]
+          }
+        },
+        {
+          "slot": 4,
+          "face": {
+            "kind": "hit",
+            "pips": 1,
+            "tags": [
+              "once"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Pain or self-damage",
+    "sourceFaces": [
+      {
+        "hero": "Tinder",
+        "line": 274,
+        "slot": "bottom",
+        "pips": 3,
+        "keywords": [
+          "mandatory"
+        ],
+        "effect": "selfDamage"
+      },
+      {
+        "hero": "Tinder",
+        "line": 274,
+        "slot": "right",
+        "pips": 1,
+        "keywords": [
+          "singleuse"
         ]
       }
     ]
@@ -1086,7 +1361,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Coffin",
@@ -1152,7 +1427,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Vessel",
@@ -1210,7 +1485,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Robot",
@@ -1261,7 +1536,7 @@
         }
       ]
     },
-    "reason": "Pain or Recoil",
+    "reason": "Pain or self-damage",
     "sourceFaces": [
       {
         "hero": "Twin",

@@ -50,6 +50,26 @@ KEYWORDS = {
     'regen':'selfHeal', 'reborn':'onRescue', 'enduring':'guardHigh', 'stasis':'guardHigh',
     'permanent':'growth', 'vitality':'guardHeal',
 }
+# The legacy parser still assigns historical recipe IDs. Source fidelity is
+# resolved independently so unlike keywords never collapse into one recipe.
+SOURCE_KEYWORDS = {
+    'cantrip':'cantrip', 'selfshield':'selfBlock', 'cleave':'cleave', 'growth':'growth',
+    'decay':'decay', 'ranged':'ranged', 'poison':'poison', 'managain':'charge',
+    'heavy':'heavy', 'engage':'opening', 'exert':'exert', 'steel':'armored',
+    'copycat':'copycat', 'cleanse':'cleanse', 'cruel':'finish', 'repel':'retaliate',
+    'charged':'charged', 'weaken':'weak', 'focus':'focus', 'rampage':'rampage',
+    'doubleuse':'doubleUse', 'deathwish':'wounded', 'duplicate':'duplicate',
+    'chain':'chain', 'era':'era', 'smith':'smith', 'vulnerable':'mark', 'pair':'pair',
+    'bloodlust':'spite', 'pristine':'full', 'inflictpain':'inflictPain', 'quaduse':'quadUse',
+    'shifter':'shifter', 'rescue':'onRescue', 'mandatory':'mandatory', 'echo':'copyPips',
+    'descend':'descend', 'defy':'defy', 'plague':'plague', 'inspired':'inspired',
+    'trio':'trio', 'permaboost':'permaBoost', 'fierce':'fierce', 'inflictexert':'inflictExert',
+    'selfcleanse':'selfCleanse', 'stasis':'stasis', 'inflictsingleuse':'inflictSingleUse',
+    'singleuse':'once', 'hyperuse':'hyperUse', 'armoured':'armoured', 'enduring':'enduring',
+    'sticky':'lock', 'first':'first', 'terminal':'terminal',
+}
+BASE_KEYWORDS = {'shield':'block', 'damage':'hit'}
+
 SLOT_WORDS = {'left':0,'mid':1,'middle':1,'top':2,'bot':3,'bottom':3,'right':4,'rightmost':5}
 JOKES = set("void|bent spoon|bent fork|paper|card|grass|orbit|tin foil hat|name tag|toy sword".split('|'))
 
@@ -73,8 +93,9 @@ def find_kind(text, fallback='hit'):
     hits = [(m.start(), kind) for pattern, kind in KINDS if (m := re.search(pattern, text))]
     return min(hits)[1] if hits else fallback
 
-def keywords(text):
-    return list(dict.fromkeys(KEYWORDS[word] for word in re.findall('[a-z]+', text) if word in KEYWORDS))
+def keywords(text, original=False):
+    table = {**KEYWORDS, **SOURCE_KEYWORDS} if original else KEYWORDS
+    return list(dict.fromkeys(table[word] for word in re.findall('[a-z]+', text) if word in table))
 
 def source_slots(text):
     return list(dict.fromkeys(SLOT_WORDS[word] for word in re.findall(r'\b(?:left|mid|middle|top|bot|bottom|rightmost|right)\b', text)))
@@ -178,7 +199,7 @@ def gear_effect(name, text, tier):
     seed = stable(name)
     slot = slots[0] if slots else seed % 6
     kind = find_kind(low)
-    keys = keywords(low)
+    keys = keywords(low,original=True)
     if name.lower().startswith('learn '):
         return adapt_spell(name.lower()[6:])
     if re.search(r'(?:gain|cop).*(?:effects?|items?)', low) and re.search(r'tier|inventory|other hero|equipped|item effects', low):
@@ -274,7 +295,7 @@ def build(reference):
         slot_records = []
         for slot, text in enumerate(row[2:8]):
             decision, adapted, raw_pips, raw_keywords = imprint_face(text)
-            record = dict(slot=slot,position=SLOT_NAMES[slot],sourcePips=raw_pips,sourceKeywords=raw_keywords,decision=decision)
+            record = dict(slot=slot,position=SLOT_NAMES[slot],sourcePips=raw_pips,sourceKeywords=raw_keywords,sourceFace=text,decision=decision)
             if adapted:
                 record['face']=adapted
                 record['sourceKind']=adapted['kind']
@@ -352,63 +373,114 @@ def build(reference):
     assert sum(row[0]=='Items.md' for row in audit) == 470, Counter(row[0] for row in audit)
     return imprints,equipment,audit,coverage,retired
 
+def source_face(record):
+    original = record['sourceFace'].lower()
+    keys = record['sourceKeywords']
+    unknown = set(keys) - SOURCE_KEYWORDS.keys() - BASE_KEYWORDS.keys()
+    assert not unknown, (record, unknown)
+    tags = [SOURCE_KEYWORDS[key] for key in keys if key in SOURCE_KEYWORDS]
+    if ' to all ' in original:
+        tags.append('group')
+    if 'to all heroes and monsters' in original:
+        tags.append('everyone')
+    kind = record['sourceKind']
+    if original.startswith('blank'):
+        kind = 'blank'
+    elif original.startswith('kill a monster'):
+        kind = 'kill'
+    elif original.startswith('stun an enemy'):
+        kind = 'stun'
+    elif original.startswith('give a hero undying'):
+        kind = 'undying'
+    elif original.startswith('give a hero keyword'):
+        kind = 'grant'
+    elif original.startswith('redirect all damage'):
+        kind = 'taunt'
+    elif original.startswith('target enemy: pure keyword'):
+        kind = 'poison' if 'poison' in keys else kind
+    elif original.startswith('target ally: pure keyword'):
+        kind = 'cleanse' if 'cleanse' in keys else kind
+    for key in ('poison','cleanse'):
+        if kind == key:
+            tags = [tag for tag in tags if tag != key]
+    for key, base in BASE_KEYWORDS.items():
+        if key in keys:
+            kind = base
+    pips = record['sourcePips']
+    if pips is None:
+        # Some reference faces put the pip count inside or after the keyword braces.
+        values = re.findall(r'(?<!\w)\d+\b', original)
+        pips = int(values[0]) if values else 1
+        if values:
+            record['sourcePips'] = pips
+    if kind in ('blank', 'grant'):
+        pips = 0
+    return face(kind,pips,sorted(tags))
+
+
 def tune_imprints(imprints,audit,coverage):
-    balanced, archived, seen, resolved, balance_by_id = [], {}, {}, {}, {}
-    # Death kills its user in the source game. Check provenance independently of its
-    # current adaptation to Recoil, so a remap cannot bring it back into the draft.
+    balanced, archived, seen, balance_by_id = [], {}, {}, {}
+    by_id = {item['id']:item for item in imprints}
+    groups = {}
+    for hero in coverage:
+        for record in hero['slots']:
+            if item_id := record.get('imprint'):
+                groups.setdefault((hero['line'],item_id),[]).append(record)
     self_kill_ids = {
         record['imprint'] for hero in coverage for record in hero['slots']
-        if 'imprint' in record and 'death' in record['sourceKeywords']
+        if 'imprint' in record and {'death','guilt'}.intersection(record['sourceKeywords'])
     }
     recoil_ids = {
         entry['id'] for entry in imprints
         if any('reckless' in edit['face'].get('tags',[]) for edit in entry['edits'])
     }
-    # Filter and tune after identifying source recipes so their existing IDs and names stay stable.
-    for entry in imprints:
-        item_id=entry['id']
-        if item_id in self_kill_ids or item_id in recoil_ids:
-            reason = 'Self-kill (source Death)' if item_id in self_kill_ids else 'Pain or Recoil'
-            archived[item_id]=dict(imprint=entry,reason=reason,sourceFaces=[])
-            resolved[item_id]=None
-            continue
-        edits, balance=tune(entry['edits'])
-        key=json.dumps(edits,sort_keys=True)
-        if key not in seen:
-            updated={**entry,'edits':edits}
-            balanced.append(updated)
-            seen[key]=updated
-            balance_by_id[item_id]=balance
-        resolved[item_id]=seen[key]
-
-    for hero in coverage:
-        for record in hero['slots']:
-            item_id=record.get('imprint')
-            if item_id is None:
-                continue
-            recipe=resolved[item_id]
-            if recipe is None:
-                record['retiredImprint']=record.pop('imprint')
-                record['decision']='self-kill' if item_id in self_kill_ids else 'pain'
-                archived[item_id]['sourceFaces'].append(dict(
-                    hero=hero['hero'],line=hero['line'],slot=record['position'],pips=record['sourcePips'],
-                    keywords=record['sourceKeywords']))
-                continue
-            item=recipe
-            if item['id']!=item_id:
-                record['decision']='shared'
-            record['imprint']=item['id']
-            record['face']=next(edit['face'] for edit in item['edits'] if edit['slot']==record['slot'])
-
+    recoil_ids.update(
+        record['imprint'] for hero in coverage for record in hero['slots']
+        if 'imprint' in record and 'self-damage' in record['sourceFace'].lower()
+    )
+    by_line = {hero['line']:hero['hero'] for hero in coverage}
+    variants = Counter()
     for row in audit:
-        item_id=row[2]
-        if item_id not in resolved:
+        item_id = row[2]
+        if row[0] != 'Characters.md' or not item_id:
             continue
-        recipe=resolved[item_id]
+        entry = by_id[item_id]
+        records = groups[row[1],item_id]
+        if item_id in self_kill_ids or item_id in recoil_ids:
+            reason = 'Self-kill (source Death or Guilt)' if item_id in self_kill_ids else 'Pain or self-damage'
+            removed = archived.setdefault(item_id,dict(imprint=entry,reason=reason,sourceFaces=[]))
+            for record in records:
+                record['retiredImprint'] = record.pop('imprint')
+                record['decision'] = 'self-kill' if item_id in self_kill_ids else 'pain'
+                removed['sourceFaces'].append(dict(hero=by_line[row[1]],line=row[1],slot=record['position'],
+                    pips=record['sourcePips'],keywords=record['sourceKeywords'],
+                    **({'effect':'selfDamage'} if 'self-damage' in record['sourceFace'].lower() else {})))
+            row[2:]=['','excluded','retired: '+reason+' ('+item_id+')']
+            continue
+
+        source = [dict(slot=record['slot'],face=source_face(record)) for record in records]
+        edits, balance = tune(source)
+        key = json.dumps(edits,sort_keys=True)
+        recipe = seen.get(key)
+        disposition = 'shared'
         if recipe is None:
-            row[2:]=['','excluded','retired: '+archived[item_id]['reason']+' ('+item_id+')']
-        elif recipe['id']!=item_id:
-            row[2:4]=[recipe['id'],'shared']
+            variants[item_id] += 1
+            variant = variants[item_id]
+            new_id = item_id if variant == 1 else f'{item_id}-{variant}'
+            name = entry['name'] if variant == 1 else f"{entry['name']} {('II','III','IV','V')[variant-2]}"
+            recipe = {**entry,'id':new_id,'name':name,'edits':edits}
+            seen[key] = recipe
+            balanced.append(recipe)
+            balance_by_id[new_id] = balance
+            disposition = 'adapted'
+        row[2:4] = [recipe['id'],disposition]
+        for record, edit, original in zip(records,recipe['edits'],source):
+            record.update(decision=disposition,imprint=recipe['id'],face=edit['face'],sourceKind=original['face']['kind'],keywordAudit={
+                key:edit['face']['kind'] if key in BASE_KEYWORDS or key == edit['face']['kind'] else SOURCE_KEYWORDS[key]
+                for key in record['sourceKeywords']
+            })
+            assert edit['slot'] == record['slot'] and edit['face']['kind'] == original['face']['kind']
+
     removed_recoil=[entry for item_id,entry in archived.items() if item_id in recoil_ids]
     removed_self_kill=[entry for item_id,entry in archived.items() if item_id in self_kill_ids]
     return balanced, removed_recoil, removed_self_kill, balance_by_id
@@ -427,10 +499,13 @@ if __name__ == '__main__':
         writer = csv.writer(output)
         writer.writerow(['reference','line','prototype_id','decision','adaptation'])
         writer.writerows(audit)
+    for hero in coverage:
+        for record in hero['slots']:
+            del record['sourceFace']
     for filename,records in [('imprint-coverage.json',coverage),('source-healing.json',retired),('retired-pain-imprints.json',removed_pain),('retired-self-kill-imprints.json',removed_self_kill),('imprint-budgets.json',budget_audit)]:
         (ROOT/'catalogue'/filename).write_text(json.dumps(records,ensure_ascii=True,indent=2)+'\n',encoding='utf-8')
     outside=[item_id for item_id,score in budget_audit.items()
         if abs(score['value']-score['target']) > MODEL['maximumBudgetDeviation']]
-    print(f'{len(removed_pain)} Recoil recipes archived; {len(removed_self_kill)} source Death recipes archived')
+    print(f'{len(removed_pain)} Pain or self-damage recipes archived; {len(removed_self_kill)} Death or Guilt recipes archived')
     print(f'{len(outside)} recipes outside the slot budget tolerance')
     print(f'{len(imprints)} imprints, {len(equipment)} equipment definitions, {sum(r[3]=="excluded" for r in audit)} exclusions')

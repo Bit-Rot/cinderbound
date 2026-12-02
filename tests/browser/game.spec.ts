@@ -97,14 +97,14 @@ test('die inspection shows upgraded faces and explains each keyword without keep
   await expect(chart).toBeVisible();
   await expect(chart.locator('.inspect-face')).toHaveCount(6);
   await expect(die).toHaveClass(/tray-die/);
-  const rolled=chart.getByRole('button',{name:'Left · Damage 4 · Self block · Rolled face'});
-  const alternate=chart.getByRole('button',{name:'Middle · Damage 4 · Charge'});
+  const rolled=chart.getByRole('button',{name:'Left · Damage 4 · Self Shield · Rolled face'});
+  const alternate=chart.getByRole('button',{name:'Middle · Damage 4 · Mana Gain'});
   await expect(rolled).toHaveAttribute('aria-pressed','true');
   await expect(rolled.locator('.face-image')).toHaveAttribute('src',/sword_shield\.webp$/);
   await expect(alternate.locator('.face-image')).toHaveAttribute('src',/sword_flame\.webp$/);
-  await expect(chart.getByText('The user also gains Block', {exact:false})).toBeVisible();
+  await expect(chart.getByText('The user gains Block equal to the resolved pips', {exact:false})).toBeVisible();
   if (isMobile) await alternate.tap(); else await alternate.hover();
-  await expect(chart.getByText('Also gain 1 Charge', {exact:false})).toBeVisible();
+  await expect(chart.getByText('Gain Charge equal to the resolved pips', {exact:false})).toBeVisible();
   await expect.poll(()=>alternate.locator('.face-image').evaluate((node: HTMLImageElement)=>node.complete&&node.naturalWidth>0)).toBeTruthy();
   if (browserName==='chromium') await page.screenshot({path:'out/'+info.project.name+'-die-inspection.png'});
   await chart.getByRole('button',{name:'Close die faces'}).click();
@@ -171,7 +171,8 @@ test('portrait combat shows the party, dice and all enemies together',async({pag
   await page.getByRole('button',{name:'Done rolling'}).click();
   await expect(page.locator('.hero-row .dock-die')).toHaveCount(5);
   await page.locator('[data-focus="die-0"]').click();
-  await expect(page.locator('.enemy.legal')).toHaveCount(3);
+  await expect(page.getByRole('button',{name:/Back row/})).toBeVisible();
+  await expect(page.locator('.enemy.legal')).toHaveCount(2);
   await page.locator('.enemy.legal').last().click();
   await expect(page.getByRole('button',{name:'Undo'})).toBeEnabled();
 });
@@ -409,7 +410,7 @@ test('the last reroll switches to assigning and an exhausted face becomes blank'
   await expect(page.getByRole('button',{name:'End turn'})).toBeVisible();
   await expect(page.getByRole('button',{name:'Done rolling'})).toHaveCount(0);
   const die=page.locator('[data-focus="die-0"]');
-  await expect(die).toHaveAccessibleName(/Damage 1 · Exhaust/);
+  await expect(die).toHaveAccessibleName(/Damage 1 · Single Use/);
   await die.click();
   await page.locator('.enemy.legal').first().click();
   await expect(die).toHaveAccessibleName(/Blank/);
@@ -418,5 +419,5 @@ test('the last reroll switches to assigning and an exhausted face becomes blank'
   await expect(inspector.locator('.rolled-face')).toHaveAccessibleName(/Blank/);
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Undo',exact:true}).click();
-  await expect(die).toHaveAccessibleName(/Damage 1 · Exhaust/);
+  await expect(die).toHaveAccessibleName(/Damage 1 · Single Use/);
 });

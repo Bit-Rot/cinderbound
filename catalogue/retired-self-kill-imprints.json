@@ -1,6 +1,75 @@
 [
   {
     "imprint": {
+      "id": "imprint-008",
+      "name": "Dusky Stamp",
+      "rarity": "common",
+      "edits": [
+        {
+          "slot": 0,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "fresh"
+            ]
+          }
+        },
+        {
+          "slot": 1,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "heavy"
+            ]
+          }
+        },
+        {
+          "slot": 2,
+          "face": {
+            "kind": "hit",
+            "pips": 2,
+            "tags": [
+              "exert"
+            ]
+          }
+        }
+      ]
+    },
+    "reason": "Self-kill (source Death or Guilt)",
+    "sourceFaces": [
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "left",
+        "pips": 2,
+        "keywords": [
+          "guilt"
+        ]
+      },
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "middle",
+        "pips": 2,
+        "keywords": [
+          "heavy"
+        ]
+      },
+      {
+        "hero": "Hoarder",
+        "line": 76,
+        "slot": "top",
+        "pips": 2,
+        "keywords": [
+          "exert"
+        ]
+      }
+    ]
+  },
+  {
+    "imprint": {
       "id": "imprint-009",
       "name": "Ember Stamp",
       "rarity": "uncommon",
@@ -37,7 +106,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Hoarder",
@@ -106,7 +175,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Barbarian",
@@ -173,7 +242,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Roulette",
@@ -240,7 +309,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Ghast",
@@ -305,7 +374,7 @@
         }
       ]
     },
-    "reason": "Self-kill (source Death)",
+    "reason": "Self-kill (source Death or Guilt)",
     "sourceFaces": [
       {
         "hero": "Vessel",

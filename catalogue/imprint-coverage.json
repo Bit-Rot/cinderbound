@@ -14,7 +14,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -27,7 +28,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -40,7 +42,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -53,7 +56,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -66,7 +70,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -79,7 +84,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       }
     ]
   },
@@ -103,7 +109,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-003"
+        "imprint": "imprint-003",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 1,
@@ -115,13 +124,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 8,
           "tags": [
             "exert"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-003"
+        "imprint": "imprint-003",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 2,
@@ -139,7 +151,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-003"
+        "imprint": "imprint-003",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
@@ -157,7 +172,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-004"
+        "imprint": "imprint-004",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -167,10 +185,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3
+          "pips": 2
         },
         "sourceKind": "hit",
-        "imprint": "imprint-004"
+        "imprint": "imprint-004",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -183,7 +202,8 @@
           "pips": 1
         },
         "sourceKind": "hit",
-        "imprint": "imprint-004"
+        "imprint": "imprint-004",
+        "keywordAudit": {}
       }
     ]
   },
@@ -202,7 +222,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-005"
+        "imprint": "imprint-005",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -215,7 +236,8 @@
           "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-005"
+        "imprint": "imprint-005",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -311,7 +333,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -324,7 +347,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -346,16 +370,16 @@
         "sourceKeywords": [
           "guilt"
         ],
-        "decision": "adapted",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 2,
           "tags": [
             "fresh"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-008"
+        "retiredImprint": "imprint-008"
       },
       {
         "slot": 1,
@@ -364,16 +388,16 @@
         "sourceKeywords": [
           "heavy"
         ],
-        "decision": "adapted",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 2,
           "tags": [
             "heavy"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-008"
+        "retiredImprint": "imprint-008"
       },
       {
         "slot": 2,
@@ -382,16 +406,16 @@
         "sourceKeywords": [
           "exert"
         ],
-        "decision": "adapted",
+        "decision": "self-kill",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 2,
           "tags": [
             "exert"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-008"
+        "retiredImprint": "imprint-008"
       },
       {
         "slot": 3,
@@ -555,13 +579,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 5,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-012"
+        "imprint": "imprint-012",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 1,
@@ -573,13 +600,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-012"
+        "imprint": "imprint-012",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 2,
@@ -591,13 +621,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "heavy"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-012"
+        "imprint": "imprint-012",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 3,
@@ -615,7 +648,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-013"
+        "imprint": "imprint-013",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 4,
@@ -624,11 +660,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 2
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-013"
+        "sourceKind": "stun",
+        "imprint": "imprint-013",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -659,7 +696,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-014"
+        "imprint": "imprint-014",
+        "keywordAudit": {
+          "deathwish": "wounded"
+        }
       },
       {
         "slot": 1,
@@ -671,13 +711,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
-            "echo"
+            "duplicate"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-014"
+        "imprint": "imprint-014",
+        "keywordAudit": {
+          "duplicate": "duplicate"
+        }
       },
       {
         "slot": 2,
@@ -695,7 +738,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-014"
+        "imprint": "imprint-014",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 3,
@@ -707,13 +753,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-015"
+        "imprint": "imprint-015",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -725,13 +774,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cleave"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-015"
+        "imprint": "imprint-015",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 5,
@@ -745,11 +797,14 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "follow"
+            "focus"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-015"
+        "imprint": "imprint-015",
+        "keywordAudit": {
+          "focus": "focus"
+        }
       }
     ]
   },
@@ -767,13 +822,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 6,
           "tags": [
             "opening"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-016"
+        "imprint": "imprint-016",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 1,
@@ -791,7 +849,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-016"
+        "imprint": "imprint-016",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 2,
@@ -809,7 +870,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-016"
+        "imprint": "imprint-016",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
@@ -821,13 +885,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-017"
+        "imprint": "imprint-017",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -837,10 +904,11 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-017"
+        "imprint": "imprint-017",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -866,7 +934,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -879,7 +948,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -892,7 +962,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -905,7 +976,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -918,7 +990,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -931,7 +1004,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       }
     ]
   },
@@ -953,7 +1027,8 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-020"
+        "imprint": "imprint-020",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -966,7 +1041,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-020"
+        "imprint": "imprint-020",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -984,7 +1060,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-020"
+        "imprint": "imprint-020",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 3,
@@ -1002,7 +1081,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-021"
+        "imprint": "imprint-021",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 4,
@@ -1020,7 +1102,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-021"
+        "imprint": "imprint-021",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 5,
@@ -1051,7 +1136,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-022"
+        "imprint": "imprint-022",
+        "keywordAudit": {
+          "bloodlust": "spite"
+        }
       },
       {
         "slot": 1,
@@ -1069,7 +1157,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-022"
+        "imprint": "imprint-022",
+        "keywordAudit": {
+          "bloodlust": "spite"
+        }
       },
       {
         "slot": 2,
@@ -1081,13 +1172,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-022"
+        "imprint": "imprint-022",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 3,
@@ -1105,7 +1199,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-023"
+        "imprint": "imprint-023",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 4,
@@ -1140,12 +1237,16 @@
           "kind": "hit",
           "pips": 4,
           "tags": [
-            "cleave",
-            "follow"
+            "chain",
+            "cleave"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-024"
+        "imprint": "imprint-024",
+        "keywordAudit": {
+          "chain": "chain",
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 1,
@@ -1158,7 +1259,8 @@
           "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-024"
+        "imprint": "imprint-024",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -1170,13 +1272,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
             "exert"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-024"
+        "imprint": "imprint-024",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 3,
@@ -1194,7 +1299,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-025"
+        "imprint": "imprint-025",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 4,
@@ -1207,7 +1315,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-025"
+        "imprint": "imprint-025",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -1346,13 +1455,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-028"
+        "imprint": "imprint-028",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 1,
@@ -1364,13 +1476,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-028"
+        "imprint": "imprint-028",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 2,
@@ -1382,13 +1497,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
-            "execute"
+            "rampage"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-028"
+        "imprint": "imprint-028",
+        "keywordAudit": {
+          "rampage": "rampage"
+        }
       },
       {
         "slot": 3,
@@ -1402,11 +1520,14 @@
           "kind": "hit",
           "pips": 4,
           "tags": [
-            "execute"
+            "rampage"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-029"
+        "imprint": "imprint-029",
+        "keywordAudit": {
+          "rampage": "rampage"
+        }
       },
       {
         "slot": 4,
@@ -1424,7 +1545,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-029"
+        "imprint": "imprint-029",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 5,
@@ -1449,13 +1573,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 6,
           "tags": [
             "opening"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-030"
+        "imprint": "imprint-030",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 1,
@@ -1467,13 +1594,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
-            "execute"
+            "rampage"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-030"
+        "imprint": "imprint-030",
+        "keywordAudit": {
+          "rampage": "rampage"
+        }
       },
       {
         "slot": 2,
@@ -1491,7 +1621,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-030"
+        "imprint": "imprint-030",
+        "keywordAudit": {
+          "charged": "charged"
+        }
       },
       {
         "slot": 3,
@@ -1503,13 +1636,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-031"
+        "imprint": "imprint-031",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 4,
@@ -1521,13 +1657,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-031"
+        "imprint": "imprint-031",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 5,
@@ -1541,11 +1680,14 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "fresh"
+            "era"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-031"
+        "imprint": "imprint-031",
+        "keywordAudit": {
+          "era": "era"
+        }
       }
     ]
   },
@@ -1561,13 +1703,11 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "refresh",
-        "imprint": "imprint-032"
+        "imprint": "imprint-032",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -1579,13 +1719,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 6,
           "tags": [
-            "echo"
+            "duplicate"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-032"
+        "imprint": "imprint-032",
+        "keywordAudit": {
+          "duplicate": "duplicate"
+        }
       },
       {
         "slot": 2,
@@ -1598,7 +1741,8 @@
           "pips": 6
         },
         "sourceKind": "hit",
-        "imprint": "imprint-032"
+        "imprint": "imprint-032",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -1608,10 +1752,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-033"
+        "imprint": "imprint-033",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -1623,13 +1768,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 1,
           "tags": [
-            "fresh"
+            "smith"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-033"
+        "imprint": "imprint-033",
+        "keywordAudit": {
+          "smith": "smith"
+        }
       },
       {
         "slot": 5,
@@ -1655,7 +1803,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -1668,7 +1817,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -1681,7 +1831,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -1694,7 +1845,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -1707,7 +1859,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -1720,7 +1873,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       }
     ]
   },
@@ -1744,7 +1898,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-036"
+        "imprint": "imprint-036",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 1,
@@ -1756,13 +1913,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 6,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-036"
+        "imprint": "imprint-036",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 2,
@@ -1780,7 +1940,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-036"
+        "imprint": "imprint-036",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 3,
@@ -1798,7 +1961,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-013"
+        "imprint": "imprint-013",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 4,
@@ -1807,11 +1973,12 @@
         "sourceKeywords": [],
         "decision": "shared",
         "face": {
-          "kind": "boost",
-          "pips": 2
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-013"
+        "sourceKind": "stun",
+        "imprint": "imprint-013",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -1851,7 +2018,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-038"
+        "imprint": "imprint-038",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -1871,7 +2039,8 @@
           "pips": 3
         },
         "sourceKind": "hit",
-        "imprint": "imprint-038"
+        "imprint": "imprint-038",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -1885,11 +2054,14 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "fresh"
+            "descend"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-038"
+        "imprint": "imprint-038",
+        "keywordAudit": {
+          "descend": "descend"
+        }
       }
     ]
   },
@@ -1907,13 +2079,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "follow"
+            "focus"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-039"
+        "imprint": "imprint-039",
+        "keywordAudit": {
+          "focus": "focus"
+        }
       },
       {
         "slot": 1,
@@ -1928,12 +2103,16 @@
           "kind": "hit",
           "pips": 3,
           "tags": [
-            "cleave",
-            "follow"
+            "chain",
+            "cleave"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-039"
+        "imprint": "imprint-039",
+        "keywordAudit": {
+          "chain": "chain",
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 2,
@@ -1946,7 +2125,8 @@
           "pips": 5
         },
         "sourceKind": "block",
-        "imprint": "imprint-039"
+        "imprint": "imprint-039",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -1956,10 +2136,11 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 4
+          "pips": 5
         },
         "sourceKind": "block",
-        "imprint": "imprint-040"
+        "imprint": "imprint-040",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -1974,12 +2155,16 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "cleave",
-            "follow"
+            "chain",
+            "cleave"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-040"
+        "imprint": "imprint-040",
+        "keywordAudit": {
+          "chain": "chain",
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 5,
@@ -2004,13 +2189,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "fresh"
+            "defy"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-041"
+        "imprint": "imprint-041",
+        "keywordAudit": {
+          "defy": "defy"
+        }
       },
       {
         "slot": 1,
@@ -2024,11 +2212,14 @@
           "kind": "block",
           "pips": 6,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-041"
+        "imprint": "imprint-041",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 2,
@@ -2040,13 +2231,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
-            "fresh"
+            "era"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-041"
+        "imprint": "imprint-041",
+        "keywordAudit": {
+          "era": "era"
+        }
       },
       {
         "slot": 3,
@@ -2058,13 +2252,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
-            "fresh"
+            "era"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-042"
+        "imprint": "imprint-042",
+        "keywordAudit": {
+          "era": "era"
+        }
       },
       {
         "slot": 4,
@@ -2076,13 +2273,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 1,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-042"
+        "imprint": "imprint-042",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 5,
@@ -2109,11 +2309,14 @@
           "kind": "hit",
           "pips": 8,
           "tags": [
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-043"
+        "imprint": "imprint-043",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 1,
@@ -2126,7 +2329,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-043"
+        "imprint": "imprint-043",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -2153,7 +2357,8 @@
           "pips": 3
         },
         "sourceKind": "hit",
-        "imprint": "imprint-043"
+        "imprint": "imprint-043",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -2182,7 +2387,8 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-044"
+        "imprint": "imprint-044",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -2194,13 +2400,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "mark"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-044"
+        "imprint": "imprint-044",
+        "keywordAudit": {
+          "vulnerable": "mark"
+        }
       },
       {
         "slot": 2,
@@ -2247,14 +2456,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
-            "pierce",
-            "poison"
+            "poison",
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-045"
+        "imprint": "imprint-045",
+        "keywordAudit": {
+          "poison": "poison",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 1,
@@ -2266,13 +2479,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
             "finish"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-045"
+        "imprint": "imprint-045",
+        "keywordAudit": {
+          "cruel": "finish"
+        }
       },
       {
         "slot": 2,
@@ -2290,7 +2506,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-045"
+        "imprint": "imprint-045",
+        "keywordAudit": {
+          "cruel": "finish"
+        }
       },
       {
         "slot": 3,
@@ -2308,7 +2527,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-046"
+        "imprint": "imprint-046",
+        "keywordAudit": {
+          "cruel": "finish"
+        }
       },
       {
         "slot": 4,
@@ -2321,7 +2543,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-046"
+        "imprint": "imprint-046",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -2351,10 +2574,11 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 7
+          "pips": 6
         },
         "sourceKind": "block",
-        "imprint": "imprint-047"
+        "imprint": "imprint-047",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -2364,10 +2588,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-047"
+        "imprint": "imprint-047",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -2377,10 +2602,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-047"
+        "imprint": "imprint-047",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -2393,7 +2619,8 @@
           "pips": 2
         },
         "sourceKind": "hit",
-        "imprint": "imprint-048"
+        "imprint": "imprint-048",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -2406,7 +2633,8 @@
           "pips": 1
         },
         "sourceKind": "hit",
-        "imprint": "imprint-048"
+        "imprint": "imprint-048",
+        "keywordAudit": {}
       }
     ]
   },
@@ -2421,97 +2649,7 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
-        "face": {
-          "kind": "hit",
-          "pips": 7,
-          "tags": [
-            "cantrip"
-          ]
-        },
-        "sourceKind": "hit",
-        "imprint": "imprint-049"
-      },
-      {
-        "slot": 1,
-        "position": "middle",
-        "sourcePips": 1,
-        "sourceKeywords": [
-          "cantrip"
-        ],
-        "decision": "adapted",
-        "face": {
-          "kind": "hit",
-          "pips": 5,
-          "tags": [
-            "cantrip"
-          ]
-        },
-        "sourceKind": "hit",
-        "imprint": "imprint-049"
-      },
-      {
-        "slot": 2,
-        "position": "top",
-        "sourcePips": 1,
-        "sourceKeywords": [
-          "cleave"
-        ],
-        "decision": "adapted",
-        "face": {
-          "kind": "hit",
-          "pips": 3,
-          "tags": [
-            "cleave"
-          ]
-        },
-        "sourceKind": "hit",
-        "imprint": "imprint-049"
-      },
-      {
-        "slot": 3,
-        "position": "bottom",
-        "sourcePips": 1,
-        "sourceKeywords": [
-          "cleave"
-        ],
-        "decision": "adapted",
-        "face": {
-          "kind": "hit",
-          "pips": 3,
-          "tags": [
-            "cleave"
-          ]
-        },
-        "sourceKind": "hit",
-        "imprint": "imprint-050"
-      },
-      {
-        "slot": 4,
-        "position": "right",
-        "sourcePips": 1,
-        "sourceKeywords": [
-          "cantrip"
-        ],
-        "decision": "adapted",
-        "face": {
-          "kind": "hit",
-          "pips": 2,
-          "tags": [
-            "cantrip"
-          ]
-        },
-        "sourceKind": "hit",
-        "imprint": "imprint-050"
-      },
-      {
-        "slot": 5,
-        "position": "rightmost",
-        "sourcePips": 1,
-        "sourceKeywords": [
-          "cantrip"
-        ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
           "pips": 1,
@@ -2520,7 +2658,97 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-050"
+        "retiredImprint": "imprint-049"
+      },
+      {
+        "slot": 1,
+        "position": "middle",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "decision": "pain",
+        "face": {
+          "kind": "hit",
+          "pips": 1,
+          "tags": [
+            "cantrip"
+          ]
+        },
+        "sourceKind": "hit",
+        "retiredImprint": "imprint-049"
+      },
+      {
+        "slot": 2,
+        "position": "top",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "decision": "pain",
+        "face": {
+          "kind": "hit",
+          "pips": 1,
+          "tags": [
+            "cleave"
+          ]
+        },
+        "sourceKind": "hit",
+        "retiredImprint": "imprint-049"
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cleave"
+        ],
+        "decision": "pain",
+        "face": {
+          "kind": "hit",
+          "pips": 1,
+          "tags": [
+            "cleave"
+          ]
+        },
+        "sourceKind": "hit",
+        "retiredImprint": "imprint-050"
+      },
+      {
+        "slot": 4,
+        "position": "right",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "decision": "pain",
+        "face": {
+          "kind": "hit",
+          "pips": 1,
+          "tags": [
+            "cantrip"
+          ]
+        },
+        "sourceKind": "hit",
+        "retiredImprint": "imprint-050"
+      },
+      {
+        "slot": 5,
+        "position": "rightmost",
+        "sourcePips": 1,
+        "sourceKeywords": [
+          "cantrip"
+        ],
+        "decision": "pain",
+        "face": {
+          "kind": "hit",
+          "pips": 1,
+          "tags": [
+            "cantrip"
+          ]
+        },
+        "sourceKind": "hit",
+        "retiredImprint": "imprint-050"
       }
     ]
   },
@@ -2536,10 +2764,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9
+          "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-051"
+        "imprint": "imprint-051",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -2552,7 +2781,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-051"
+        "imprint": "imprint-051",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -2562,10 +2792,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-051"
+        "imprint": "imprint-051",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -2585,7 +2816,8 @@
           "pips": 2
         },
         "sourceKind": "block",
-        "imprint": "imprint-052"
+        "imprint": "imprint-052",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -2598,7 +2830,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-052"
+        "imprint": "imprint-052",
+        "keywordAudit": {}
       }
     ]
   },
@@ -2617,7 +2850,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-053"
+        "imprint": "imprint-053",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -2630,7 +2864,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-053"
+        "imprint": "imprint-053",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -2657,7 +2892,8 @@
           "pips": 3
         },
         "sourceKind": "hit",
-        "imprint": "imprint-053"
+        "imprint": "imprint-053",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -2683,14 +2919,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 6,
           "tags": [
             "opening",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-054"
+        "imprint": "imprint-054",
+        "keywordAudit": {
+          "engage": "opening",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 1,
@@ -2703,14 +2943,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "cleave",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-054"
+        "imprint": "imprint-054",
+        "keywordAudit": {
+          "cleave": "cleave",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 2,
@@ -2726,11 +2970,15 @@
           "pips": 2,
           "tags": [
             "cleave",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-054"
+        "imprint": "imprint-054",
+        "keywordAudit": {
+          "cleave": "cleave",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 3,
@@ -2746,11 +2994,15 @@
           "pips": 2,
           "tags": [
             "cleave",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-055"
+        "imprint": "imprint-055",
+        "keywordAudit": {
+          "cleave": "cleave",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 4,
@@ -2764,11 +3016,14 @@
           "kind": "hit",
           "pips": 2,
           "tags": [
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-055"
+        "imprint": "imprint-055",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 5,
@@ -2793,13 +3048,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
             "finish"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-056"
+        "imprint": "imprint-056",
+        "keywordAudit": {
+          "cruel": "finish"
+        }
       },
       {
         "slot": 1,
@@ -2811,13 +3069,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-056"
+        "imprint": "imprint-056",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -2835,7 +3096,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-056"
+        "imprint": "imprint-056",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 3,
@@ -2847,13 +3111,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-057"
+        "imprint": "imprint-057",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 4,
@@ -2871,7 +3138,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-057"
+        "imprint": "imprint-057",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 5,
@@ -2881,13 +3151,11 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "once"
-          ]
+          "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-057"
+        "imprint": "imprint-057",
+        "keywordAudit": {}
       }
     ]
   },
@@ -2904,15 +3172,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "kill",
+          "pips": 9,
           "tags": [
-            "charge",
-            "pierce"
+            "ranged"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-058"
+        "sourceKind": "kill",
+        "imprint": "imprint-058",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 1,
@@ -2922,13 +3192,11 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-058"
+        "imprint": "imprint-058",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -2940,13 +3208,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "mark"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-058"
+        "imprint": "imprint-058",
+        "keywordAudit": {
+          "vulnerable": "mark"
+        }
       },
       {
         "slot": 3,
@@ -2964,7 +3235,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-059"
+        "imprint": "imprint-059",
+        "keywordAudit": {
+          "vulnerable": "mark"
+        }
       },
       {
         "slot": 4,
@@ -2977,7 +3251,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-059"
+        "imprint": "imprint-059",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3002,13 +3277,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-060"
+        "imprint": "imprint-060",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 1,
@@ -3020,13 +3298,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-060"
+        "imprint": "imprint-060",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 2,
@@ -3038,13 +3319,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-060"
+        "imprint": "imprint-060",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 3,
@@ -3056,13 +3340,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-061"
+        "imprint": "imprint-061",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 4,
@@ -3075,7 +3362,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-061"
+        "imprint": "imprint-061",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3088,7 +3376,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-061"
+        "imprint": "imprint-061",
+        "keywordAudit": {}
       }
     ]
   },
@@ -3106,13 +3395,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
-            "echo"
+            "doubleUse"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-062"
+        "imprint": "imprint-062",
+        "keywordAudit": {
+          "doubleuse": "doubleUse"
+        }
       },
       {
         "slot": 1,
@@ -3124,13 +3416,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-062"
+        "imprint": "imprint-062",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 2,
@@ -3144,11 +3439,14 @@
           "kind": "hit",
           "pips": 4,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-062"
+        "imprint": "imprint-062",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 3,
@@ -3162,11 +3460,14 @@
           "kind": "hit",
           "pips": 3,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-063"
+        "imprint": "imprint-063",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 4,
@@ -3179,7 +3480,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-063"
+        "imprint": "imprint-063",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3204,13 +3506,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 4,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-064"
+        "imprint": "imprint-064",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 1,
@@ -3222,13 +3527,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 3,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-064"
+        "imprint": "imprint-064",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -3246,7 +3554,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-064"
+        "imprint": "imprint-064",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 3,
@@ -3255,16 +3566,16 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-065"
+        "retiredImprint": "imprint-065"
       },
       {
         "slot": 4,
@@ -3273,16 +3584,16 @@
         "sourceKeywords": [
           "cantrip"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-065"
+        "retiredImprint": "imprint-065"
       },
       {
         "slot": 5,
@@ -3308,7 +3619,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -3321,7 +3633,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -3334,7 +3647,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-001"
+        "imprint": "imprint-001",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -3347,7 +3661,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-067"
+        "imprint": "imprint-067",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -3360,7 +3675,8 @@
           "pips": 3
         },
         "sourceKind": "hit",
-        "imprint": "imprint-067"
+        "imprint": "imprint-067",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3373,7 +3689,8 @@
           "pips": 1
         },
         "sourceKind": "hit",
-        "imprint": "imprint-067"
+        "imprint": "imprint-067",
+        "keywordAudit": {}
       }
     ]
   },
@@ -3391,13 +3708,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
             "finish"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-068"
+        "imprint": "imprint-068",
+        "keywordAudit": {
+          "cruel": "finish"
+        }
       },
       {
         "slot": 1,
@@ -3409,13 +3729,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-068"
+        "imprint": "imprint-068",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 2,
@@ -3431,11 +3754,15 @@
           "pips": 3,
           "tags": [
             "opening",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-068"
+        "imprint": "imprint-068",
+        "keywordAudit": {
+          "engage": "opening",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 3,
@@ -3451,11 +3778,15 @@
           "pips": 2,
           "tags": [
             "opening",
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-069"
+        "imprint": "imprint-069",
+        "keywordAudit": {
+          "engage": "opening",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 4,
@@ -3468,7 +3799,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-069"
+        "imprint": "imprint-069",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3550,13 +3882,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-071"
+        "imprint": "imprint-071",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 4,
@@ -3566,10 +3901,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "hit",
-        "imprint": "imprint-071"
+        "imprint": "imprint-071",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3579,13 +3915,11 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "once"
-          ]
+          "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-071"
+        "imprint": "imprint-071",
+        "keywordAudit": {}
       }
     ]
   },
@@ -3603,13 +3937,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 6,
           "tags": [
             "full"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-072"
+        "imprint": "imprint-072",
+        "keywordAudit": {
+          "pristine": "full"
+        }
       },
       {
         "slot": 1,
@@ -3625,7 +3962,8 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-072"
+        "imprint": "imprint-072",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -3639,11 +3977,14 @@
           "kind": "hit",
           "pips": 3,
           "tags": [
-            "echo"
+            "doubleUse"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-072"
+        "imprint": "imprint-072",
+        "keywordAudit": {
+          "doubleuse": "doubleUse"
+        }
       },
       {
         "slot": 3,
@@ -3655,13 +3996,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
-            "echo"
+            "doubleUse"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-073"
+        "imprint": "imprint-073",
+        "keywordAudit": {
+          "doubleuse": "doubleUse"
+        }
       },
       {
         "slot": 4,
@@ -3674,7 +4018,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-073"
+        "imprint": "imprint-073",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -3698,15 +4043,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "kill",
+          "pips": 9,
           "tags": [
-            "charge",
-            "pierce"
+            "ranged"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-074"
+        "sourceKind": "kill",
+        "imprint": "imprint-074",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 1,
@@ -3718,13 +4065,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 6,
           "tags": [
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-074"
+        "imprint": "imprint-074",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 2,
@@ -3738,11 +4088,14 @@
           "kind": "hit",
           "pips": 5,
           "tags": [
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-074"
+        "imprint": "imprint-074",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 3,
@@ -3756,11 +4109,14 @@
           "kind": "hit",
           "pips": 4,
           "tags": [
-            "pierce"
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-075"
+        "imprint": "imprint-075",
+        "keywordAudit": {
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 4,
@@ -3775,12 +4131,16 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "follow",
-            "pierce"
+            "copycat",
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-075"
+        "imprint": "imprint-075",
+        "keywordAudit": {
+          "copycat": "copycat",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 5,
@@ -3806,13 +4166,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 3,
           "tags": [
+            "plague",
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-076"
+        "imprint": "imprint-076",
+        "keywordAudit": {
+          "plague": "plague",
+          "poison": "poison"
+        }
       },
       {
         "slot": 1,
@@ -3836,12 +4201,16 @@
           "kind": "hit",
           "pips": 2,
           "tags": [
-            "pierce",
-            "poison"
+            "poison",
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-076"
+        "imprint": "imprint-076",
+        "keywordAudit": {
+          "poison": "poison",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 3,
@@ -3856,12 +4225,16 @@
           "kind": "hit",
           "pips": 2,
           "tags": [
-            "pierce",
-            "poison"
+            "poison",
+            "ranged"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-076"
+        "imprint": "imprint-076",
+        "keywordAudit": {
+          "poison": "poison",
+          "ranged": "ranged"
+        }
       },
       {
         "slot": 4,
@@ -3945,13 +4318,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-078"
+        "imprint": "imprint-078",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 4,
@@ -3963,13 +4339,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "cleave"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-078"
+        "imprint": "imprint-078",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 5,
@@ -3987,7 +4366,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-078"
+        "imprint": "imprint-078",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       }
     ]
   },
@@ -4003,10 +4385,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-079"
+        "imprint": "imprint-079",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -4016,10 +4399,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7
+          "pips": 6
         },
         "sourceKind": "hit",
-        "imprint": "imprint-079"
+        "imprint": "imprint-079",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -4029,10 +4413,11 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6
+          "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-079"
+        "imprint": "imprint-079",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -4045,7 +4430,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -4058,7 +4444,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -4086,11 +4473,16 @@
           "kind": "hit",
           "pips": 9,
           "tags": [
+            "inflictPain",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-081"
+        "imprint": "imprint-081",
+        "keywordAudit": {
+          "inflictpain": "inflictPain",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -4102,13 +4494,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 2,
           "tags": [
-            "echo"
+            "quadUse"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-081"
+        "imprint": "imprint-081",
+        "keywordAudit": {
+          "quaduse": "quadUse"
+        }
       },
       {
         "slot": 2,
@@ -4122,11 +4517,14 @@
           "kind": "hit",
           "pips": 5,
           "tags": [
-            "fresh"
+            "shifter"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-081"
+        "imprint": "imprint-081",
+        "keywordAudit": {
+          "shifter": "shifter"
+        }
       },
       {
         "slot": 3,
@@ -4140,11 +4538,14 @@
           "kind": "hit",
           "pips": 4,
           "tags": [
-            "fresh"
+            "shifter"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-082"
+        "imprint": "imprint-082",
+        "keywordAudit": {
+          "shifter": "shifter"
+        }
       },
       {
         "slot": 4,
@@ -4158,11 +4559,14 @@
           "kind": "hit",
           "pips": 1,
           "tags": [
-            "echo"
+            "quadUse"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-082"
+        "imprint": "imprint-082",
+        "keywordAudit": {
+          "quaduse": "quadUse"
+        }
       },
       {
         "slot": 5,
@@ -4188,7 +4592,8 @@
           "pips": 8
         },
         "sourceKind": "block",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -4201,7 +4606,8 @@
           "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -4214,7 +4620,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -4227,7 +4634,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -4240,7 +4648,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-007"
+        "imprint": "imprint-007",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -4265,13 +4674,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 6,
           "tags": [
             "full"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-085"
+        "imprint": "imprint-085",
+        "keywordAudit": {
+          "pristine": "full"
+        }
       },
       {
         "slot": 1,
@@ -4289,7 +4701,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-085"
+        "imprint": "imprint-085",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 2,
@@ -4302,7 +4717,8 @@
           "pips": 5
         },
         "sourceKind": "block",
-        "imprint": "imprint-085"
+        "imprint": "imprint-085",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -4315,7 +4731,8 @@
           "pips": 4
         },
         "sourceKind": "block",
-        "imprint": "imprint-086"
+        "imprint": "imprint-086",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -4347,13 +4764,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "follow"
+            "focus"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-087"
+        "imprint": "imprint-087",
+        "keywordAudit": {
+          "focus": "focus"
+        }
       },
       {
         "slot": 1,
@@ -4365,49 +4785,58 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 5,
           "tags": [
-            "follow"
+            "focus"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-087"
+        "imprint": "imprint-087",
+        "keywordAudit": {
+          "focus": "focus"
+        }
       },
       {
         "slot": 2,
         "position": "top",
-        "sourcePips": null,
+        "sourcePips": 2,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
-          "pips": 1,
+          "kind": "taunt",
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-087"
+        "sourceKind": "taunt",
+        "imprint": "imprint-087",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
         "position": "bottom",
-        "sourcePips": null,
+        "sourcePips": 2,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
-          "pips": 1,
+          "kind": "taunt",
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-088"
+        "sourceKind": "taunt",
+        "imprint": "imprint-088",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -4417,10 +4846,11 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3
+          "pips": 2
         },
         "sourceKind": "block",
-        "imprint": "imprint-088"
+        "imprint": "imprint-088",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -4433,7 +4863,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-088"
+        "imprint": "imprint-088",
+        "keywordAudit": {}
       }
     ]
   },
@@ -4451,13 +4882,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "follow"
+            "copycat"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-089"
+        "imprint": "imprint-089",
+        "keywordAudit": {
+          "copycat": "copycat"
+        }
       },
       {
         "slot": 1,
@@ -4469,13 +4903,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 6,
+          "pips": 4,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-089"
+        "imprint": "imprint-089",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 2,
@@ -4493,7 +4930,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-089"
+        "imprint": "imprint-089",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 3,
@@ -4518,7 +4958,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-090"
+        "imprint": "imprint-090",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 5,
@@ -4536,7 +4979,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-090"
+        "imprint": "imprint-090",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       }
     ]
   },
@@ -4551,14 +4997,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "kind": "undying",
+          "pips": 1
         },
-        "sourceKind": "dodge",
-        "imprint": "imprint-091"
+        "sourceKind": "undying",
+        "imprint": "imprint-091",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -4570,13 +5014,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 5,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-091"
+        "imprint": "imprint-091",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 2,
@@ -4585,14 +5032,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "charge"
-          ]
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-091"
+        "sourceKind": "stun",
+        "imprint": "imprint-091",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -4601,11 +5046,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-092"
+        "sourceKind": "stun",
+        "imprint": "imprint-092",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -4617,13 +5063,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-092"
+        "imprint": "imprint-092",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 5,
@@ -4648,13 +5097,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 7,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-093"
+        "imprint": "imprint-093",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 1,
@@ -4666,13 +5118,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 6,
+          "pips": 5,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-093"
+        "imprint": "imprint-093",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 2,
@@ -4690,7 +5145,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-093"
+        "imprint": "imprint-093",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 3,
@@ -4708,7 +5166,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-094"
+        "imprint": "imprint-094",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       },
       {
         "slot": 4,
@@ -4746,7 +5207,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-095"
+        "imprint": "imprint-095",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 1,
@@ -4759,7 +5223,8 @@
           "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-095"
+        "imprint": "imprint-095",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -4777,7 +5242,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-095"
+        "imprint": "imprint-095",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 3,
@@ -4795,7 +5263,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-096"
+        "imprint": "imprint-096",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 4,
@@ -4809,11 +5280,14 @@
           "kind": "block",
           "pips": 1,
           "tags": [
-            "fresh"
+            "smith"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-096"
+        "imprint": "imprint-096",
+        "keywordAudit": {
+          "smith": "smith"
+        }
       },
       {
         "slot": 5,
@@ -4827,11 +5301,14 @@
           "kind": "block",
           "pips": 1,
           "tags": [
-            "fresh"
+            "smith"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-096"
+        "imprint": "imprint-096",
+        "keywordAudit": {
+          "smith": "smith"
+        }
       }
     ]
   },
@@ -4849,13 +5326,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 7,
+          "pips": 5,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-097"
+        "imprint": "imprint-097",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 1,
@@ -4873,7 +5353,10 @@
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-097"
+        "imprint": "imprint-097",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -4883,13 +5366,14 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "group"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-097"
+        "imprint": "imprint-097",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -4905,7 +5389,8 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-098"
+        "imprint": "imprint-098",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -4917,13 +5402,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-098"
+        "imprint": "imprint-098",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 5,
@@ -4961,7 +5449,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-099"
+        "imprint": "imprint-099",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 2,
@@ -4979,7 +5470,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-099"
+        "imprint": "imprint-099",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -4997,7 +5491,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-099"
+        "imprint": "imprint-099",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -5035,7 +5532,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-100"
+        "imprint": "imprint-100",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 1,
@@ -5053,7 +5553,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-100"
+        "imprint": "imprint-100",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 2,
@@ -5071,7 +5574,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-100"
+        "imprint": "imprint-100",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 3,
@@ -5089,7 +5595,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-101"
+        "imprint": "imprint-101",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 4,
@@ -5119,13 +5628,11 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "refresh",
-        "imprint": "imprint-102"
+        "imprint": "imprint-102",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -5134,14 +5641,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "kind": "undying",
+          "pips": 1
         },
-        "sourceKind": "dodge",
-        "imprint": "imprint-102"
+        "sourceKind": "undying",
+        "imprint": "imprint-102",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -5152,15 +5657,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
-            "charge",
             "selfBlock"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-102"
+        "sourceKind": "grant",
+        "imprint": "imprint-102",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
@@ -5171,14 +5678,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 2,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-103"
+        "sourceKind": "grant",
+        "imprint": "imprint-103",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -5187,11 +5697,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 2
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-103"
+        "sourceKind": "stun",
+        "imprint": "imprint-103",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -5200,11 +5711,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
+          "kind": "stun",
           "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-103"
+        "sourceKind": "stun",
+        "imprint": "imprint-103",
+        "keywordAudit": {}
       }
     ]
   },
@@ -5222,13 +5734,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 9,
+          "pips": 8,
           "tags": [
             "cleanse"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-104"
+        "imprint": "imprint-104",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 1,
@@ -5240,49 +5755,58 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 6,
+          "pips": 4,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-104"
+        "imprint": "imprint-104",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 2,
         "position": "top",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
-          "pips": 1,
+          "kind": "taunt",
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-104"
+        "sourceKind": "taunt",
+        "imprint": "imprint-104",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
         "position": "bottom",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
-          "pips": 1,
+          "kind": "taunt",
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-105"
+        "sourceKind": "taunt",
+        "imprint": "imprint-105",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
@@ -5294,13 +5818,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-105"
+        "imprint": "imprint-105",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 5,
@@ -5326,7 +5853,8 @@
           "pips": 8
         },
         "sourceKind": "block",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -5339,7 +5867,8 @@
           "pips": 7
         },
         "sourceKind": "block",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -5352,7 +5881,8 @@
           "pips": 5
         },
         "sourceKind": "hit",
-        "imprint": "imprint-083"
+        "imprint": "imprint-083",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -5365,7 +5895,8 @@
           "pips": 4
         },
         "sourceKind": "hit",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -5378,7 +5909,8 @@
           "pips": 3
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -5391,7 +5923,8 @@
           "pips": 1
         },
         "sourceKind": "block",
-        "imprint": "imprint-002"
+        "imprint": "imprint-002",
+        "keywordAudit": {}
       }
     ]
   },
@@ -5409,13 +5942,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 5,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-108"
+        "imprint": "imprint-108",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 1,
@@ -5427,13 +5963,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 6,
+          "pips": 4,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-108"
+        "imprint": "imprint-108",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 2,
@@ -5445,13 +5984,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "armored"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-108"
+        "imprint": "imprint-108",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 3,
@@ -5469,7 +6011,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-109"
+        "imprint": "imprint-109",
+        "keywordAudit": {
+          "steel": "armored"
+        }
       },
       {
         "slot": 4,
@@ -5510,7 +6055,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-110"
+        "imprint": "imprint-110",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 1,
@@ -5528,7 +6076,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-110"
+        "imprint": "imprint-110",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 2,
@@ -5560,7 +6111,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-110"
+        "imprint": "imprint-110",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 5,
@@ -5578,7 +6132,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-111"
+        "imprint": "imprint-111",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       }
     ]
   },
@@ -5596,13 +6153,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 7,
           "tags": [
-            "follow"
+            "inspired"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-112"
+        "imprint": "imprint-112",
+        "keywordAudit": {
+          "inspired": "inspired"
+        }
       },
       {
         "slot": 1,
@@ -5616,11 +6176,14 @@
           "kind": "block",
           "pips": 4,
           "tags": [
-            "echo"
+            "duplicate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-112"
+        "imprint": "imprint-112",
+        "keywordAudit": {
+          "duplicate": "duplicate"
+        }
       },
       {
         "slot": 2,
@@ -5672,7 +6235,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-113"
+        "imprint": "imprint-113",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 1,
@@ -5690,7 +6256,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-113"
+        "imprint": "imprint-113",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 2,
@@ -5708,7 +6277,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-113"
+        "imprint": "imprint-113",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 3,
@@ -5726,7 +6298,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-114"
+        "imprint": "imprint-114",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 4,
@@ -5740,11 +6315,14 @@
           "kind": "block",
           "pips": 1,
           "tags": [
-            "echo"
+            "doubleUse"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-114"
+        "imprint": "imprint-114",
+        "keywordAudit": {
+          "doubleuse": "doubleUse"
+        }
       },
       {
         "slot": 5,
@@ -5762,7 +6340,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-114"
+        "imprint": "imprint-114",
+        "keywordAudit": {
+          "exert": "exert"
+        }
       }
     ]
   },
@@ -5786,7 +6367,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-115"
+        "imprint": "imprint-115",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 1,
@@ -5802,29 +6386,12 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-115"
+        "imprint": "imprint-115",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
         "position": "top",
-        "sourcePips": 2,
-        "sourceKeywords": [
-          "charged"
-        ],
-        "decision": "adapted",
-        "face": {
-          "kind": "block",
-          "pips": 4,
-          "tags": [
-            "charged"
-          ]
-        },
-        "sourceKind": "block",
-        "imprint": "imprint-115"
-      },
-      {
-        "slot": 3,
-        "position": "bottom",
         "sourcePips": 2,
         "sourceKeywords": [
           "charged"
@@ -5838,7 +6405,31 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-116"
+        "imprint": "imprint-115",
+        "keywordAudit": {
+          "charged": "charged"
+        }
+      },
+      {
+        "slot": 3,
+        "position": "bottom",
+        "sourcePips": 2,
+        "sourceKeywords": [
+          "charged"
+        ],
+        "decision": "adapted",
+        "face": {
+          "kind": "block",
+          "pips": 4,
+          "tags": [
+            "charged"
+          ]
+        },
+        "sourceKind": "block",
+        "imprint": "imprint-116",
+        "keywordAudit": {
+          "charged": "charged"
+        }
       },
       {
         "slot": 4,
@@ -5850,13 +6441,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-116"
+        "imprint": "imprint-116",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 5,
@@ -5887,7 +6481,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-117"
+        "imprint": "imprint-117",
+        "keywordAudit": {
+          "deathwish": "wounded"
+        }
       },
       {
         "slot": 1,
@@ -5899,13 +6496,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 7,
+          "pips": 6,
           "tags": [
             "onRescue"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-117"
+        "imprint": "imprint-117",
+        "keywordAudit": {
+          "rescue": "onRescue"
+        }
       },
       {
         "slot": 2,
@@ -5914,11 +6514,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "dodge",
+          "kind": "undying",
           "pips": 1
         },
-        "sourceKind": "dodge",
-        "imprint": "imprint-117"
+        "sourceKind": "undying",
+        "imprint": "imprint-117",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -5927,11 +6528,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "dodge",
+          "kind": "undying",
           "pips": 1
         },
-        "sourceKind": "dodge",
-        "imprint": "imprint-118"
+        "sourceKind": "undying",
+        "imprint": "imprint-118",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -5960,33 +6562,33 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "charge"
-          ]
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-119"
+        "sourceKind": "stun",
+        "imprint": "imprint-119",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
         "position": "middle",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
-          "pips": 1,
+          "kind": "taunt",
+          "pips": 5,
           "tags": [
-            "charge",
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-119"
+        "sourceKind": "taunt",
+        "imprint": "imprint-119",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 2,
@@ -5998,13 +6600,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 4,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-119"
+        "imprint": "imprint-119",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 3,
@@ -6016,49 +6621,58 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "selfBlock"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-120"
+        "imprint": "imprint-120",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 4,
         "position": "right",
-        "sourcePips": null,
+        "sourcePips": 2,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
+          "kind": "taunt",
           "pips": 1,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-120"
+        "sourceKind": "taunt",
+        "imprint": "imprint-120",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       },
       {
         "slot": 5,
         "position": "rightmost",
-        "sourcePips": null,
+        "sourcePips": 1,
         "sourceKeywords": [
           "selfshield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "redirect",
+          "kind": "taunt",
           "pips": 1,
           "tags": [
             "selfBlock"
           ]
         },
-        "sourceKind": "redirect",
-        "imprint": "imprint-120"
+        "sourceKind": "taunt",
+        "imprint": "imprint-120",
+        "keywordAudit": {
+          "selfshield": "selfBlock"
+        }
       }
     ]
   },
@@ -6074,13 +6688,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
-          "tags": [
-            "cantrip"
-          ]
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-121"
+        "imprint": "imprint-121",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -6090,10 +6702,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-121"
+        "imprint": "imprint-121",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -6137,10 +6750,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-122"
+        "imprint": "imprint-122",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -6204,10 +6818,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-123"
+        "imprint": "imprint-123",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -6238,7 +6853,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-123"
+        "imprint": "imprint-123",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -6251,7 +6867,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-123"
+        "imprint": "imprint-123",
+        "keywordAudit": {}
       }
     ]
   },
@@ -6306,7 +6923,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-124"
+        "imprint": "imprint-124",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -6331,14 +6949,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 6,
           "tags": [
-            "cantrip",
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-125"
+        "imprint": "imprint-125",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -6350,14 +6970,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 5,
           "tags": [
-            "cantrip",
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-125"
+        "imprint": "imprint-125",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -6393,7 +7015,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-125"
+        "imprint": "imprint-125",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 5,
@@ -6424,7 +7049,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-126"
+        "imprint": "imprint-126",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 1,
@@ -6442,7 +7070,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-126"
+        "imprint": "imprint-126",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 2,
@@ -6452,10 +7083,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-126"
+        "imprint": "imprint-126",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -6468,7 +7100,8 @@
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-127"
+        "imprint": "imprint-127",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -6500,10 +7133,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-128"
+        "imprint": "imprint-128",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -6513,10 +7147,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-128"
+        "imprint": "imprint-128",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -6547,14 +7182,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "once",
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-128"
+        "imprint": "imprint-128",
+        "keywordAudit": {
+          "poison": "poison",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 5,
@@ -6565,14 +7204,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 1,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
             "growth"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-129"
+        "sourceKind": "grant",
+        "imprint": "imprint-129",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       }
     ]
   },
@@ -6600,7 +7242,8 @@
           "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-130"
+        "imprint": "imprint-130",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -6704,13 +7347,11 @@
         "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 3,
-          "tags": [
-            "cantrip"
-          ]
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-121"
+        "imprint": "imprint-121",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -6720,10 +7361,11 @@
         "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-121"
+        "imprint": "imprint-121",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -6781,14 +7423,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
             "opening"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-132"
+        "sourceKind": "grant",
+        "imprint": "imprint-132",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 2,
@@ -6863,7 +7508,8 @@
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-133"
+        "imprint": "imprint-133",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -6873,10 +7519,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-133"
+        "imprint": "imprint-133",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -6908,13 +7555,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 5,
           "tags": [
             "weak"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-134"
+        "imprint": "imprint-134",
+        "keywordAudit": {
+          "weaken": "weak"
+        }
       },
       {
         "slot": 1,
@@ -6926,13 +7576,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 5,
+          "pips": 3,
           "tags": [
             "weak"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-134"
+        "imprint": "imprint-134",
+        "keywordAudit": {
+          "weaken": "weak"
+        }
       },
       {
         "slot": 2,
@@ -6988,12 +7641,16 @@
           "kind": "hit",
           "pips": 2,
           "tags": [
+            "everyone",
             "group",
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-135"
+        "imprint": "imprint-135",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 1,
@@ -7197,7 +7854,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-137"
+        "imprint": "imprint-137",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 3,
@@ -7215,7 +7875,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-137"
+        "imprint": "imprint-137",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 4,
@@ -7247,10 +7910,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-138"
+        "imprint": "imprint-138",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -7280,13 +7944,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 2,
           "tags": [
             "weak"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-138"
+        "imprint": "imprint-138",
+        "keywordAudit": {
+          "weaken": "weak"
+        }
       },
       {
         "slot": 4,
@@ -7337,10 +8004,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-139"
+        "imprint": "imprint-139",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -7353,7 +8021,8 @@
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-139"
+        "imprint": "imprint-139",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -7371,7 +8040,10 @@
           ]
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-139"
+        "imprint": "imprint-139",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 5,
@@ -7470,13 +8142,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-140"
+        "imprint": "imprint-140",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -7494,7 +8169,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-140"
+        "imprint": "imprint-140",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -7507,7 +8185,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-140"
+        "imprint": "imprint-140",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -7530,10 +8209,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-141"
+        "imprint": "imprint-141",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -7543,10 +8223,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-141"
+        "imprint": "imprint-141",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -7559,7 +8240,8 @@
           "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-141"
+        "imprint": "imprint-141",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -7572,7 +8254,8 @@
           "pips": 2
         },
         "sourceKind": "charge",
-        "imprint": "imprint-127"
+        "imprint": "imprint-127",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -7613,13 +8296,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 5,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-142"
+        "imprint": "imprint-142",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -7637,7 +8323,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-142"
+        "imprint": "imprint-142",
+        "keywordAudit": {
+          "pair": "pair"
+        }
       },
       {
         "slot": 3,
@@ -7655,7 +8344,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-142"
+        "imprint": "imprint-142",
+        "keywordAudit": {
+          "pair": "pair"
+        }
       },
       {
         "slot": 4,
@@ -7664,16 +8356,16 @@
         "sourceKeywords": [
           "mandatory"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "fresh"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-143"
+        "retiredImprint": "imprint-143"
       },
       {
         "slot": 5,
@@ -7807,13 +8499,11 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "refresh",
-        "imprint": "imprint-146"
+        "imprint": "imprint-146",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -7825,13 +8515,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 6,
+          "pips": 3,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-146"
+        "imprint": "imprint-146",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 2,
@@ -7863,7 +8556,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-146"
+        "imprint": "imprint-146",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 5,
@@ -7894,7 +8590,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-147"
+        "imprint": "imprint-147",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 1,
@@ -7912,7 +8611,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-147"
+        "imprint": "imprint-147",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 2,
@@ -7930,7 +8632,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-147"
+        "imprint": "imprint-147",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -7948,7 +8653,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-148"
+        "imprint": "imprint-148",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -7960,13 +8668,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-148"
+        "imprint": "imprint-148",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 5,
@@ -8090,14 +8801,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 8,
           "tags": [
             "finish",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-151"
+        "imprint": "imprint-151",
+        "keywordAudit": {
+          "cruel": "finish",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -8107,10 +8822,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-151"
+        "imprint": "imprint-151",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -8122,13 +8838,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-151"
+        "imprint": "imprint-151",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 3,
@@ -8140,13 +8859,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-152"
+        "imprint": "imprint-152",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 4,
@@ -8159,7 +8881,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-152"
+        "imprint": "imprint-152",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8182,10 +8905,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-153"
+        "imprint": "imprint-153",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -8195,10 +8919,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-153"
+        "imprint": "imprint-153",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -8222,10 +8947,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-153"
+        "imprint": "imprint-153",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8251,14 +8977,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 6,
           "tags": [
             "once",
             "weak"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-154"
+        "imprint": "imprint-154",
+        "keywordAudit": {
+          "singleuse": "once",
+          "weaken": "weak"
+        }
       },
       {
         "slot": 1,
@@ -8268,10 +8998,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-154"
+        "imprint": "imprint-154",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -8283,13 +9014,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-154"
+        "imprint": "imprint-154",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 3,
@@ -8301,13 +9035,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-155"
+        "imprint": "imprint-155",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 4,
@@ -8320,7 +9057,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-155"
+        "imprint": "imprint-155",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8333,7 +9071,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-155"
+        "imprint": "imprint-155",
+        "keywordAudit": {}
       }
     ]
   },
@@ -8349,13 +9088,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
-          "tags": [
-            "cantrip"
-          ]
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-156"
+        "imprint": "imprint-156",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -8369,12 +9106,14 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip",
-            "charge"
+            "cantrip"
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-156"
+        "imprint": "imprint-156",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -8392,7 +9131,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-156"
+        "imprint": "imprint-156",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -8404,13 +9146,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -8423,7 +9168,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8448,13 +9194,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 3,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-158"
+        "imprint": "imprint-158",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 1,
@@ -8464,10 +9213,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-158"
+        "imprint": "imprint-158",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -8487,7 +9237,11 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-158"
+        "imprint": "imprint-158",
+        "keywordAudit": {
+          "charged": "charged",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -8507,7 +9261,11 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-159"
+        "imprint": "imprint-159",
+        "keywordAudit": {
+          "charged": "charged",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -8520,7 +9278,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-159"
+        "imprint": "imprint-159",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8545,14 +9304,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 6,
           "tags": [
-            "decay",
-            "selfBlock"
+            "decay"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-160"
+        "imprint": "imprint-160",
+        "keywordAudit": {
+          "decay": "decay"
+        }
       },
       {
         "slot": 1,
@@ -8564,14 +9325,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 4,
           "tags": [
-            "decay",
-            "selfBlock"
+            "decay"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-160"
+        "imprint": "imprint-160",
+        "keywordAudit": {
+          "decay": "decay"
+        }
       },
       {
         "slot": 2,
@@ -8583,13 +9346,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 5,
+          "pips": 4,
           "tags": [
             "growth"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-160"
+        "imprint": "imprint-160",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 3,
@@ -8601,13 +9367,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "growth"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-161"
+        "imprint": "imprint-161",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 4,
@@ -8625,7 +9394,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-161"
+        "imprint": "imprint-161",
+        "keywordAudit": {
+          "decay": "decay"
+        }
       },
       {
         "slot": 5,
@@ -8650,13 +9422,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 4,
           "tags": [
             "growth"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-162"
+        "imprint": "imprint-162",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 1,
@@ -8669,14 +9444,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 7,
+          "pips": 4,
           "tags": [
             "once",
             "poison"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-162"
+        "imprint": "imprint-162",
+        "keywordAudit": {
+          "poison": "poison",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -8694,7 +9473,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-162"
+        "imprint": "imprint-162",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -8706,13 +9488,16 @@
         "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -8725,7 +9510,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -8855,7 +9641,11 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-165"
+        "imprint": "imprint-165",
+        "keywordAudit": {
+          "charged": "charged",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -8873,7 +9663,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-165"
+        "imprint": "imprint-165",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -8891,7 +9684,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-165"
+        "imprint": "imprint-165",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -8911,7 +9707,11 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-166"
+        "imprint": "imprint-166",
+        "keywordAudit": {
+          "poison": "poison",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 5,
@@ -8936,13 +9736,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
-          "tags": [
-            "cantrip"
-          ]
+          "pips": 5
         },
         "sourceKind": "charge",
-        "imprint": "imprint-167"
+        "imprint": "imprint-167",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -8952,10 +9750,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3
+          "pips": 4
         },
         "sourceKind": "charge",
-        "imprint": "imprint-167"
+        "imprint": "imprint-167",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -8973,7 +9772,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-167"
+        "imprint": "imprint-167",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -8985,13 +9787,16 @@
         "decision": "shared",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 3,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 4,
@@ -9004,7 +9809,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-157"
+        "imprint": "imprint-157",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -9035,7 +9841,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-168"
+        "imprint": "imprint-168",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 1,
@@ -9049,12 +9858,14 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip",
-            "charge"
+            "cantrip"
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-168"
+        "imprint": "imprint-168",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -9066,13 +9877,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-168"
+        "imprint": "imprint-168",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 3,
@@ -9084,13 +9898,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2,
+          "pips": 1,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-169"
+        "imprint": "imprint-169",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 4,
@@ -9120,13 +9937,11 @@
         "decision": "adapted",
         "face": {
           "kind": "refresh",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "refresh",
-        "imprint": "imprint-170"
+        "imprint": "imprint-170",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -9140,12 +9955,14 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip",
-            "charge"
+            "cantrip"
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-170"
+        "imprint": "imprint-170",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -9163,7 +9980,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-170"
+        "imprint": "imprint-170",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 3,
@@ -9175,13 +9995,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 1,
+          "pips": 2,
           "tags": [
             "growth"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-171"
+        "imprint": "imprint-171",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 4,
@@ -9194,7 +10017,8 @@
           "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-171"
+        "imprint": "imprint-171",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -9303,13 +10127,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 4,
           "tags": [
-            "pair"
+            "trio"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-173"
+        "imprint": "imprint-173",
+        "keywordAudit": {
+          "trio": "trio"
+        }
       },
       {
         "slot": 1,
@@ -9327,7 +10154,10 @@
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-173"
+        "imprint": "imprint-173",
+        "keywordAudit": {
+          "pair": "pair"
+        }
       },
       {
         "slot": 2,
@@ -9340,7 +10170,8 @@
           "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-173"
+        "imprint": "imprint-173",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -9350,10 +10181,11 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 2
+          "pips": 3
         },
         "sourceKind": "charge",
-        "imprint": "imprint-174"
+        "imprint": "imprint-174",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -9366,7 +10198,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-174"
+        "imprint": "imprint-174",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -9443,14 +10276,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "once",
             "weak"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-176"
+        "imprint": "imprint-176",
+        "keywordAudit": {
+          "singleuse": "once",
+          "weaken": "weak"
+        }
       },
       {
         "slot": 4,
@@ -9463,7 +10300,8 @@
           "pips": 1
         },
         "sourceKind": "charge",
-        "imprint": "imprint-176"
+        "imprint": "imprint-176",
+        "keywordAudit": {}
       },
       {
         "slot": 5,
@@ -9489,13 +10327,18 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 9,
+          "pips": 5,
           "tags": [
-            "once"
+            "once",
+            "permaBoost"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-177"
+        "imprint": "imprint-177",
+        "keywordAudit": {
+          "permaboost": "permaBoost",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -9507,13 +10350,16 @@
         "decision": "adapted",
         "face": {
           "kind": "charge",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "charge",
-        "imprint": "imprint-177"
+        "imprint": "imprint-177",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -9525,13 +10371,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "charge"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-177"
+        "imprint": "imprint-177",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 3,
@@ -9549,7 +10398,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-178"
+        "imprint": "imprint-178",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 4,
@@ -9567,7 +10419,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-178"
+        "imprint": "imprint-178",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       },
       {
         "slot": 5,
@@ -9585,7 +10440,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-178"
+        "imprint": "imprint-178",
+        "keywordAudit": {
+          "managain": "charge"
+        }
       }
     ]
   },
@@ -9654,16 +10512,16 @@
         "sourceKeywords": [
           "mandatory"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 3,
           "tags": [
             "fresh"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-180"
+        "retiredImprint": "imprint-180"
       },
       {
         "slot": 4,
@@ -9672,16 +10530,16 @@
         "sourceKeywords": [
           "singleuse"
         ],
-        "decision": "adapted",
+        "decision": "pain",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-180"
+        "retiredImprint": "imprint-180"
       },
       {
         "slot": 5,
@@ -9709,11 +10567,16 @@
           "kind": "hit",
           "pips": 9,
           "tags": [
+            "inflictPain",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-181"
+        "imprint": "imprint-181",
+        "keywordAudit": {
+          "inflictpain": "inflictPain",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -9728,12 +10591,16 @@
           "kind": "hit",
           "pips": 6,
           "tags": [
-            "echo",
+            "copyPips",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-181"
+        "imprint": "imprint-181",
+        "keywordAudit": {
+          "echo": "copyPips",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -9760,14 +10627,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 1,
           "tags": [
-            "echo",
+            "copyPips",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-181"
+        "imprint": "imprint-181",
+        "keywordAudit": {
+          "echo": "copyPips",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 5,
@@ -9793,7 +10664,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-182"
+        "imprint": "imprint-182",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -9811,7 +10683,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-182"
+        "imprint": "imprint-182",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 2,
@@ -9843,7 +10718,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-182"
+        "imprint": "imprint-182",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 5,
@@ -9874,7 +10752,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-183"
+        "imprint": "imprint-183",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 1,
@@ -9901,7 +10782,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-183"
+        "imprint": "imprint-183",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 3,
@@ -9919,7 +10803,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-183"
+        "imprint": "imprint-183",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 4,
@@ -9930,14 +10817,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 1,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
             "growth"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-184"
+        "sourceKind": "grant",
+        "imprint": "imprint-184",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       },
       {
         "slot": 5,
@@ -10011,13 +10901,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 7,
           "tags": [
+            "fierce",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-185"
+        "imprint": "imprint-185",
+        "keywordAudit": {
+          "fierce": "fierce",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 1,
@@ -10030,13 +10925,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 9,
+          "pips": 6,
           "tags": [
+            "inflictExert",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-185"
+        "imprint": "imprint-185",
+        "keywordAudit": {
+          "inflictexert": "inflictExert",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -10054,7 +10954,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-185"
+        "imprint": "imprint-185",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -10098,16 +11001,19 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
-            "charge",
             "finish",
             "wounded"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-186"
+        "sourceKind": "grant",
+        "imprint": "imprint-186",
+        "keywordAudit": {
+          "cruel": "finish",
+          "deathwish": "wounded"
+        }
       },
       {
         "slot": 1,
@@ -10118,15 +11024,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
-            "charge",
             "poison"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-186"
+        "sourceKind": "grant",
+        "imprint": "imprint-186",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 2,
@@ -10148,14 +11056,19 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
-            "cleanse"
+            "cleanse",
+            "selfCleanse"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-186"
+        "sourceKind": "grant",
+        "imprint": "imprint-186",
+        "keywordAudit": {
+          "cleanse": "cleanse",
+          "selfcleanse": "selfCleanse"
+        }
       },
       {
         "slot": 4,
@@ -10166,14 +11079,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 1,
+          "kind": "grant",
+          "pips": 0,
           "tags": [
             "opening"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-187"
+        "sourceKind": "grant",
+        "imprint": "imprint-187",
+        "keywordAudit": {
+          "engage": "opening"
+        }
       },
       {
         "slot": 5,
@@ -10184,14 +11100,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
+          "kind": "grant",
           "pips": 0,
           "tags": [
             "growth"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-187"
+        "sourceKind": "grant",
+        "imprint": "imprint-187",
+        "keywordAudit": {
+          "growth": "growth"
+        }
       }
     ]
   },
@@ -10223,13 +11142,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-188"
+        "imprint": "imprint-188",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 3,
@@ -10241,13 +11163,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 4,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-188"
+        "imprint": "imprint-188",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 4,
@@ -10276,14 +11201,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "kind": "undying",
+          "pips": 1
         },
-        "sourceKind": "dodge",
-        "imprint": "imprint-189"
+        "sourceKind": "undying",
+        "imprint": "imprint-189",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -10295,13 +11218,16 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 8,
+          "pips": 9,
           "tags": [
             "heavy"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-189"
+        "imprint": "imprint-189",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 2,
@@ -10319,7 +11245,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-189"
+        "imprint": "imprint-189",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 3,
@@ -10337,7 +11266,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-190"
+        "imprint": "imprint-190",
+        "keywordAudit": {
+          "heavy": "heavy"
+        }
       },
       {
         "slot": 4,
@@ -10462,14 +11394,12 @@
         "sourceKeywords": [],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "charge"
-          ]
+          "kind": "stun",
+          "pips": 1
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-191"
+        "sourceKind": "stun",
+        "imprint": "imprint-191",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -10483,12 +11413,14 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip",
-            "charge"
+            "cantrip"
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-191"
+        "imprint": "imprint-191",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -10516,12 +11448,14 @@
           "kind": "reroll",
           "pips": 1,
           "tags": [
-            "cantrip",
-            "selfBlock"
+            "cantrip"
           ]
         },
         "sourceKind": "reroll",
-        "imprint": "imprint-191"
+        "imprint": "imprint-191",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 5,
@@ -10546,13 +11480,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 8,
+          "pips": 5,
           "tags": [
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-192"
+        "imprint": "imprint-192",
+        "keywordAudit": {
+          "repel": "retaliate"
+        }
       },
       {
         "slot": 1,
@@ -10570,7 +11507,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-192"
+        "imprint": "imprint-192",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 2,
@@ -10588,7 +11528,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-192"
+        "imprint": "imprint-192",
+        "keywordAudit": {
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,
@@ -10653,95 +11596,92 @@
       {
         "slot": 0,
         "position": "left",
-        "sourcePips": null,
+        "sourcePips": 2,
         "sourceKeywords": [
           "poison"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "charge",
-            "poison"
-          ]
+          "kind": "poison",
+          "pips": 3
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-194"
+        "sourceKind": "poison",
+        "imprint": "imprint-194",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 1,
         "position": "middle",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "damage"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "charge",
-            "fresh"
-          ]
+          "kind": "hit",
+          "pips": 8
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-194"
+        "sourceKind": "hit",
+        "imprint": "imprint-194",
+        "keywordAudit": {
+          "damage": "hit"
+        }
       },
       {
         "slot": 2,
         "position": "top",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "shield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 2,
-          "tags": [
-            "charge",
-            "fresh"
-          ]
+          "kind": "block",
+          "pips": 6
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-194"
+        "sourceKind": "block",
+        "imprint": "imprint-194",
+        "keywordAudit": {
+          "shield": "block"
+        }
       },
       {
         "slot": 3,
         "position": "bottom",
-        "sourcePips": null,
+        "sourcePips": 3,
         "sourceKeywords": [
           "shield"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
-          "tags": [
-            "fresh"
-          ]
+          "kind": "block",
+          "pips": 4
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-195"
+        "sourceKind": "block",
+        "imprint": "imprint-195",
+        "keywordAudit": {
+          "shield": "block"
+        }
       },
       {
         "slot": 4,
         "position": "right",
-        "sourcePips": null,
+        "sourcePips": 2,
         "sourceKeywords": [
           "cleanse"
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 1,
-          "tags": [
-            "cleanse"
-          ]
+          "kind": "cleanse",
+          "pips": 3
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-195"
+        "sourceKind": "cleanse",
+        "imprint": "imprint-195",
+        "keywordAudit": {
+          "cleanse": "cleanse"
+        }
       },
       {
         "slot": 5,
@@ -10765,15 +11705,17 @@
         ],
         "decision": "adapted",
         "face": {
-          "kind": "boost",
-          "pips": 3,
+          "kind": "blank",
+          "pips": 0,
           "tags": [
-            "charge",
-            "guardHigh"
+            "stasis"
           ]
         },
-        "sourceKind": "boost",
-        "imprint": "imprint-196"
+        "sourceKind": "blank",
+        "imprint": "imprint-196",
+        "keywordAudit": {
+          "stasis": "stasis"
+        }
       },
       {
         "slot": 1,
@@ -10783,13 +11725,11 @@
         "decision": "adapted",
         "face": {
           "kind": "dodge",
-          "pips": 1,
-          "tags": [
-            "charge"
-          ]
+          "pips": 1
         },
         "sourceKind": "dodge",
-        "imprint": "imprint-196"
+        "imprint": "imprint-196",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -10807,7 +11747,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-196"
+        "imprint": "imprint-196",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 3,
@@ -10825,7 +11768,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-197"
+        "imprint": "imprint-197",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 4,
@@ -10843,7 +11789,10 @@
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-197"
+        "imprint": "imprint-197",
+        "keywordAudit": {
+          "poison": "poison"
+        }
       },
       {
         "slot": 5,
@@ -10861,7 +11810,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-197"
+        "imprint": "imprint-197",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       }
     ]
   },
@@ -10885,7 +11837,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-198"
+        "imprint": "imprint-198",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 1,
@@ -10903,7 +11858,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-198"
+        "imprint": "imprint-198",
+        "keywordAudit": {
+          "cleave": "cleave"
+        }
       },
       {
         "slot": 2,
@@ -11028,7 +11986,8 @@
           "pips": 8
         },
         "sourceKind": "hit",
-        "imprint": "imprint-200"
+        "imprint": "imprint-200",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -11041,7 +12000,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-200"
+        "imprint": "imprint-200",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -11054,7 +12014,8 @@
           "pips": 5
         },
         "sourceKind": "block",
-        "imprint": "imprint-200"
+        "imprint": "imprint-200",
+        "keywordAudit": {}
       },
       {
         "slot": 3,
@@ -11067,7 +12028,8 @@
           "pips": 4
         },
         "sourceKind": "block",
-        "imprint": "imprint-086"
+        "imprint": "imprint-086",
+        "keywordAudit": {}
       },
       {
         "slot": 4,
@@ -11100,7 +12062,8 @@
           "pips": 9
         },
         "sourceKind": "hit",
-        "imprint": "imprint-201"
+        "imprint": "imprint-201",
+        "keywordAudit": {}
       },
       {
         "slot": 1,
@@ -11113,7 +12076,8 @@
           "pips": 7
         },
         "sourceKind": "hit",
-        "imprint": "imprint-201"
+        "imprint": "imprint-201",
+        "keywordAudit": {}
       },
       {
         "slot": 2,
@@ -11125,13 +12089,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-201"
+        "imprint": "imprint-201",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 3,
@@ -11143,13 +12110,16 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 3,
+          "pips": 2,
           "tags": [
             "cantrip"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-202"
+        "imprint": "imprint-202",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 4,
@@ -11183,15 +12153,20 @@
         "decision": "adapted",
         "face": {
           "kind": "block",
-          "pips": 7,
+          "pips": 4,
           "tags": [
-            "execute",
             "onRescue",
+            "rampage",
             "retaliate"
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-203"
+        "imprint": "imprint-203",
+        "keywordAudit": {
+          "rampage": "rampage",
+          "repel": "retaliate",
+          "rescue": "onRescue"
+        }
       },
       {
         "slot": 1,
@@ -11210,7 +12185,10 @@
           ]
         },
         "sourceKind": "block",
-        "imprint": "imprint-203"
+        "imprint": "imprint-203",
+        "keywordAudit": {
+          "cantrip": "cantrip"
+        }
       },
       {
         "slot": 2,
@@ -11223,13 +12201,18 @@
         "decision": "adapted",
         "face": {
           "kind": "hit",
-          "pips": 6,
+          "pips": 3,
           "tags": [
+            "inflictSingleUse",
             "once"
           ]
         },
         "sourceKind": "hit",
-        "imprint": "imprint-203"
+        "imprint": "imprint-203",
+        "keywordAudit": {
+          "inflictsingleuse": "inflictSingleUse",
+          "singleuse": "once"
+        }
       },
       {
         "slot": 3,

@@ -1,7 +1,12 @@
-export const kinds = ['hit', 'block', 'charge', 'mark', 'poison', 'weak', 'boost', 'refresh', 'cleanse', 'redirect', 'dodge', 'reroll', 'blank'] as const;
+export const kinds = ['hit', 'block', 'charge', 'mark', 'poison', 'weak', 'boost', 'refresh', 'cleanse', 'redirect', 'dodge', 'reroll', 'kill', 'stun', 'undying', 'taunt', 'grant', 'blank'] as const;
 export type Kind = typeof kinds[number];
 
-export const tags = ['cantrip', 'selfBlock', 'cleave', 'group', 'growth', 'decay', 'opening', 'finish', 'full', 'wounded', 'follow', 'pair', 'charged', 'armored', 'reckless', 'exert', 'once', 'echo', 'execute', 'poison', 'weak', 'mark', 'charge', 'cleanse', 'pierce', 'retaliate', 'channel', 'heavy', 'light', 'stagger', 'fresh', 'lock', 'guardHigh', 'spite', 'onRescue', 'dual'] as const;
+export const tags = ['cantrip', 'selfBlock', 'cleave', 'group', 'growth', 'decay', 'opening', 'finish', 'full', 'wounded', 'follow', 'pair', 'charged', 'armored', 'reckless', 'exert', 'once', 'echo', 'execute', 'poison', 'weak', 'mark', 'charge', 'cleanse', 'pierce', 'retaliate', 'channel', 'heavy', 'light', 'stagger', 'fresh', 'lock', 'guardHigh', 'spite', 'onRescue', 'dual',
+  'ranged', 'chain', 'inspired', 'focus', 'trio', 'copycat', 'copyPips', 'duplicate',
+  'doubleUse', 'quadUse', 'hyperUse', 'rampage', 'era', 'defy', 'plague', 'smith',
+  'permaBoost', 'fierce', 'selfCleanse', 'stasis', 'descend', 'first', 'shifter',
+  'inflictPain', 'inflictExert', 'inflictSingleUse', 'armoured', 'terminal', 'everyone', 'enduring', 'mandatory',
+] as const;
 export type Tag = typeof tags[number];
 export type Face = { kind: Kind; pips: number; tags?: Tag[] };
 export type Rarity = 'common' | 'uncommon' | 'rare';
@@ -21,7 +26,7 @@ export type GearEffect =
   | { op: 'spell'; spell: Spell };
 export type Item = { id: string; name: string; effects: GearEffect[] };
 export type Hero = { id: string; name: string; role: string; icon: string; color: string; max: number; wounds: number; faces: Face[]; equipment: (string | null)[]; upgrades: number[] };
-export type Unit = { hp: number; max: number; guard: number; mark: number; poison: number; weak: number; boost: number; dodge: boolean; redirect: boolean; skipped: boolean };
+export type Unit = { hp: number; max: number; guard: number; mark: number; poison: number; weak: number; boost: number; smith?: number; permanentBoost?: number; inflicted?: Tag[]; granted?: Tag[]; cleansed?: number; undying?: boolean; interceptedBy?: number; dodge: boolean; redirect: boolean; skipped: boolean };
 export type EnemyFace = {
   kind: 'hit' | 'blank'; pips: number;
   tags?: ('light' | 'heavy' | 'group' | 'cleave' | 'poison' | 'weak' | 'selfBlock')[];
@@ -29,7 +34,7 @@ export type EnemyFace = {
 };
 export type EnemyDie = [EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace,EnemyFace];
 export type Enemy = Unit & {
-  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[];
+  key: string; name: string; icon: string; dice: EnemyDie; rolled: number; targets: number[]; backRow?: boolean; exerted?: boolean;
 };
 export type EnemyIntent = {
   targets: number[]; value: number; redirected: boolean;
@@ -43,6 +48,11 @@ export type Fight = {
   rolled: number[]; locked: boolean[]; rerolls: number; stage: 'roll' | 'act';
   charge: number; reserved: number; used: number[]; exert: boolean[]; spells: string[];
   spent: string[]; triggers: string[]; queue: Move[]; last: Face | null; log: string[];
+  previous?: { pips: number; tags: Tag[]; target: number; hostile: boolean }[];
+  faceDelta?: Record<string, number>;
+  duplicated?: Face;
+  extraRerolls?: number;
+  rollAttempts?: number;
 };
 export type Move = { source: number; target: number; spell?: string; alt?: boolean };
 export type Reward = { imprints: string[]; item: string | null };
